@@ -6,7 +6,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { brand } from '../../portfolio/brand';
 import { email, whatsapp } from '../../portfolio/contact';
 import { collection } from '../../portfolio/catalog';
-import { qrDots } from '../../profiles/qr';
+import { qrModules } from '../../profiles/qr';
 
 const title = `${brand.founder} | CEO y fundador de GIANHX`;
 const description = 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.';
@@ -23,8 +23,9 @@ const paths = [
 ];
 const { items: services } = await collection('GHXServices');
 const offer = services.slice(0, 6).map((s) => String(s.title ?? '').trim()).filter(Boolean);
-const qr = qrDots(canonical);
-const qz = 3;
+// Traditional QR: square modules, black on white, full 4-module quiet zone (reads on every camera).
+const qr = qrModules(canonical);
+const qz = 4;
 const box = qr.n + qz * 2;
 let i = 0;
 ---
@@ -36,7 +37,7 @@ let i = 0;
     <meta property="og:url" content={canonical} />
     <meta property="og:image:alt" content="Gian, el gato naranja de GIANHX" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/ghx/ceo.css?v=1" />
+    <link rel="stylesheet" href="/ghx/ceo.css?v=2" />
     <script src="/ghx/ceo.js?v=1" defer></script>
   </Fragment>
 
@@ -141,14 +142,11 @@ let i = 0;
         <span class="ceo-dots lime" aria-hidden="true"></span>
         <span class="ceo-dots violet" aria-hidden="true"></span>
         <div class="ceo-qr-tile">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-qz} ${-qz} ${box} ${box}`} width="1024" height="1024" role="img" aria-label={`Código QR de ${canonical}`} data-ceo-qr>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-qz} ${-qz} ${box} ${box}`} width="1024" height="1024" shape-rendering="crispEdges" role="img" aria-label={`Código QR de ${canonical}`} data-ceo-qr>
             <title>{`${brand.founder} · GIANHX`}</title>
-            <rect x={-qz} y={-qz} width={box} height={box} rx="2.2" fill="#ffffff" />
-            <Fragment set:html={qr.body} />
-            <rect x={qr.hole.x + 0.4} y={qr.hole.x + 0.4} width={qr.hole.size - 0.8} height={qr.hole.size - 0.8} rx="1.4" fill="#ff8a00" />
-            <image href="/portfolio/gian-96.webp" x={qr.hole.x + 0.6} y={qr.hole.x + 0.75} width={qr.hole.size - 1.2} height={qr.hole.size - 1.2} preserveAspectRatio="xMidYMid meet" data-ceo-gian />
+            <rect x={-qz} y={-qz} width={box} height={box} fill="#ffffff" />
+            <path d={qr.path} fill="#000000" />
           </svg>
-          <span class="ceo-qr-scan" aria-hidden="true"></span>
         </div>
         <div class="ceo-card-id">
           <span class="ceo-rule" aria-hidden="true"></span>
