@@ -8,15 +8,20 @@ import IfgProfile from '../../components/IfgProfile.astro';
 import InsuranceProfile from '../../components/InsuranceProfile.astro';
 import MedicalProfile from '../../components/MedicalProfile.astro';
 import StandProfile from '../../components/StandProfile.astro';
-import { getItemBy } from '../../wix/cms/items';
+import GhxProfile from '../../components/GhxProfile.astro';
+import { findProfile, profileSlug } from '../../profiles/profile';
 let item = null;
-try { item = await getItemBy('Profiles', 'slug', Astro.params.slug); } catch (error) { console.error('Profile unavailable', error); }
+// Exact Slug match first (every delivered address resolves as before); otherwise a normalized match.
+try { item = await findProfile(Astro.params.slug); } catch (error) { console.error('Profile unavailable', error); }
 if (!item || !item.active || !publication(item).published) return new Response('Perfil no disponible', { status: 404 });
+if (Astro.params.slug !== item.slug && Astro.params.slug !== profileSlug(item)) return Astro.redirect(`/p/${profileSlug(item)}`, 301);
 const clean = value => String(value ?? '').trim();
 const url = value => { try { const u = new URL(clean(value)); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
 const digits = value => clean(value).replace(/[^\d]/g,'');
 const phone=digits(item.phone), whatsapp=digits(item.whatsapp), booking=url(item.bookingUrl), website=url(item.websiteUrl);
-const style=['clinico','editorial','contemporaneo','institucional','color','medico-hgx','seguros','ifg','estela'].includes(item.style) ? item.style : 'editorial';
+const rawStyle=clean(item.style);
+// 'ghx' (or an empty Style field) selects the GIANHX design; any other unknown value keeps the historical default.
+const style=rawStyle==='' ? 'ghx' : ['clinico','editorial','contemporaneo','institucional','color','medico-hgx','seguros','ifg','estela','ghx'].includes(rawStyle) ? rawStyle : 'editorial';
 const socials=[['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],['LinkedIn',item.linkedinUrl],['TikTok',item.tiktokUrl],[clean(item.otherSocialLabel)||'Otro enlace',item.otherSocialUrl]].map(([label,link])=>({label,href:url(link)})).filter(s=>s.href).slice(0,5);
 const doctorSlug='dr-juan-carlos-hernandez-guinea';
 const isMarlon = item.slug === 'marlon-mendez';
@@ -25,7 +30,7 @@ const settings = publication(item);
 if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
 const seo = selectSeo(item, {
   title: `${item.name} · ${item.role}${item.slug === doctorSlug ? ' | Guinea Ortopeda' : ''}`,
-  description: `${item.name}, ${item.role}. Contacto y ubicaciones.`,
+  description: style==='ghx' && clean(item.tagline) ? clean(item.tagline).slice(0, 250) : `${item.name}, ${item.role}. Contacto y ubicaciones.`,
   image: typeof item.photo === 'string' ? item.photo : undefined,
 });
 const locations=[1,2,3,4].map(n=>({name:clean(item[`location${n}Name`]),address:clean(item[`location${n}Address`]),hours:clean(item[`location${n}Hours`]),phone:digits(item[`location${n}Phone`]),map:url(item[`location${n}MapUrl`]),review:item.slug===doctorSlug?doctorReviewUrls[n]||url(item[`location${n}ReviewUrl`]):''})).filter(l=>l.name||l.address||l.map);
@@ -35,7 +40,7 @@ const vcard=['BEGIN:VCARD','VERSION:3.0',`FN:${clean(item.name).replace(/[\n;\\]
 ---
 <SiteLayout profile {...seo} indexable={settings.indexable}>
 {isMarlon && <meta slot="seo-tags" name="twitter:title" content={seo.title} />}
-{item.slug===doctorSlug ? <StandProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials.filter(s=>['Instagram','Facebook','TikTok'].includes(s.label)).map(s=>({name:s.label,href:s.href}))} emergency={digits(item.emergencyPhone)} /> : style==='medico-hgx' ? <MedicalProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials} vcard={vcard} /> : style==='estela' ? <EstelaProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='ifg' ? <IfgProfile item={item} phone={phone} website={website} /> : style==='seguros' ? (
+{item.slug===doctorSlug ? <StandProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials.filter(s=>['Instagram','Facebook','TikTok'].includes(s.label)).map(s=>({name:s.label,href:s.href}))} emergency={digits(item.emergencyPhone)} /> : style==='medico-hgx' ? <MedicalProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials} vcard={vcard} /> : style==='estela' ? <EstelaProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='ifg' ? <IfgProfile item={item} phone={phone} website={website} /> : style==='ghx' ? <GhxProfile item={item} /> : style==='seguros' ? (
   <InsuranceProfile item={item} phone={phone} whatsapp={whatsapp} portrait={isMarlon ? '/profiles/marlon-mendez/portrait.jpeg' : undefined} showCoverageGuide={isMarlon} />
 ) : <>
 <div class={`profile-page theme-${style}`}><article class="profile-shell"><div class="profile-top">{item.photo ? <img class="profile-photo" src={item.photo} alt={`Retrato de ${item.name}`} /> : <div class="monogram" aria-hidden="true">{initials}</div>}</div><div class="profile-content"><span class="kicker">{demo ? 'DISEÑO DE MUESTRA · ' : ''}{item.sector}</span><h1>{item.name}</h1><p class="role">{item.role}</p>{item.organization && <p class="org">{item.organization}</p>}{item.tagline && <p class="tagline">{item.tagline}</p>}

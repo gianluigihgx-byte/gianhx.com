@@ -1,0 +1,225 @@
+/* GIANHX profile design ("NFC signal"). Loaded only by profiles that use it (style "ghx" or empty). */
+@font-face { font-family: 'GHX Space Grotesk'; src: url('/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+body:has(.ghx) { background: #050806; overflow-x: hidden; }
+.ghx { --bg: #050806; --panel: #0e1416; --line: #263237; --fg: #edf0ea; --muted: #9aa7a4; --orange: #ff8a00; --purple: #985dff;
+  --display: 'GHX Space Grotesk', 'Space Grotesk', system-ui, sans-serif; --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); --enter: 1.25s;
+  position: relative; min-height: 100vh; padding: 20px 16px 64px; color: var(--fg); font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+  background: radial-gradient(ellipse 70% 40% at 85% 0%, color-mix(in srgb, var(--purple) 16%, transparent), transparent 70%), radial-gradient(ellipse 60% 40% at 0% 100%, rgba(15, 77, 58, .25), transparent 72%); }
+.ghx *, .ghx *::before, .ghx *::after { box-sizing: border-box; }
+.ghx a { color: inherit; text-decoration: none; }
+.ghx :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ── intro: NFC tap ── */
+.ghx-intro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: 22px; background: var(--bg); pointer-events: none;
+  clip-path: circle(150% at 50% 45%); animation: ghx-intro-out .8s var(--ease) 1.05s forwards; }
+.ghx-intro-signal { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.ghx-intro-signal span { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent);
+  font: 700 28px/1 var(--display); letter-spacing: -.04em; animation: ghx-pop .7s var(--spring) both; }
+.ghx-intro-signal i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ghx-wave 1.1s var(--ease) infinite; }
+.ghx-intro-signal i:nth-child(2) { animation-delay: .22s; }
+.ghx-intro-signal i:nth-child(3) { animation-delay: .44s; }
+.ghx-intro-name { margin: 0; font: 700 clamp(18px, 4vw, 24px)/1.2 var(--display); letter-spacing: -.03em; text-align: center; padding: 0 24px; animation: ghx-rise .6s var(--ease) .3s both; }
+@keyframes ghx-intro-out { to { clip-path: circle(0% at 50% 45%); visibility: hidden; } }
+@keyframes ghx-pop { from { transform: scale(0) rotate(-40deg); } }
+@keyframes ghx-wave { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes ghx-rise { from { opacity: 0; transform: translateY(18px); } }
+
+.ghx-back { display: inline-flex; gap: 8px; align-items: center; width: min(46rem, 100%); margin: 0 auto 14px; font: 600 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); animation: ghx-rise .6s var(--ease) var(--enter) both; }
+.ghx-back { display: flex; }
+.ghx-back span { transition: transform .35s var(--spring); }
+.ghx-back:hover { color: var(--fg); }
+.ghx-back:hover span { transform: translateX(-5px); }
+
+.ghx-card { position: relative; width: min(46rem, 100%); margin: 0 auto; border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(20, 28, 28, .97), rgba(8, 12, 12, .97)); box-shadow: 0 40px 100px -30px #000;
+  animation: ghx-card-in .9s var(--ease) var(--enter) both; }
+@keyframes ghx-card-in { from { opacity: 0; transform: translateY(50px) scale(.97); } }
+
+/* ── hero ── */
+.ghx-cover { position: relative; height: clamp(150px, 30vw, 230px); overflow: hidden;
+  background: radial-gradient(circle at 78% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), radial-gradient(circle at 15% 80%, color-mix(in srgb, var(--purple) 30%, transparent), transparent 60%), linear-gradient(135deg, #0d1717, #141a12); }
+.ghx-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: ghx-zoom 1.6s var(--ease) var(--enter) both; }
+.ghx-cover:has(img)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 8, 6, .1), rgba(8, 12, 12, .85)); }
+.ghx-grid { position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgba(150, 189, 184, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 189, 184, .12) 1px, transparent 1px);
+  background-size: 32px 32px; mask-image: linear-gradient(180deg, #000 20%, transparent 95%); }
+.ghx-waves { position: absolute; right: -90px; top: -110px; width: 400px; height: 400px; z-index: 1; }
+.ghx-waves circle { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-origin: 200px 200px; animation: ghx-ring-in 1s var(--ease) both, ghx-breathe 4s ease-in-out infinite; }
+.ghx-waves circle:nth-child(1) { animation-delay: calc(var(--enter) + .2s), calc(var(--enter) + 1.2s); }
+.ghx-waves circle:nth-child(2) { animation-delay: calc(var(--enter) + .3s), calc(var(--enter) + 1.5s); }
+.ghx-waves circle:nth-child(3) { animation-delay: calc(var(--enter) + .4s), calc(var(--enter) + 1.8s); }
+.ghx-waves circle:nth-child(4) { animation-delay: calc(var(--enter) + .5s), calc(var(--enter) + 2.1s); stroke-dasharray: 4 8; }
+@keyframes ghx-ring-in { from { opacity: 0; transform: scale(.4); } to { opacity: .45; transform: none; } }
+@keyframes ghx-breathe { 0%, 100% { opacity: .45; } 50% { opacity: .15; } }
+@keyframes ghx-zoom { from { transform: scale(1.12); opacity: 0; } }
+
+.ghx-identity { position: relative; z-index: 2; display: grid; gap: 18px; padding: 0 22px; margin-top: -56px; }
+.ghx-avatar { position: relative; width: clamp(112px, 24vw, 168px); aspect-ratio: 1; animation: ghx-pop .8s var(--spring) calc(var(--enter) + .35s) both; transition: transform .5s var(--spring); }
+.ghx-avatar-inner { position: absolute; inset: 8px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--accent); color: var(--on-accent);
+  font: 700 clamp(34px, 7vw, 54px)/1 var(--display); letter-spacing: -.05em; box-shadow: 0 0 0 5px #0b1111; }
+.ghx-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+.ghx-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed var(--accent); animation: ghx-spin 18s linear infinite; }
+.ghx-ring.r2 { inset: -8px; border-style: solid; border-color: transparent; border-top-color: var(--orange); border-right-color: var(--orange); animation-duration: 6s; opacity: .8; }
+.ghx-avatar::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ghx-ping 3.2s var(--ease) calc(var(--enter) + 1.4s) infinite; }
+@keyframes ghx-spin { to { transform: rotate(360deg); } }
+@keyframes ghx-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+
+.ghx-kicker { margin: 0 0 8px; font: 600 11px/1.5 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); animation: ghx-rise .6s var(--ease) calc(var(--enter) + .45s) both; }
+.ghx-name { margin: 0; font: 700 clamp(36px, 8vw, 62px)/.98 var(--display); letter-spacing: -.055em; }
+.ghx-word { display: inline-block; white-space: nowrap; margin-right: .22em; }
+.ghx-letter { display: inline-block; animation: ghx-letter .8s var(--ease) both; animation-delay: calc(var(--enter) + .5s + var(--i) * 32ms); transition: color .3s, transform .4s var(--spring); }
+.ghx-letter:hover { color: var(--accent); transform: translateY(-.08em) rotate(-6deg); }
+@keyframes ghx-letter { from { opacity: 0; transform: translateY(.55em) rotate(8deg); filter: blur(4px); } }
+.ghx-role { margin: 12px 0 0; font: 600 clamp(17px, 2.4vw, 21px)/1.3 var(--display); letter-spacing: -.02em; color: var(--accent); animation: ghx-rise .6s var(--ease) calc(var(--enter) + .85s) both; }
+.ghx-org { margin: 4px 0 0; color: var(--fg); font-weight: 600; animation: ghx-rise .6s var(--ease) calc(var(--enter) + .92s) both; }
+.ghx-tagline { margin: 12px 0 0; max-width: 56ch; color: #bcc7c3; animation: ghx-rise .6s var(--ease) calc(var(--enter) + 1s) both; }
+
+/* ── actions: one animation per button ── */
+.ghx-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 26px 22px 6px; }
+.ghx .act { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+  border: 1px solid #334441; background: rgba(18, 27, 27, .85); color: var(--fg); font: 700 14px/1.2 'DM Sans', system-ui, sans-serif; text-align: center; overflow: hidden; isolation: isolate;
+  -webkit-tap-highlight-color: transparent; animation: ghx-act-in .6s var(--spring) both; animation-delay: calc(var(--enter) + 1.05s + var(--n, 0) * 60ms);
+  transition: transform .35s var(--spring), border-color .3s, background-color .3s, color .3s, box-shadow .35s; }
+.ghx .act svg { width: 20px; height: 20px; flex: none; transition: transform .45s var(--spring); }
+.ghx .act:hover { transform: translateY(-3px); border-color: var(--accent); }
+.ghx .act:active { transform: translateY(1px) scale(.96); }
+.ghx .act .tap { position: absolute; z-index: -1; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); opacity: .35; transform: translate(-50%, -50%) scale(0); animation: ghx-tap .6s var(--ease) forwards; pointer-events: none; }
+@keyframes ghx-tap { to { transform: translate(-50%, -50%) scale(40); opacity: 0; } }
+@keyframes ghx-act-in { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+
+/* WhatsApp: full width, signal pulse, the bubble wiggles */
+.ghx .act-wa { grid-column: 1 / -1; min-height: 58px; font-size: 16px; background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 22%, transparent); }
+.ghx .act-wa::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--accent); z-index: -2; animation: ghx-pulse 2.4s ease-out calc(var(--enter) + 2s) infinite; }
+.ghx .act-wa:hover { border-color: var(--accent); box-shadow: 0 0 46px color-mix(in srgb, var(--accent) 40%, transparent); }
+.ghx .act-wa:hover svg, .ghx .act-wa.is-tapped svg { animation: ghx-wiggle .6s var(--spring); }
+.ghx .act-wa .tap { background: #fff; }
+@keyframes ghx-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.06, 1.5); opacity: 0; } }
+@keyframes ghx-wiggle { 0%, 100% { transform: none; } 25% { transform: rotate(-16deg) scale(1.15); } 50% { transform: rotate(12deg) scale(1.15); } 75% { transform: rotate(-6deg); } }
+/* Booking: calendar check bounces */
+.ghx .act-book { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.ghx .act-book:hover svg, .ghx .act-book.is-tapped svg { animation: ghx-bounce .6s var(--spring); }
+@keyframes ghx-bounce { 40% { transform: translateY(-6px) scale(1.1); } 70% { transform: translateY(1px) scale(.95); } }
+/* Save contact: the person icon flips into a check */
+.ghx .act-save { background: #f4f8f0; color: #070b0a; border-color: #f4f8f0; }
+.ghx .act-save:hover { border-color: #fff; background: #fff; }
+.ghx .save-icon { position: relative; width: 20px; height: 20px; flex: none; perspective: 200px; }
+.ghx .save-icon svg { position: absolute; inset: 0; backface-visibility: hidden; transition: transform .55s var(--spring); }
+.ghx .save-icon .i-ok { transform: rotateY(180deg); }
+.ghx .act-save:hover .i-add { transform: rotateY(180deg); }
+.ghx .act-save:hover .i-ok { transform: none; }
+.ghx .act-save.is-saved { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ghx .act-save.is-saved .i-add { transform: rotateY(180deg); }
+.ghx .act-save.is-saved .i-ok { transform: none; }
+/* Call: the handset rings */
+.ghx .act-call:hover svg, .ghx .act-call.is-tapped svg { animation: ghx-ring .45s ease-in-out 2; }
+@keyframes ghx-ring { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(20deg); } }
+/* Email: the envelope flap opens */
+.ghx .mail-icon svg { overflow: visible; }
+.ghx .mail-icon .flap { transform-origin: 12px 6px; transition: transform .45s var(--spring); }
+.ghx .act-mail:hover .flap, .ghx .act-mail.is-tapped .flap { transform: scaleY(-1); }
+.ghx .act-mail:hover .mail-icon svg, .ghx .act-mail.is-tapped .mail-icon svg { transform: translateY(-2px); }
+/* Website: the globe spins */
+.ghx .act-web:hover svg, .ghx .act-web.is-tapped svg { transform: rotate(360deg); transition-duration: .8s; }
+/* Share: the arrow launches */
+.ghx .act-share:hover svg, .ghx .act-share.is-tapped svg { animation: ghx-launch .6s var(--ease); }
+@keyframes ghx-launch { 45% { transform: translateY(-7px); opacity: 0; } 46% { transform: translateY(7px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* QR: a scan line sweeps */
+.ghx .act-qr::before { content: ''; position: absolute; left: 0; right: 0; top: -30%; height: 30%; z-index: -1; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 35%, transparent), transparent); opacity: 0; }
+.ghx .act-qr:hover::before, .ghx .act-qr.is-tapped::before { animation: ghx-scan .9s var(--ease); }
+.ghx .act-qr:hover svg { transform: scale(1.12); }
+@keyframes ghx-scan { 0% { top: -30%; opacity: 1; } 100% { top: 100%; opacity: 1; } }
+
+.ghx-emergency-wrap { margin: 6px 0 0; padding: 0 22px; }
+.ghx-emergency { display: inline-flex; padding: 8px 14px; border-radius: 999px; background: var(--orange); color: #120a00; font-weight: 700; font-size: 14px; transition: transform .35s var(--spring); }
+.ghx-emergency:hover { transform: translateY(-2px) rotate(-1.5deg); }
+
+/* ── content ── */
+.ghx-section { padding: 30px 22px 0; }
+.ghx-label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 600 11px/1.5 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.ghx-label::before { content: ''; width: 18px; height: 1px; background: currentColor; }
+.ghx-bio p { margin: 0 0 12px; max-width: 62ch; color: #d3dcd8; font-size: 17px; }
+.ghx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ghx-chips li { padding: 8px 14px; border-radius: 999px; border: 1px solid #3a4c48; background: #111a19; font-weight: 600; font-size: 14px;
+  transition: transform .35s var(--spring), background-color .3s, color .3s, border-color .3s; }
+.ghx-chips li:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transform: translateY(-3px) rotate(-2deg); }
+[data-reveal].is-in .ghx-chips li { animation: ghx-act-in .5s var(--spring) both; animation-delay: calc(var(--d) * 45ms); }
+.ghx-blocks { display: grid; gap: 12px; }
+.ghx-block { position: relative; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(16, 23, 24, .8); color: #d3dcd8; transition: border-color .3s, transform .4s var(--spring); }
+.ghx-block:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-3px); }
+.ghx-block p { margin: 0 0 8px; }
+.ghx-block p:last-child { margin-bottom: 0; }
+.ghx-locs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ghx-loc h2 { margin: 0 0 6px; font: 700 20px/1.2 var(--display); letter-spacing: -.03em; color: var(--fg); padding-right: 28px; }
+.ghx-pin { position: absolute; top: 22px; right: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.ghx-pin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); animation: ghx-ping 2.4s var(--ease) infinite; }
+.ghx-muted { color: var(--muted); }
+.ghx-loc-links, .ghx-nets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ghx-nets { margin-top: 0; }
+.ghx .chip { display: inline-flex; padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); color: var(--accent); font-weight: 700; font-size: 14px;
+  transition: background-color .3s, color .3s, transform .35s var(--spring); }
+.ghx .chip:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+.ghx-video { display: block; width: 100%; border-radius: 18px; border: 1px solid var(--line); background: #000; }
+.ghx-doc { margin: 14px 0 0; }
+.ghx-foot { display: flex; align-items: center; gap: 12px; margin-top: 36px; padding: 24px 22px; border-top: 1px solid var(--line); font: 600 11px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ghx-foot a { color: var(--accent); }
+.ghx-foot-signal { position: relative; width: 16px; height: 16px; flex: none; }
+.ghx-foot-signal i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--accent); animation: ghx-wave 2.4s var(--ease) infinite; }
+.ghx-foot-signal i:nth-child(2) { animation-delay: .8s; }
+.ghx-foot-signal i:nth-child(3) { animation-delay: 1.6s; }
+
+/* scroll reveal */
+.ghx [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.ghx [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ── QR dialog + toast ── */
+.ghx-qr { margin: auto; padding: 0; border: 0; border-radius: 26px; max-width: min(23rem, calc(100vw - 32px)); background: #f4f8f0; color: #070b0a; }
+.ghx-qr::backdrop { background: rgba(5, 8, 6, .78); backdrop-filter: blur(6px); }
+.ghx-qr[open] { animation: ghx-pop-dialog .55s var(--spring) both; }
+@keyframes ghx-pop-dialog { from { opacity: 0; transform: scale(.85) translateY(20px); } }
+.ghx-qr-inner { padding: 24px; text-align: center; }
+.ghx-qr-code { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid #d8e0d8; }
+.ghx-qr-code svg { display: block; width: 100%; height: auto; }
+.ghx-qr-scan { position: absolute; left: 0; right: 0; height: 22%; top: -22%; background: linear-gradient(180deg, transparent, rgba(200, 255, 61, .55), transparent); animation: ghx-scan-loop 2.4s var(--ease) .5s infinite; }
+@keyframes ghx-scan-loop { to { top: 100%; } }
+.ghx-qr-name { margin: 16px 0 2px; font: 700 21px/1.2 'GHX Space Grotesk', 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+.ghx-qr-hint { margin: 0; font-size: 14px; color: #4a5753; }
+.ghx-qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.ghx-qr-actions form { margin: 0; }
+.ghx .ghx-qr .act { animation: none; }
+.ghx .act-download { background: #070b0a; color: #c8ff3d; border-color: #070b0a; }
+.ghx .act-download:hover { border-color: #070b0a; }
+.ghx .act-download:hover span:last-child { animation: ghx-drop .6s var(--spring); }
+@keyframes ghx-drop { 40% { transform: translateY(5px); } }
+.ghx .act-close { background: transparent; color: #070b0a; border-color: #b9c4bd; }
+.ghx .act-close:hover { border-color: #070b0a; }
+.ghx-qr-url { margin: 12px 0 0; font-size: 12px; color: #5d6a66; word-break: break-all; }
+.ghx-toast { position: fixed; left: 50%; bottom: 20px; z-index: 95; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700;
+  transform: translate(-50%, 180%); opacity: 0; visibility: hidden; transition: transform .5s var(--spring), opacity .3s, visibility 0s .5s; pointer-events: none; white-space: nowrap; }
+.ghx-toast.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .5s var(--spring), opacity .3s, visibility 0s; }
+
+/* Phone: left-aligned. Desktop: one centred axis. */
+@media (min-width: 768px) {
+  .ghx { padding: 40px 32px 90px; }
+  .ghx-identity { justify-items: center; text-align: center; padding: 0 44px; margin-top: -84px; }
+  .ghx-word:last-child { margin-right: 0; }
+  .ghx-tagline { margin-inline: auto; }
+  .ghx-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 32px 44px 6px; }
+  .ghx-emergency-wrap { text-align: center; padding: 0 44px; }
+  .ghx-section { padding: 38px 44px 0; }
+  .ghx-center { text-align: center; }
+  .ghx-center .ghx-label, .ghx-center-label { justify-content: center; }
+  .ghx-center .ghx-label::after, .ghx-center-label::after { content: ''; width: 18px; height: 1px; background: currentColor; }
+  .ghx-bio p { margin-inline: auto; }
+  .ghx-chips, .ghx-nets { justify-content: center; }
+  .ghx-blocks.two, .ghx-locs.two { grid-template-columns: 1fr 1fr; }
+  .ghx-block { text-align: center; }
+  .ghx-loc h2 { padding-right: 0; }
+  .ghx-loc-links { justify-content: center; }
+  .ghx-foot { justify-content: center; padding: 26px 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghx-intro { display: none; }
+  .ghx { --enter: 0s; }
+  .ghx *, .ghx *::before, .ghx *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .ghx [data-reveal] { opacity: 1; transform: none; }
+}

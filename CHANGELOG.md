@@ -14,3 +14,12 @@
 - Registro de enlaces internos permanentes y un sitemap para perfiles.
 - Colecciones privadas y herramienta administrativa de tickets con historial.
 - Tipografía local, candidatos AVIF, consultas simultáneas en portada y pausa de animación fuera de pantalla.
+
+## GIANHX — Production V1.2
+
+- Diseño de perfil GIANHX "señal NFC" (`src/components/GhxProfile.astro`, estilos y script en `public/ghx/`). Se activa con `style = ghx` o con el campo Estilo vacío. Las plantillas históricas (doctor, Estela, IFG, seguros, medico-hgx y las muestras) no cambian.
+- `/p/<slug>.vcf`: ficha de contacto servida en línea para que el teléfono abra "nuevo contacto". `/p/<slug>.svg`: QR vectorial descargable que apunta a `https://www.gianhx.com/p/<slug>`. Ambos funcionan para todos los perfiles publicados.
+- Búsqueda tolerante de perfiles: la coincidencia exacta del Slug va primero; mayúsculas, acentos o un Slug vacío resuelven por el slug normalizado y redirigen (301) a la dirección canónica.
+- Directorio de `/perfiles#sectores` con tarjetas animadas, ordenadas por "Orden del directorio" y con los mismos enlaces.
+- Campos nuevos en `Profiles` (solo añadidos): `bio`, `cover`, `accentColor`, `initials`, `whatsappMessage`, `firstName`, `lastName`.
+- Verificación: 35 de 36 rutas históricas idénticas byte a byte a la compilación anterior con datos sintéticos; solo cambia `/perfiles`.

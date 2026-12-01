@@ -45,6 +45,41 @@
         "key": "order",
         "displayName": "Orden del directorio",
         "type": "NUMBER"
+      },
+      {
+        "key": "bio",
+        "displayName": "Sobre mí",
+        "type": "TEXT"
+      },
+      {
+        "key": "cover",
+        "displayName": "Portada",
+        "type": "IMAGE"
+      },
+      {
+        "key": "accentColor",
+        "displayName": "Color de acento",
+        "type": "TEXT"
+      },
+      {
+        "key": "initials",
+        "displayName": "Iniciales",
+        "type": "TEXT"
+      },
+      {
+        "key": "whatsappMessage",
+        "displayName": "Mensaje de WhatsApp",
+        "type": "TEXT"
+      },
+      {
+        "key": "firstName",
+        "displayName": "Nombre (contacto)",
+        "type": "TEXT"
+      },
+      {
+        "key": "lastName",
+        "displayName": "Apellidos (contacto)",
+        "type": "TEXT"
       }
     ],
     "GHXProjects": [
