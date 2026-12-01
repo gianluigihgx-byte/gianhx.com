@@ -29,3 +29,9 @@
 - Capa de movimiento y marca "la señal" en todo el portafolio, con momento firma en la portada.
 - Perfiles de clientes con apertura NFC en su color, entrada coreografiada, efectos por plantilla y barra flotante con Compartir, QR descargable y Guardar contacto.
 - Verificación: las 40 rutas comprobadas responden igual que en V1.2 y ninguna página pierde enlaces.
+
+## GIANHX — Production V1.4
+
+- Perfil de equipo GIANHX (`style = ghx-team`, `src/components/GhxTeamProfile.astro`, `public/ghx/team.*`): la tarjeta impresa cobra vida. Abre con el giro de la tarjeta (frente con Gian → reverso), el visor lima enfoca la fotografía, semitonos lima y violeta vivos, nombre estampado, teléfono destacado, QR de puntos con Gian al centro (descargable) y Gian asomándose al final.
+- Primer perfil de equipo: `/p/mauricio-zelaya` (Asesor Comercial).
+- Los perfiles existentes quedan idénticos byte a byte.
