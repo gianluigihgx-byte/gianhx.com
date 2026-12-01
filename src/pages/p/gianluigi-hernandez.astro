@@ -1,18 +1,32 @@
 ---
+// Gianluigi Hernández — CEO and founder of GIANHX. The business card come alive, with a Matrix
+// layer: a terminal wake-up, lime code rain built from GIANHX glyphs, the name decoding out of
+// the rain, and a choice of pills. Address, contact card file and links stay the same.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { brand } from '../../portfolio/brand';
 import { email, whatsapp } from '../../portfolio/contact';
-import ProfileSignal from '../../components/ProfileSignal.astro';
+import { collection } from '../../portfolio/catalog';
+import { qrDots } from '../../profiles/qr';
 
-const title = `${brand.founder} | Perfil digital GIANHX`;
-const description = 'Gianluigi Hernández, creativo y relacionista público. Diseño, comunicación y tecnología para proyectos digitales.';
+const title = `${brand.founder} | CEO y fundador de GIANHX`;
+const description = 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.';
 const canonical = 'https://www.gianhx.com/p/gianluigi-hernandez';
 const coverImage = 'https://www.gianhx.com/portfolio/gian-789.webp';
-const projects = [
-  { href: '/servicios', title: 'Servicios', detail: 'Web, diseño, NFC y automatizaciones' },
-  { href: '/proyectos', title: 'Portafolio', detail: 'Trabajo y colaboraciones' },
-  { href: '/contacto#solicitud', title: 'Cuéntame tu proyecto', detail: 'Consultas y cotizaciones' },
+const vcf = '/portfolio/gianluigi-hernandez.vcf';
+const phone = '+50362217476';
+const phoneLabel = '+503 6221 7476';
+const lines = ['GIANLUIGI', 'HERNÁNDEZ'];
+const paths = [
+  { href: '/servicios', pill: 'orange', title: 'Servicios', detail: 'Lo que puedo hacer por ti: web, diseño, NFC y automatizaciones.' },
+  { href: '/proyectos', pill: 'violet', title: 'Portafolio', detail: 'Lo que ya construí, con clientes y en el laboratorio.' },
+  { href: '/contacto#solicitud', pill: 'lime', title: 'Cuéntame tu proyecto', detail: 'Consultas y cotizaciones. Empezamos por tu idea.' },
 ];
+const { items: services } = await collection('GHXServices');
+const offer = services.slice(0, 6).map((s) => String(s.title ?? '').trim()).filter(Boolean);
+const qr = qrDots(canonical);
+const qz = 3;
+const box = qr.n + qz * 2;
+let i = 0;
 ---
 <SiteLayout profile title={title} description={description} image={coverImage}>
   <Fragment slot="seo-tags">
@@ -22,119 +36,144 @@ const projects = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image:alt" content="Gian, el gato naranja de GIANHX" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/ghx/ceo.css?v=1" />
+    <script src="/ghx/ceo.js?v=1" defer></script>
   </Fragment>
-  <div class="personal-profile">
-    <nav class="topbar" aria-label="Navegación">
-      <a class="wordmark" href="/">GIAN<span>HX</span></a>
-      <a href="/perfiles#sectores">Perfiles digitales <span aria-hidden="true">↗</span></a>
-    </nav>
-    <article>
-      <header>
-        <div class="cover" aria-hidden="true">
-          <span class="cover-wordmark">GIANHX</span>
-          <img src="/portfolio/gian-640.webp" alt="" width="789" height="626" fetchpriority="high" />
+
+  <div class="ceo" data-ceo>
+    <!-- Wake-up: a short terminal, then the rain takes over. Tap to skip. -->
+    <div class="ceo-boot" aria-hidden="true" data-boot>
+      <canvas class="ceo-boot-rain" data-rain="boot"></canvas>
+      <div class="ceo-boot-term">
+        <p data-type="Despierta…"></p>
+        <p data-type="GIANHX te encontró."></p>
+        <p data-type="Sigue al gato naranja." class="hot"></p>
+      </div>
+    </div>
+
+    <header class="ceo-top">
+      <a class="ceo-word" href="/" aria-label="GIANHX, inicio">GIAN<span>HX</span></a>
+      <a class="ceo-dir" href="/perfiles#sectores">Perfiles digitales <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="ceo-main">
+      <section class="ceo-hero" aria-labelledby="ceo-name">
+        <canvas class="ceo-rain" data-rain="hero" aria-hidden="true"></canvas>
+        <span class="ceo-dots lime" aria-hidden="true"></span>
+        <span class="ceo-dots violet" aria-hidden="true"></span>
+
+        <div class="ceo-frame" data-tilt>
+          <i class="ceo-br tl"></i><i class="ceo-br tr"></i><i class="ceo-br bl"></i><i class="ceo-br br"></i>
+          <div class="ceo-portrait">
+            <canvas class="ceo-rain-in" data-rain="portrait" aria-hidden="true"></canvas>
+            <span class="ceo-mono" aria-hidden="true">GH</span>
+            <img class="ceo-gian" src="/portfolio/gian-320.webp" alt="" width="320" height="254" />
+            <span class="ceo-scan" aria-hidden="true"></span>
+          </div>
+          <span class="ceo-badge" aria-hidden="true"><i></i>Acceso: CEO</span>
         </div>
-        <div class="identity">
-          <div class="portrait" aria-hidden="true">GH</div>
-          <div class="identity-copy">
-            <h1>{brand.founder}</h1>
-            <p>Creativo y relacionista público</p>
+
+        <div class="ceo-id">
+          <span class="ceo-rule" aria-hidden="true"></span>
+          <p class="ceo-kicker">CEO y fundador de GIANHX</p>
+          <h1 id="ceo-name" class="ceo-name" aria-label={brand.founder}>
+            {lines.map((l) => <span class="ceo-line">{l.split('').map((ch) => <span class="ceo-ch" data-final={ch} style={`--i:${i++}`}>{ch}</span>)}</span>)}
+          </h1>
+          <p class="ceo-role">Creativo y relacionista público</p>
+          <a class="ceo-phone" href={`tel:${phone}`} aria-label={`Llamar a ${brand.founder}`}>
+            <span class="ceo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg></span>
+            <span data-decode>{phoneLabel}</span>
+          </a>
+          <a class="ceo-site" href="/">
+            <span class="ceo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></span>
+            <span>gianhx.com</span>
+          </a>
+        </div>
+      </section>
+
+      <nav class="ceo-actions" aria-label="Contacto directo">
+        <a class="ceo-act ceo-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" style="--n:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Escríbeme por WhatsApp</span></a>
+        <a class="ceo-act ceo-save" href={vcf} data-ceo-save style="--n:1">
+          <span class="ceo-save-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="a"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><svg viewBox="0 0 24 24" class="b"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></svg></span>
+          <span>Guardar contacto</span>
+        </a>
+        <a class="ceo-act ceo-call" href={`tel:${phone}`} style="--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span>Llamar</span></a>
+        <a class="ceo-act ceo-mail" href={`mailto:${email}`} style="--n:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3z"/><path class="flap" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 6 9 7 9-7"/></svg><span>Correo</span></a>
+        <button type="button" class="ceo-act ceo-share" data-ceo-share data-url={canonical} data-title={brand.founder} style="--n:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
+        <a class="ceo-act ceo-qr" href="#tarjeta" style="--n:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm-3 3h3v2h-3zm5-6h3v3h-3zm0 6h3v2h-3z"/></svg><span>Mi QR</span></a>
+      </nav>
+
+      <!-- About, as terminal output that types itself in -->
+      <section class="ceo-term" data-ceo-reveal aria-labelledby="ceo-about">
+        <div class="ceo-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>gianluigi@gianhx</span></div>
+        <div class="ceo-term-body">
+          <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> whoami</p>
+          <h2 id="ceo-about" class="ceo-about-h">Me gusta darles forma a las ideas difíciles de explicar.</h2>
+          <p class="ceo-about-p">Trabajo entre comunicación, creatividad y tecnología. Desde GIANHX diseño sitios web, perfiles digitales NFC y automatizaciones que resuelven problemas concretos. Puedo ayudarte a darle forma a una identidad o a conectar las herramientas que usas todos los días.</p>
+          {offer.length > 0 && (
+            <>
+              <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> ls ./soluciones</p>
+              <ul class="ceo-ls">{offer.map((o) => <li>{o}</li>)}</ul>
+            </>
+          )}
+          <p class="ceo-cmd ceo-cursor" aria-hidden="true"><span>&gt;</span> </p>
+        </div>
+      </section>
+
+      <!-- Choose your pill: the same three paths as before -->
+      <section class="ceo-pills" data-ceo-reveal aria-labelledby="ceo-pills-h">
+        <h2 id="ceo-pills-h" class="ceo-h">Elige tu pastilla</h2>
+        <div class="ceo-pill-row">
+          {paths.map((p, k) => (
+            <a class:list={['ceo-pill', p.pill]} href={p.href} style={`--k:${k}`}>
+              <span class="ceo-capsule" aria-hidden="true"><i></i></span>
+              <span class="ceo-pill-t">{p.title}</span>
+              <span class="ceo-pill-d">{p.detail}</span>
+              <span class="ceo-pill-a" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- The back of the printed card, live -->
+      <section class="ceo-card" id="tarjeta" data-ceo-reveal aria-labelledby="ceo-card-name">
+        <canvas class="ceo-rain-card" data-rain="card" aria-hidden="true"></canvas>
+        <span class="ceo-dots lime" aria-hidden="true"></span>
+        <span class="ceo-dots violet" aria-hidden="true"></span>
+        <div class="ceo-qr-tile">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-qz} ${-qz} ${box} ${box}`} width="1024" height="1024" role="img" aria-label={`Código QR de ${canonical}`} data-ceo-qr>
+            <title>{`${brand.founder} · GIANHX`}</title>
+            <rect x={-qz} y={-qz} width={box} height={box} rx="2.2" fill="#ffffff" />
+            <Fragment set:html={qr.body} />
+            <rect x={qr.hole.x + 0.4} y={qr.hole.x + 0.4} width={qr.hole.size - 0.8} height={qr.hole.size - 0.8} rx="1.4" fill="#ff8a00" />
+            <image href="/portfolio/gian-96.webp" x={qr.hole.x + 0.6} y={qr.hole.x + 0.75} width={qr.hole.size - 1.2} height={qr.hole.size - 1.2} preserveAspectRatio="xMidYMid meet" data-ceo-gian />
+          </svg>
+          <span class="ceo-qr-scan" aria-hidden="true"></span>
+        </div>
+        <div class="ceo-card-id">
+          <span class="ceo-rule" aria-hidden="true"></span>
+          <div>
+            <h2 id="ceo-card-name" class="ceo-card-name"><span>Gianluigi</span><span>Hernández</span></h2>
+            <p class="ceo-card-role">CEO y fundador</p>
+            <p class="ceo-card-line lime"><span aria-hidden="true">●</span>{phoneLabel}</p>
+            <p class="ceo-card-line"><span aria-hidden="true">●</span>gianhx.com</p>
           </div>
         </div>
-      </header>
-      <div class="content">
-        <nav class="actions" aria-label="Contacto directo">
-          <a class="primary" href={whatsapp}>WhatsApp <span aria-hidden="true">↗</span></a>
-          <a href="/portfolio/gianluigi-hernandez.vcf">Guardar contacto <span aria-hidden="true">↓</span></a>
-          <a href="tel:+50362217476">Llamar <span aria-hidden="true">↗</span></a>
-        </nav>
-        <section class="intro" aria-labelledby="intro-heading">
-          <h2 id="intro-heading">Me gusta darles forma a las ideas difíciles de explicar.</h2>
-          <p>Trabajo entre comunicación, creatividad y tecnología. Desde GIANHX diseño sitios web, perfiles digitales NFC y automatizaciones que resuelven problemas concretos. Puedo ayudarte a darle forma a una identidad o a conectar las herramientas que usas todos los días.</p>
-        </section>
-        <nav class="links" aria-label="Explorar GIANHX">
-          {projects.map(project => (
-            <a href={project.href}><span><strong>{project.title}</strong><small>{project.detail}</small></span><b aria-hidden="true">↗</b></a>
-          ))}
-        </nav>
-        <footer><a href={`mailto:${email}`}>{email}</a><a href="tel:+50362217476">+503 6221 7476</a></footer>
-      </div>
-    </article>
-  </div>
-  <ProfileSignal url={canonical} name={brand.founder} vcf="/portfolio/gianluigi-hernandez.vcf" accent="#c8ff3d" ink="#070b0a" initials="GH" />
-</SiteLayout>
+        <div class="ceo-card-actions">
+          <button type="button" class="ceo-act ceo-dl" data-ceo-download="qr-gianluigi-hernandez-gianhx.svg">Descargar mi QR <span aria-hidden="true">↓</span></button>
+          <a class="ceo-act ceo-save-alt" href={vcf}>Guardar contacto</a>
+        </div>
+      </section>
+    </main>
 
-<style>
-  @font-face {
-    font-family: 'Profile Space Grotesk';
-    src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
-    font-weight: 300 700;
-    font-display: swap;
-  }
-  .personal-profile {
-    min-height: 100vh;
-    padding: 24px clamp(14px, 4vw, 56px) 64px;
-    background: radial-gradient(ellipse at 50% 0%, #202233 0%, #0a0d0c 52%);
-    color: #edf0e8;
-    font: 400 16px/1.5 'Profile Space Grotesk', system-ui, sans-serif;
-  }
-  .personal-profile a { text-decoration: none; color: inherit; }
-  .personal-profile a:focus-visible { outline: 2px solid #b7ff3c; outline-offset: 4px; }
-  .topbar, article { max-width: 880px; margin-inline: auto; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font-size: .875rem; }
-  .wordmark { font-weight: 700; letter-spacing: -.07em; font-size: 1.55rem; }
-  .wordmark span, .topbar a:last-child span { color: #b7ff3c; }
-  article { overflow: hidden; border: 1px solid #323932; border-radius: 22px; background: #111713; }
-  .cover {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    height: clamp(192px, 36vw, 340px);
-    background:
-      repeating-linear-gradient(0deg, transparent 0 23px, #b2b1ff22 24px 25px),
-      repeating-linear-gradient(90deg, transparent 0 23px, #b2b1ff22 24px 25px),
-      radial-gradient(ellipse at 72% 62%, #5f3882, transparent 70%),
-      linear-gradient(125deg, #182219, #211333);
-  }
-  .cover-wordmark {
-    position: absolute;
-    top: 14%;
-    left: 4%;
-    font-weight: 700;
-    font-size: clamp(70px, 16vw, 200px);
-    letter-spacing: -.11em;
-    line-height: 1;
-    color: #dfcaff;
-    opacity: .79;
-    transform: rotate(-7deg);
-  }
-  .cover img { position: absolute; right: -1%; bottom: -9%; width: auto; height: 105%; max-width: 78%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 14px 30px #120b20); }
-  .identity, .content { padding-inline: clamp(18px, 5vw, 54px); }
-  .identity { position: relative; display: flex; gap: clamp(14px, 3vw, 24px); align-items: flex-end; margin-top: -48px; }
-  .portrait { flex: 0 0 auto; display: grid; place-items: center; width: clamp(94px, 16vw, 145px); aspect-ratio: 1; border: 5px solid #111713; border-radius: 22px; background: #b7ff3c; color: #191e0f; font-size: clamp(2.3rem, 7vw, 4.2rem); font-weight: 700; letter-spacing: -.1em; }
-  .identity h1, .intro h2 { font-family: inherit; font-weight: 700; letter-spacing: -.055em; line-height: 1; margin: 0; }
-  .identity h1 { font-size: clamp(2.2rem, 6.6vw, 5rem); }
-  .identity p { margin: 7px 0 0; color: #d2dacb; }
-  .content { padding-top: 23px; padding-bottom: 24px; }
-  .actions { display: flex; gap: 9px; flex-wrap: wrap; }
-  .actions a { display: flex; justify-content: space-between; gap: 14px; align-items: center; border: 1px solid #4d574d; border-radius: 10px; padding: 10px 15px; min-height: 48px; font-weight: 600; }
-  .actions a:hover, .links a:hover { border-color: #b7ff3c; background: #202a1b; }
-  .actions a.primary { background: #b7ff3c; border-color: #b7ff3c; color: #151a0d; }
-  .actions a.primary:hover { background: #d5ff85; }
-  .intro { margin: 34px 0 26px; }
-  .intro h2 { max-width: 630px; font-size: clamp(1.9rem, 4.8vw, 3.2rem); }
-  .intro p { color: #c6cec2; max-width: 62ch; margin: 13px 0 0; }
-  .links { display: grid; gap: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .links a { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 15px; border: 1px solid #384438; border-radius: 10px; background: #182019; }
-  .links strong, .links small { display: block; }
-  .links small { margin-top: 4px; color: #c5cec1; }
-  .links b { color: #b7ff3c; }
-  footer { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 25px; font-size: .875rem; color: #c5cec1; overflow-wrap: anywhere; }
-  footer a:hover, .topbar a:hover { color: #b7ff3c; }
-  @media (max-width: 600px) {
-    .identity { display: grid; gap: 8px; }
-    .actions { display: grid; grid-template-columns: 1fr auto; }
-    .actions a.primary { grid-column: 1 / -1; }
-    .links { grid-template-columns: 1fr; }
-  }
-</style>
+    <footer class="ceo-foot">
+      <button type="button" class="ceo-peek" data-ceo-peek aria-label="Gian, el gato naranja">
+        <img src="/portfolio/gian-320.webp" alt="" width="320" height="254" loading="lazy" />
+      </button>
+      <p class="ceo-bubble" data-ceo-bubble role="status">Me seguiste hasta aquí. <a href={vcf}>Guarda a Gianluigi</a></p>
+      <p class="ceo-foot-line"><a href={`mailto:${email}`}>{email}</a><a href={`tel:${phone}`}>{phoneLabel}</a></p>
+      <p class="ceo-foot-line small">Perfil digital de <a href="/">GIANHX</a> · Soluciones digitales creativas</p>
+    </footer>
+    <div class="ceo-toast" role="status" aria-live="polite" data-ceo-toast></div>
+  </div>
+</SiteLayout>

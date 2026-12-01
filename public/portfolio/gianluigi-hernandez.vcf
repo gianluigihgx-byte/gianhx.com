@@ -3,8 +3,10 @@ VERSION:3.0
 N:Hernández;Gianluigi;;;
 FN:Gianluigi Hernández
 ORG:GIANHX
-TITLE:Comunicación\, diseño y tecnología
-TEL;TYPE=WORK,CELL:+50362217476
-EMAIL;TYPE=WORK:gianluigi.ghx@gmail.com
-URL:https://headless-sjqidvfgbvl-gianluigighx-140c.wix-site-host.com/
+TITLE:CEO y fundador
+TEL;TYPE=WORK,CELL,pref:+50362217476
+EMAIL;TYPE=INTERNET,WORK,pref:gianluigi.ghx@gmail.com
+URL;TYPE=WORK:https://www.gianhx.com/
+URL:https://www.gianhx.com/p/gianluigi-hernandez
+NOTE:Soluciones digitales creativas\nPerfil digital: https://www.gianhx.com/p/gianluigi-hernandez
 END:VCARD

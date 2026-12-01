@@ -35,3 +35,8 @@
 - Perfil de equipo GIANHX (`style = ghx-team`, `src/components/GhxTeamProfile.astro`, `public/ghx/team.*`): la tarjeta impresa cobra vida. Abre con el giro de la tarjeta (frente con Gian → reverso), el visor lima enfoca la fotografía, semitonos lima y violeta vivos, nombre estampado, teléfono destacado, QR de puntos con Gian al centro (descargable) y Gian asomándose al final.
 - Primer perfil de equipo: `/p/mauricio-zelaya` (Asesor Comercial).
 - Los perfiles existentes quedan idénticos byte a byte.
+
+## GIANHX — Production V1.5
+
+- Perfil del CEO (`/p/gianluigi-hernandez`, estilos y script en `public/ghx/ceo.*`): la tarjeta impresa con una capa Matrix. Terminal de bienvenida ("Despierta… / GIANHX te encontró. / Sigue al gato naranja."), lluvia de código con glifos GIANHX, nombre que se decodifica desde la lluvia, visor con lluvia dentro del retrato y credencial "Acceso: CEO", presentación como salida de terminal, "Elige tu pastilla" (Servicios, Portafolio, Contacto), reverso vivo con QR de puntos y Gian.
+- Misma dirección, mismo archivo de contacto (`/portfolio/gianluigi-hernandez.vcf`, ahora con cargo de CEO y URL de gianhx.com) y mismos enlaces.
