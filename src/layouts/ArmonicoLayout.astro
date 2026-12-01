@@ -19,8 +19,8 @@ const { activePage, indexable = false } = Astro.props;
     <meta property="og:type" content="website" />
     <!-- The welcome screen plays once per visit; repeat visits in the same session skip it. -->
     <script is:inline>try{if(sessionStorage.getItem('arm-welcome'))document.documentElement.classList.add('arm-seen')}catch(e){}</script>
-    <link rel="stylesheet" href="/armonico/ui.css?v=1" />
-    <script src="/armonico/ui.js?v=1" defer></script>
+    <link rel="stylesheet" href="/armonico/ui.css?v=2" />
+    <script src="/armonico/ui.js?v=2" defer></script>
   </head>
   <body class="arm-body">
     <div class="arm-welcome" aria-hidden="true" data-arm-welcome>

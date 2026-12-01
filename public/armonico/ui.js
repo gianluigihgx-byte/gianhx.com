@@ -24,6 +24,70 @@
     welcome.remove();
   }
 
+  // ── premium details ──
+  function splitWords(el) {
+    if (!el || el.classList.contains('arm-split')) return;
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var parts = c.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', String(i++));
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'IMG' && c.tagName !== 'svg') walk(c);
+      });
+    })(el);
+    el.classList.add('arm-split');
+  }
+  window.armSplitWords = splitWords;
+
+  // photos: fade in once loaded (cached ones too)
+  function softImage(img) {
+    if (!img || img.classList.contains('arm-img')) return;
+    img.classList.add('arm-img');
+    var done = function () { requestAnimationFrame(function () { img.classList.add('loaded'); }); };
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  }
+  if (!reduce) document.querySelectorAll('.arm-dish-photo img, .arm-hero-photo img, .arm-cat-card img').forEach(softImage);
+
+  // buttons: label rolls up on hover
+  document.querySelectorAll('.arm-btn').forEach(function (b) {
+    if (b.children.length || !b.textContent.trim() || reduce) return;
+    var t = b.textContent.trim();
+    b.textContent = '';
+    var roll = document.createElement('span'); roll.className = 'arm-roll';
+    var a = document.createElement('span'); a.textContent = t;
+    var c = document.createElement('span'); c.textContent = t; c.setAttribute('aria-hidden', 'true');
+    roll.appendChild(a); roll.appendChild(c); b.appendChild(roll);
+  });
+
+  // stars light one by one
+  if (!reduce) document.querySelectorAll('.arm-stars').forEach(function (p) {
+    var n = p.textContent.trim().length; p.textContent = '';
+    for (var k = 0; k < n; k++) { var st = document.createElement('span'); st.className = 's'; st.textContent = '★'; st.style.setProperty('--s', String(k)); p.appendChild(st); }
+    p.classList.add('arm-js-stars');
+  });
+
+  // headings: words rise as they enter
+  if (!reduce) {
+    var heads = document.querySelectorAll('.arm-menu-header h1, .arm-section > h2, .arm-visit h2, .arm-section-head h2');
+    heads.forEach(splitWords);
+    var hero = document.querySelector('.arm-menu-header h1');
+    if (hero) requestAnimationFrame(function () { hero.classList.add('is-in'); });
+    if ('IntersectionObserver' in window) {
+      var hio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); hio.unobserve(e.target); } });
+      }, { threshold: 0.3 });
+      heads.forEach(function (h) { if (h !== hero) hio.observe(h); });
+    }
+  }
+
   // ── reveals ──
   if (!reduce && 'IntersectionObserver' in window) {
     doc.classList.add('arm-js');
@@ -96,13 +160,18 @@
 
   function fill(d) {
     var ds = d.dataset;
+    if (!reduce) { img.classList.add('arm-img'); img.classList.remove('loaded'); img.onload = function () { requestAnimationFrame(function () { img.classList.add('loaded'); }); }; }
     img.src = ds.image || '';
+    if (!reduce && img.complete && img.naturalWidth) img.classList.add('loaded');
     img.alt = ds.title || '';
     photoBox.hidden = !ds.image;
     var thumb = d.querySelector('.arm-dish-photo img');
     photoBox.classList.toggle('packaged', !!(thumb && thumb.classList.contains('arm-packaged')));
     $('[data-arm-c-cat]').textContent = ds.category || '';
-    $('[data-arm-c-title]').textContent = ds.title || '';
+    var titleEl = $('[data-arm-c-title]');
+    titleEl.textContent = ds.title || '';
+    titleEl.classList.remove('arm-split');
+    if (!reduce) splitWords(titleEl);
     $('[data-arm-c-price]').textContent = ds.price || '';
     var desc = $('[data-arm-c-desc]');
     desc.textContent = ds.description || '';

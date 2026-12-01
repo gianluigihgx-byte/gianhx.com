@@ -55,3 +55,7 @@
 ## GIANHX — Production V1.8
 
 - Armónico Restobar: bienvenida con el logotipo bajo un barrido de luz y tres ondas armónicas que se aplanan en un telón (una vez por visita, se salta con un toque), barra fija de categorías con indicador deslizante y buscador, tarjetas con el precio sobre la foto y la "carta" de cada platillo (foto que crece desde la tarjeta, WhatsApp con el platillo escrito, compartir, anterior/siguiente, deslizar para cerrar, botón Atrás del teléfono, enlace directo `#platillo-…`). Portada con foto por categoría. Misma paleta, mismas fotos, mismas direcciones y anclas.
+
+## GIANHX — Production V1.9
+
+- Armónico Restobar: capa de animación premium (solo `public/armonico/ui.css` y `ui.js`, versión `?v=2`). Las fotos aparecen despacio con un fundido suave. Los títulos se revelan palabra por palabra. El texto de los botones rueda al pasar el cursor. Las reseñas entran escalonadas y sus estrellas se encienden una a una. La carta del platillo abre en cascada. Respeta "reducir movimiento". Sin cambios en enlaces, anclas, contenido ni CMS.

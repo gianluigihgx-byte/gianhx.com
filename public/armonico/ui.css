@@ -1,7 +1,7 @@
 /* Armónico Restobar — visual upgrade. Same palette (black, greys, white), same serif + DM Sans.
    The brand's name gives the motif: harmonic waves. Welcome screen, sticky category bar with a
    sliding pill, search, photo cards with the price on the photo, and a "carta" for each dish. */
-:root { --arm-ease: cubic-bezier(.16, 1, .3, 1); --arm-spring: cubic-bezier(.34, 1.56, .64, 1); }
+:root { --arm-ease: cubic-bezier(.16, 1, .3, 1); --arm-spring: cubic-bezier(.22, 1, .36, 1); --arm-slow: cubic-bezier(.25, .1, .1, 1); }
 .arm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ── welcome screen: wordmark under a sweeping light, three harmonics that settle into a line ── */
@@ -181,3 +181,113 @@ html.arm-js .arm-reveal.is-in { opacity: 1; transform: none; }
   .arm-dish-copy { padding: 11px 10px 11px; }
   .arm-dish-copy h3 { font-size: .94rem; }
 }
+
+/* ════ Premium layer: slow, short, smooth. Nothing bounces. ════ */
+html { --arm-enter: .15s; }
+html:not(.arm-seen) { --arm-enter: 2.15s; }
+
+/* photos fade in slowly once they have loaded */
+.arm-img { opacity: 0; transform: scale(1.045); filter: blur(8px) saturate(.8); transition: opacity 1.4s var(--arm-slow), transform 1.8s var(--arm-ease), filter 1.4s var(--arm-slow); }
+.arm-img.loaded { opacity: 1; transform: none; filter: none; }
+.arm-dish:hover .arm-dish-photo img.loaded { transform: scale(1.045); transition: transform 1.6s var(--arm-ease), filter .8s; filter: brightness(1.06); }
+.arm-cat-card img.arm-img.loaded { filter: grayscale(.35) brightness(.7); }
+.arm-cat-card:hover img.arm-img.loaded { filter: none; transform: scale(1.06); transition: transform 1.6s var(--arm-ease), filter .9s; }
+
+/* headings rise word by word from behind a mask */
+.arm-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.arm-split .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--arm-ease); transition-delay: calc(var(--d, 0s) + var(--i, 0) * 55ms); }
+.arm-split.is-in .w > span, .arm-carta[open] .arm-split .w > span { transform: none; }
+
+/* landing hero: copy in sequence, photo uncovered slowly */
+.arm-hero-copy > * { opacity: 0; transform: translateY(16px); animation: arm-soft-in 1.1s var(--arm-ease) both; }
+.arm-hero-copy > :nth-child(1) { animation-delay: var(--arm-enter); }
+.arm-hero-copy > :nth-child(2) { animation-delay: calc(var(--arm-enter) + .15s); }
+.arm-hero-copy > :nth-child(3) { animation-delay: calc(var(--arm-enter) + .35s); }
+.arm-hero-copy > :nth-child(4) { animation-delay: calc(var(--arm-enter) + .5s); }
+@keyframes arm-soft-in { to { opacity: 1; transform: none; } }
+.arm-hero-photo { clip-path: inset(0 0 0 100%); animation: arm-uncover 1.6s var(--arm-ease) calc(var(--arm-enter) + .2s) forwards; }
+@keyframes arm-uncover { to { clip-path: inset(0 0 0 0); } }
+
+/* buttons: the label rolls up, the surface fills from the left */
+.arm-btn .arm-roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+.arm-btn .arm-roll > span { display: block; transition: transform .6s var(--arm-ease); }
+.arm-btn .arm-roll > span + span { position: absolute; left: 0; top: 100%; }
+.arm-btn:hover .arm-roll > span { transform: translateY(-100%); }
+.arm-btn-line::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--arm-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--arm-ease); }
+.arm-btn-line:hover::before { transform: scaleX(1); }
+.arm-btn-line:hover { color: var(--arm-ink) !important; border-color: var(--arm-accent); background: var(--arm-panel); }
+.arm-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -18px rgba(255, 255, 255, .45); }
+.arm-btn:active { transform: translateY(0) scale(.985); }
+
+/* links: an underline that draws itself */
+.arm-top-links a, .arm-footer a, .arm-back, .arm-no-results a { text-decoration: none !important; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--arm-ease), color .3s; }
+.arm-top-links a:hover, .arm-top-links a[aria-current], .arm-footer a:hover, .arm-back:hover, .arm-no-results a:hover { background-size: 100% 1px; }
+
+/* category chips and cards: calmer motion */
+.arm-menu-nav a { transition: color .45s var(--arm-ease), border-color .45s var(--arm-ease), background-color .45s; }
+.arm-nav-pill { transition: transform .7s var(--arm-ease), width .7s var(--arm-ease), opacity .4s; }
+.arm-dish { transition: transform .8s var(--arm-ease), border-color .5s, box-shadow .8s var(--arm-ease); }
+.arm-dish:hover { transform: translateY(-3px); }
+.arm-dish-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .16) 50%, transparent 65%); transform: translateX(-120%); }
+.arm-dish:hover .arm-dish-photo::before { transform: translateX(120%); transition: transform 1.4s var(--arm-ease); }
+.arm-price-tag { transition: transform .6s var(--arm-ease), background-color .4s; }
+.arm-dish:hover .arm-price-tag { transform: translateY(-2px); background: #fff; }
+.arm-dish-copy h3 { transition: letter-spacing .7s var(--arm-ease); }
+.arm-dish:hover .arm-dish-copy h3 { letter-spacing: .01em; }
+.arm-dish-open i { transition: transform .7s var(--arm-ease), background-color .4s, color .4s, border-color .4s; }
+html.arm-js .arm-dish { transition: opacity 1.1s var(--arm-slow), transform 1.1s var(--arm-ease), border-color .5s, box-shadow .8s; transition-delay: calc(var(--k, 0) * 90ms), calc(var(--k, 0) * 90ms), 0s, 0s; }
+html.arm-js .arm-dish.is-in:hover { transform: translateY(-3px); }
+.arm-category-grid .arm-cat-card { transition: transform .8s var(--arm-ease), border-color .5s; }
+.arm-cat-card:hover { transform: translateY(-3px); }
+.arm-cat-name { transition: transform .7s var(--arm-ease); }
+.arm-cat-card:hover .arm-cat-name { transform: translateY(-3px); }
+html.arm-js .arm-category-grid.arm-reveal .arm-cat-card { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--arm-slow), transform 1s var(--arm-ease), border-color .5s; transition-delay: calc(var(--k, 0) * 90ms); }
+html.arm-js .arm-category-grid.arm-reveal.is-in .arm-cat-card { opacity: 1; transform: none; }
+html.arm-js .arm-category-grid.arm-reveal { opacity: 1; transform: none; }
+
+/* reviews: they arrive one after another, the stars light one by one */
+.arm-review { position: relative; overflow: hidden; transition: transform .8s var(--arm-ease), border-color .5s, box-shadow .8s var(--arm-ease); }
+.arm-review::after { content: '\201C'; position: absolute; right: 14px; top: -6px; font: 400 5rem/1 var(--arm-serif); color: rgba(255, 255, 255, .06); transition: color .6s, transform .8s var(--arm-ease); }
+.arm-review:hover { transform: translateY(-3px); border-color: #6a6a6a; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .9); }
+.arm-review:hover::after { color: rgba(255, 255, 255, .12); transform: translateY(4px); }
+.arm-stars .s { display: inline-block; opacity: .15; transform: scale(.7); transition: opacity .6s var(--arm-slow), transform .8s var(--arm-ease); transition-delay: calc(.35s + var(--s) * 110ms); }
+.is-in .arm-stars .s, .arm-stars:not(.arm-js-stars) .s { opacity: 1; transform: none; }
+html.arm-js .arm-reviews.arm-reveal { opacity: 1; transform: none; }
+html.arm-js .arm-reviews.arm-reveal .arm-review { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--arm-slow), transform 1s var(--arm-ease), border-color .5s, box-shadow .8s; }
+html.arm-js .arm-reviews.arm-reveal.is-in .arm-review { opacity: 1; transform: none; }
+html.arm-js .arm-reviews.arm-reveal .arm-review:nth-child(2) { transition-delay: .15s; }
+html.arm-js .arm-reviews.arm-reveal .arm-review:nth-child(3) { transition-delay: .3s; }
+html.arm-js .arm-reviews.arm-reveal.is-in .arm-review:hover { transform: translateY(-3px); transition-delay: 0s; }
+
+/* the carta: its contents arrive in a short cascade */
+.arm-carta[open] { animation: arm-carta-in .7s var(--arm-ease); }
+@keyframes arm-carta-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.arm-carta[open] .arm-carta-body > * { animation: arm-soft-in .9s var(--arm-ease) both; opacity: 0; transform: translateY(12px); }
+.arm-carta[open] .arm-carta-body > :nth-child(1) { animation-delay: .12s; }
+.arm-carta[open] .arm-carta-body > :nth-child(2) { animation-delay: .18s; }
+.arm-carta[open] .arm-carta-body > :nth-child(3) { animation-delay: .26s; }
+.arm-carta[open] .arm-carta-body > :nth-child(4) { animation-delay: .32s; }
+.arm-carta[open] .arm-carta-body > :nth-child(5) { animation-delay: .4s; }
+.arm-carta[open] .arm-carta-body > :nth-child(6) { animation-delay: .48s; }
+.arm-carta-price { display: inline-block; }
+.arm-carta-close { transition: transform .7s var(--arm-ease), background-color .4s; }
+.arm-carta.swap .arm-carta-body > *, .arm-carta.swap .arm-carta-photo img { animation: arm-swap .6s var(--arm-ease); }
+@media (max-width: 640px) { .arm-carta[open] { animation: arm-sheet-in .6s var(--arm-ease); } }
+
+/* section heads: title words + a slow wave */
+.arm-wave path { transition: stroke-dashoffset 1.8s var(--arm-ease) .3s; }
+.arm-count { opacity: 0; transition: opacity 1s var(--arm-slow) .4s; }
+.is-in .arm-count { opacity: 1; }
+html:not(.arm-js) .arm-count { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arm-img { opacity: 1; transform: none; filter: none; }
+  .arm-split .w > span, .arm-hero-copy > *, .arm-carta[open] .arm-carta-body > * { transform: none !important; opacity: 1 !important; }
+  .arm-hero-photo { clip-path: none; animation: none; }
+  .arm-stars .s, .arm-count { opacity: 1; transform: none; }
+}
+/* carta title: words animate on every open / swap (its text is rebuilt each time) */
+.arm-carta .arm-split .w > span { transform: none; transition: none; animation: arm-word 1s var(--arm-ease) both; animation-delay: calc(.2s + var(--i, 0) * 55ms); }
+@keyframes arm-word { from { transform: translateY(108%); } }
+.arm-menu-header h1.arm-split { --d: var(--arm-enter); }
+@media (prefers-reduced-motion: reduce) { .arm-carta .arm-split .w > span { animation: none; } }
