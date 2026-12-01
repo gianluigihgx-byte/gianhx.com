@@ -30,7 +30,7 @@ const doctorSlug='dr-juan-carlos-hernandez-guinea';
 const isMarlon = item.slug === 'marlon-mendez';
 const doctorReviewUrls={1:'https://search.google.com/local/writereview?placeid=ChIJ10srzC4xY48RPBQg11XZIWo',2:'https://search.google.com/local/writereview?placeid=ChIJP7ER00wvY48RIo8OBByD11E'};
 // The client's own accent for the shared GIANHX signal layer (intro, dock, QR).
-const accents={'medico-hgx':['#78dabb','#062019'],estela:['#f3bdba','#321e30'],ifg:['#70bdff','#092044'],seguros:['#73b0f9','#071632'],clinico:['#087e87','#ffffff'],editorial:['#9e573b','#ffffff'],contemporaneo:['#91efc5','#092522'],institucional:['#245075','#ffffff'],color:['#274abe','#ffffff']};
+const accents={'medico-hgx':['#78dabb','#062019'],estela:['#2f6a8a','#ffffff'],ifg:['#70bdff','#092044'],seguros:['#73b0f9','#071632'],clinico:['#087e87','#ffffff'],editorial:['#9e573b','#ffffff'],contemporaneo:['#91efc5','#092522'],institucional:['#245075','#ffffff'],color:['#274abe','#ffffff']};
 const [sigAccent,sigInk]=item.slug==='dr-juan-carlos-hernandez-guinea'?['#78dabb','#062019']:accents[style]??['#c8ff3d','#070b0a'];
 const settings = publication(item);
 if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');

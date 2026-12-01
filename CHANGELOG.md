@@ -40,3 +40,10 @@
 
 - Perfil del CEO (`/p/gianluigi-hernandez`, estilos y script en `public/ghx/ceo.*`): la tarjeta impresa con una capa Matrix. Terminal de bienvenida ("Despierta… / GIANHX te encontró. / Sigue al gato naranja."), lluvia de código con glifos GIANHX, nombre que se decodifica desde la lluvia, visor con lluvia dentro del retrato y credencial "Acceso: CEO", presentación como salida de terminal, "Elige tu pastilla" (Servicios, Portafolio, Contacto), reverso vivo con QR de puntos y Gian.
 - Misma dirección, mismo archivo de contacto (`/portfolio/gianluigi-hernandez.vcf`, ahora con cargo de CEO y URL de gianhx.com) y mismos enlaces.
+
+## GIANHX — Production V1.6
+
+- Perfil de Estela Marisher rediseñado con su marca (azul petróleo, aguamarina, rosa, crema; Playfair Display + Manrope) y su idea "de adentro hacia afuera": retrato en forma orgánica con anillos Ser → Hacer → Equipo → Empresa, camino del punto A al punto B en coaching.
+- Contenido nuevo editado desde su texto: tres pilares para empresas, cinco ejes de formación (acordeón), coaching (bases, método, para quién es y para quién no), inversión (sesión $40, Programa Metamorfosis $120 con cuotas), trayectoria y contacto.
+- Tres guías gratuitas descargables (comprimidas de 42 MB a 4.9 MB) en `/profiles/estela/`.
+- Anclas conservadas: `#servicios`, `#agendar`, `#eventos`, `#proyectos`, `#estela-contact`.
