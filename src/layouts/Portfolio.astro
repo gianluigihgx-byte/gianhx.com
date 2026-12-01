@@ -1,0 +1,74 @@
+---
+import { brand } from '../portfolio/brand';
+import Gian from '../components/portfolio/Gian.astro';
+import '../styles/portfolio.css';
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const organizationId = brand.origin + '/#organization';
+const founderId = brand.origin + '/#gianluigi-hernandez';
+const entities = path === '/' ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': organizationId, url: brand.origin, name: brand.name, description: brand.description, logo: brand.origin + brand.favicon, founder: { '@id': founderId } },
+    { '@type': 'Person', '@id': founderId, name: brand.founder, url: brand.origin + '/sobre-mi' },
+  ],
+} : null;
+const nav = [['/', 'Inicio'], ['/servicios','Servicios'], ['/proyectos','Proyectos'], ['/laboratorio','Laboratorio'], ['/sobre-mi','Sobre mí'], ['/contacto','Contacto']];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#050806"/>
+  {title && <title>{title}</title>}
+  {description && <meta name="description" content={description}/>}
+  <!-- Wix renders the remaining pages’ published title, social tags and canonical URL. -->
+  {path === '/' && <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>}
+  <link rel="icon" href={brand.favicon} type="image/svg+xml"/>
+  {entities && <script type="application/ld+json" set:html={JSON.stringify(entities)} />}
+  <script>import '../scripts/portfolio';</script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="nav wrap">
+    <a class="brand" href="/" aria-label={`Inicio de ${brand.name}`}>
+      <span class="brand-mark">{brand.name}</span>
+      <span class="brand-text">GIANLUIGI<br/>HERNÁNDEZ<small>CREATIVE × DIGITAL</small>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+      {nav.map(([href, label]) => <a href={href} class:list={[{ active: path === href }]} aria-current={path === href ? "page" : undefined}>{label}</a>)}
+    </nav>
+    <div class="nav-actions">
+      <span class="status">Disponible para proyectos</span>
+      <a class="button secondary" href="/contacto">Hablemos <span aria-hidden="true">↗</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </div>
+</header>
+<main id="contenido"><slot/></main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <a class="brand" href="/">
+        <span class="brand-mark">{brand.name}</span>
+        <span class="brand-text">GIANLUIGI<br/>HERNÁNDEZ<small>IDEAS, DISEÑO &amp; SISTEMAS</small>
+        </span>
+      </a>
+      <p class="muted" style="margin:20px 0 0">Algo extraño. Algo útil. Algo bien hecho.</p>
+    </div>
+    <div>
+      <div class="foot-links">
+        <a href="/servicios">Servicios</a>
+        <a href="/proyectos">Proyectos</a>
+        <a href="/perfiles">Perfiles digitales</a>
+        <a href="/sobre-mi">Sobre mí</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <p class="muted" style="margin-top:24px">© {brand.name} · {brand.founder}</p>
+    </div>
+  </div>
+</footer>
+<Gian/>
+</body></html>

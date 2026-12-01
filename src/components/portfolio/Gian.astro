@@ -1,0 +1,17 @@
+<aside class="chat-window" id="ghx-chat" role="dialog" aria-modal="false" aria-label="Gian, guía del portafolio" hidden>
+  <div class="chat-head"><strong><img src="/portfolio/gian-96.webp" width="30" height="30" alt=""/> Gian <span class="pill live" id="gian-mode">guía interactiva</span></strong><button type="button" id="chat-close" aria-label="Cerrar a Gian">×</button></div>
+  <div class="chat-body" id="chat-messages" role="log" aria-live="polite"><div class="bubble">¡Hey! Soy Gian. 🐈 ¿Qué quieres construir?</div></div>
+  <div class="chat-choices" aria-label="Opciones de la guía">
+    <button data-intent="web">Necesito una web</button><button data-intent="nfc">Perfiles y NFC</button>
+    <button data-intent="bot">Automatizaciones</button><button data-intent="work">Ver proyectos</button>
+    <button data-intent="brief">Cotizar</button><button data-intent="meeting">Pedir reunión</button>
+  </div>
+  <form class="gian-input" id="gian-input" hidden>
+    <label for="gian-text" id="gian-label">Tu idea</label>
+    <div><textarea id="gian-text" maxlength="700" rows="2" required></textarea><button class="mini-link" type="submit">Continuar</button></div>
+    <button id="gian-cancel" type="button">Volver a la guía</button>
+  </form>
+  <button id="gian-ai" type="button" class="mini-link" hidden>Hacer una pregunta con IA</button>
+  <p class="chat-note" id="gian-note">Recorrido guiado con respuestas preparadas. Elige un tema o prepara tu solicitud.</p>
+</aside>
+<button class="chat-launch" type="button" id="chat-launch" aria-controls="ghx-chat" aria-expanded="false" aria-label="Hablar con Gian"><img src="/portfolio/gian-96.webp" width="68" height="54" alt=""/><span class="online"></span></button>

@@ -1,0 +1,88 @@
+<div class="card-sample" data-card-sample data-finish="Negra">
+  <figure>
+    <figcaption>Frente</figcaption>
+    <div class="physical-card card-front">
+      <span class="sample-logo" data-sample-logo-text>LOGO</span>
+      <img data-sample-logo alt="Logo elegido" hidden width="58" height="30" />
+      <div class="card-name">
+        <strong data-sample-name>Tu nombre</strong>
+        <span data-sample-role>Tu profesión o marca</span>
+      </div>
+      <span class="card-nfc" aria-hidden="true">NFC</span>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>Reverso</figcaption>
+    <div class="physical-card card-back">
+      <div class="sample-data">
+        <strong>Conectemos</strong>
+        <span data-sample-contact>Tu teléfono o red</span>
+        <span data-sample-contact>Tu correo o sitio web</span>
+      </div>
+      <a href="/perfiles" class="sample-code" aria-label="Abrir el destino del QR de muestra" target="_blank" rel="noopener noreferrer">
+        <img src="/portfolio/nfc-qr-muestra.png" alt="QR de muestra hacia el catálogo de perfiles" width="198" height="198" />
+        <span>QR de muestra</span>
+      </a>
+    </div>
+  </figure>
+</div>
+
+<style>
+  .card-sample {
+    --surface: #17201e;
+    --shade: #080b0b;
+    --ink: #f2f6f2;
+    --soft: #b0beb5;
+    --edge: #45534b;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 30px);
+    max-width: 710px;
+    margin: 20px auto 0;
+  }
+  .card-sample[data-finish="Blanca"] {
+    --surface: #fffefa;
+    --shade: #dfebe2;
+    --ink: #14221a;
+    --soft: #3b5246;
+    --edge: #b6c9bd;
+  }
+  figure { margin: 0; min-width: 0; container-type: inline-size; }
+  figcaption { margin-bottom: 7px; color: #b7c7bc; font-size: .83rem; }
+  .physical-card {
+    position: relative;
+    display: flex;
+    aspect-ratio: 1.59;
+    align-items: center;
+    padding: 9%;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 4% 3%, var(--surface), var(--shade) 85%);
+    border: 1px solid var(--edge);
+    border-radius: 6cqw;
+    box-shadow: inset 0 1px 0 #ffffff19, 0 12px 25px #0003;
+  }
+  .card-front { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 5px; }
+  .sample-logo, [data-sample-logo] { max-width: 31%; min-height: 0; }
+  .sample-logo {
+    padding: .3em .5em;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    font-size: clamp(10px, 4cqw, 12px);
+    letter-spacing: .1em;
+  }
+  [data-sample-logo] { width: auto; height: clamp(18px, 14cqw, 42px); object-fit: contain; object-position: left center; }
+  .card-name { display: grid; gap: 2px; min-width: 0; max-width: 100%; }
+  .card-name strong { font-size: clamp(14px, 7cqw, 25px); line-height: 1.08; }
+  .card-name span, .sample-data span, .sample-code span { color: var(--soft); font-size: clamp(9px, 4.5cqw, 13px); }
+  .card-name :is(strong, span), .sample-data span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-nfc { position: absolute; top: 13%; right: 10%; color: var(--soft); font-size: clamp(8px, 4cqw, 12px); letter-spacing: .15em; }
+  .card-back { justify-content: space-between; gap: 5%; }
+  .sample-data { display: grid; min-width: 0; gap: .28em; }
+  .sample-data strong { font-size: clamp(11px, 6cqw, 20px); line-height: 1; }
+  .sample-code { display: grid; width: 37%; flex: none; justify-items: center; gap: 4px; text-decoration: none; text-align: center; }
+  .sample-code img { display: block; width: 100%; height: auto; border-radius: 3px; image-rendering: pixelated; }
+  .sample-code span { font-size: clamp(7px, 3.1cqw, 11px); }
+  @media (max-width: 480px) {
+    .card-sample { grid-template-columns: 1fr; max-width: 350px; }
+  }
+</style>

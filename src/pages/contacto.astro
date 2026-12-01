@@ -1,0 +1,58 @@
+---
+import { brand } from '../portfolio/brand';
+import { formUrl, whatsapp, email } from '../portfolio/contact';
+import Portfolio from '../layouts/Portfolio.astro';
+---
+<Portfolio>
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">05 / CONTACTO</div>
+    <h1>Hagamos algo<br/>
+      <span class="lime">que tenga sentido.</span>
+    </h1>
+    <p>No necesitas llegar con una solución definida. Cuéntame el problema, la idea o la oportunidad y encontraremos por dónde empezar.</p>
+  </div>
+</div>
+<section class="section wrap">
+  <div class="contact-layout">
+    <div class="reveal">
+      <div class="eyebrow">UNA CONVERSACIÓN PUEDE SER EL INICIO</div>
+      <h2 style="font-size:45px;margin:20px 0">Tu idea no tiene que estar terminada.</h2>
+      <p class="muted">Puedes solicitar un proyecto, consultar sobre NFC, preguntar por una web o simplemente contarme algo que quieras construir.</p>
+      <div class="contact-method">
+        <strong>01 · Cuéntame tu proyecto</strong>
+        <p>Un breve formulario para conocer necesidades y preparar una conversación útil.</p>
+        <div style="margin-top:15px">
+          <a class="button primary" href="#solicitud">Ir al formulario ↓</a>
+        </div>
+      </div>
+      <div class="contact-method">
+        <strong>02 · Habla con Gian</strong>
+        <p>Usa el pequeño asistente de la esquina inferior derecha para orientarte entre servicios y demos.</p>
+        <button class="mini-link" type="button" data-open-gian="">Abrir a Gian ↗</button>
+      </div>
+      <div class="contact-method">
+        <strong>03 · WhatsApp</strong>
+        <p>+503 6221 7476</p>
+        <div style="margin-top:14px">
+          <a class="mini-link" href={whatsapp}>Escríbeme por WhatsApp ↗</a>
+        </div>
+      </div>
+      <div class="contact-method">
+        <strong>04 · Correo electrónico</strong>
+        <p>
+          <a class="text-link" href={"mailto:" + email}>{email}</a>
+        </p>
+      </div>
+    </div>
+    <div class="form-panel reveal" id="solicitud">
+      <div class="eyebrow">SOLICITUDES · {brand.name}</div>
+      <h3 style="margin:13px 0 8px">Cuéntame tu proyecto.</h3>
+      <p class="muted" style="font-size:13px">Puedes pedir una cotización, reportar un problema o solicitar cambios en tu web, perfil NFC o menú. En el mensaje, incluye el enlace o el nombre del proyecto.</p>
+      <iframe title={`Formulario de solicitudes de ${brand.name}`} loading="lazy" src={formUrl}/>
+      <div class="fallback">¿No carga el formulario? <a class="text-link" href={formUrl}>Abrir formulario directamente ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</Portfolio>

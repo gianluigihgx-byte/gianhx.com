@@ -1,0 +1,72 @@
+---
+import Portfolio from '../layouts/Portfolio.astro';
+import { landingPath, restaurant } from '../wix/armonico/restaurant';
+---
+<Portfolio>
+  <section class="menu-intro wrap" aria-labelledby="menu-intro-title">
+    <div class="menu-intro-copy">
+      <p class="eyebrow">Menú digital NFC</p>
+      <h1 id="menu-intro-title">{restaurant.name}</h1>
+      <p class="menu-intro-description">En Armónico, la carta abre en el celular al acercarlo al stand de mesa o escanear el QR. Desde ahí puedes explorar las categorías, ver las fotos y consultar los precios.</p>
+      <div class="menu-intro-actions">
+        <a class="button primary" href={landingPath}>Ver menú de Armónico <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/contacto#solicitud">Quiero un menú NFC <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="menu-intro-photo">
+      <img
+        src="/portfolio/armonico-stand-portraits-900.webp"
+        srcset="/portfolio/armonico-stand-portraits-480.webp 480w, /portfolio/armonico-stand-portraits-900.webp 900w"
+        sizes="(max-width: 700px) calc(100vw - 48px), 440px"
+        width="900"
+        height="985"
+        alt="Stand NFC de Armónico Restobar con marco blanco y frente negro sobre una mesa del restaurante"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+  </section>
+</Portfolio>
+<style>
+  .menu-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vw, 6.5rem);
+  }
+  .menu-intro h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(3.25rem, 7.4vw, 6.5rem);
+  }
+  .menu-intro-description {
+    max-width: 39ch;
+    margin-bottom: 1.75rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+  }
+  .menu-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .875rem 1.5rem;
+  }
+  .menu-intro-photo {
+    width: min(100%, 440px);
+    justify-self: center;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid var(--line);
+  }
+  .menu-intro-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 700px) {
+    .menu-intro { grid-template-columns: 1fr; }
+    .menu-intro h1 { font-size: clamp(3rem, 12vw, 4.5rem); }
+    .menu-intro-photo { justify-self: start; }
+  }
+</style>

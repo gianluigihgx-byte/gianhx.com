@@ -1,0 +1,399 @@
+---
+import Portfolio from '../layouts/Portfolio.astro';
+import { plans, finishes, palettes, primarySocials, extraChannels, maintenanceOptions } from '../nfc/intake';
+import { whatsapp } from '../portfolio/contact';
+import CardSample from '../nfc/CardSample.astro';
+import { imageTypes, documentTypes } from '../nfc/attachment-rules';
+
+const types = Object.entries(plans);
+---
+<Portfolio title="Identidad NFC · Perfil digital y tarjeta | GIANHX" description="Elige tu tipo de perfil, comparte tus datos y define el estilo de tu tarjeta NFC.">
+  <section class="intake wrap">
+    <header class="intake-heading">
+      <p class="eyebrow">PERFILES DIGITALES · TARJETAS NFC</p>
+      <h1>Tu <span class="lime">Identidad NFC.</span></h1>
+      <p>Comparte tus datos, redes y servicios con un toque. Diseña tu tarjeta NFC y el perfil digital que la acompaña.</p>
+    </header>
+
+    <form class="intake-form" action="/api/solicitud-nfc" method="post" enctype="multipart/form-data" id="nfc-intake">
+      <fieldset class="intake-section">
+        <legend>Tipo de perfil</legend>
+        <div class="type-grid">
+          {types.map(([name, plan], index) => (
+            <label class="choice type-choice">
+              <input type="radio" name="plan" value={name} checked={index === 0} required />
+              <span><strong>{name}</strong><small>{plan.description}</small></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <section class="form-stage" aria-label="Información del perfil">
+          <fieldset class="intake-section">
+            <legend>Tu información</legend>
+            <div class="field-grid">
+              <label>Nombre <input name="firstName" autocomplete="given-name" required maxlength="60" /></label>
+              <label>Apellido <input name="lastName" autocomplete="family-name" required maxlength="60" /></label>
+              <label>¿A qué te dedicas? <input name="occupation" autocomplete="organization-title" required maxlength="120" /></label>
+              <label class="full">Cuéntanos un poco de ti <textarea name="bio" rows="3" required maxlength="600" placeholder="Qué haces y qué te gustaría que las personas sepan de ti."></textarea></label>
+              <label class="full">Correo para responderte <input name="replyEmail" type="email" autocomplete="email" required maxlength="254" />
+                <small>Lo usamos para dar seguimiento a tu solicitud. Si quieres publicarlo, añádelo en contacto y redes.</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="intake-section" id="nfc-contacts">
+            <legend>Redes sociales y contacto</legend>
+            <p class="hint" id="nfc-contact-hint">Estándar incluye hasta 5 redes o datos de contacto en total.</p>
+            <div class="field-grid primary-socials">
+              {primarySocials.map(({ key, name }) => (
+                <label>{name}
+                  <input name={key} data-social maxlength="250" placeholder="Enlace o @usuario" autocomplete="off" />
+                </label>
+              ))}
+            </div>
+            <div data-contact-rows></div>
+            <button class="text-link" type="button" data-add-contact>Añadir otro enlace o contacto</button>
+            <template data-contact-template>
+              <div class="contact-row">
+                <label><span>Tipo</span>
+                  <select name="channel" required>
+                    {extraChannels.map(channel => <option value={channel}>{channel}</option>)}
+                  </select>
+                </label>
+                <label><span>Dato o enlace</span><input name="contactValue" maxlength="250" /></label>
+                <button type="button" class="remove-contact" aria-label="Quitar este contacto">Quitar</button>
+              </div>
+            </template>
+          </fieldset>
+
+          <fieldset class="intake-section" data-plan-details="Plus" hidden disabled>
+            <legend>Qué quieres destacar</legend>
+            <div class="field-grid">
+              <label>Servicios o especialidades <textarea name="services" rows="3" maxlength="400"></textarea></label>
+              <label>Acción principal <input name="primaryAction" maxlength="120" placeholder="Ej. Reservar una consulta" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="intake-section" data-plan-details="Personalizado" hidden disabled>
+            <legend>Tu proyecto personalizado</legend>
+            <div class="field-grid">
+              <label class="full">¿Qué necesitas incluir? <textarea name="brief" rows="4" maxlength="1000" placeholder="Cuéntanos para quién es el perfil y qué secciones o funciones necesitas."></textarea></label>
+              <label class="full">¿Te interesa que mantengamos tu perfil actualizado?
+                <select name="maintenance">
+                  <option value="">Selecciona una opción</option>
+                  {maintenanceOptions.map(option => <option value={option}>{option}</option>)}
+                </select>
+              </label>
+            </div>
+            <aside class="direct-contact">
+              <div><strong>¿Necesitas algo más?</strong><p>Cuéntame por WhatsApp qué te gustaría agregar a tu perfil.</p></div>
+              <a class="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp · +503 6221 7476</a>
+            </aside>
+          </fieldset>
+      </section>
+
+      <section class="form-stage design-stage" aria-labelledby="design-heading">
+        <header class="design-heading">
+          <h2 id="design-heading">Diseño de tu Identidad NFC</h2>
+          <p class="hint">Elige el color físico de tu tarjeta y la paleta de tu perfil digital.</p>
+        </header>
+
+        <fieldset class="intake-section design-card">
+          <legend>Tarjeta NFC</legend>
+          <div class="finish-grid">
+            {finishes.map((finish, index) => (
+              <label class="choice finish-choice">
+                <input type="radio" name="finish" value={finish} checked={index === 0} required />
+                <span class:list={['finish-chip', { white: finish === 'Blanca' }]} aria-hidden="true"></span>
+                Base {finish.toLowerCase()}
+              </label>
+            ))}
+          </div>
+          <CardSample/>
+          <label class="choice custom-choice">
+            <input name="customCard" type="checkbox" value="yes" />
+            Quiero una tarjeta personalizada
+          </label>
+        </fieldset>
+
+        <fieldset class="intake-section">
+          <legend>Paleta del perfil digital</legend>
+          <div class="palette-grid">
+            {palettes.map(({ name, colors }, index) => (
+              <label class="choice palette-choice">
+                <span class="swatches" aria-hidden="true">
+                  {colors.map(color => <span style={{ backgroundColor: color }}></span>)}
+                </span>
+                <span class="finish-label"><input type="radio" name="palette" value={name} checked={index === 0} required />{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </section>
+
+      <fieldset class="intake-section intake-attachments">
+        <legend>Adjunta tus archivos</legend>
+        <p class="hint">Opcionales. Hasta 5 MB por archivo y 10 MB en total.</p>
+        <div class="field-grid">
+          <label>Fotografía personal
+            <input name="photoFile" type="file" accept={imageTypes.join(',')} />
+            <small>JPG, PNG o WebP</small>
+          </label>
+          <label>Logo de tu empresa
+            <input name="logoFile" type="file" accept={imageTypes.join(',')} />
+            <small>JPG, PNG o WebP</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section intake-materials" data-plan-details="Personalizado" hidden disabled>
+        <legend>Catálogo, CV y otros materiales</legend>
+        <div class="field-grid">
+          <label class="full">Materiales para tu perfil
+            <input name="documents" type="file" accept={documentTypes.join(',')} multiple />
+            <small>Hasta 3 archivos. PDF, JPG, PNG o WebP.</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="intake-submit">
+        <button type="submit" class="button primary">Enviar solicitud</button>
+        <p class="hint">Usaremos tus datos para revisar la solicitud y contactarte.</p>
+      </div>
+      <p class="submit-status" role="status" tabindex="-1" hidden></p>
+      <noscript><p>Activa JavaScript para añadir redes y ver las preguntas de cada tipo de perfil.</p></noscript>
+    </form>
+  </section>
+</Portfolio>
+
+<script>
+  import { plans, urlChannels } from '../nfc/intake';
+  import { maxAttachmentBytes, maxCombinedBytes, maxDocuments } from '../nfc/attachment-rules';
+
+  const form = document.querySelector<HTMLFormElement>('#nfc-intake')!;
+  const rows = form.querySelector<HTMLElement>('[data-contact-rows]')!;
+  const template = form.querySelector<HTMLTemplateElement>('[data-contact-template]')!;
+  const add = form.querySelector<HTMLButtonElement>('[data-add-contact]')!;
+  const hint = form.querySelector<HTMLElement>('#nfc-contact-hint')!;
+  const status = form.querySelector<HTMLElement>('.submit-status')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const sections = form.querySelectorAll<HTMLFieldSetElement>('[data-plan-details]');
+
+  const sample = form.querySelector<HTMLElement>('[data-card-sample]')!;
+  const sampleLogo = sample.querySelector<HTMLImageElement>('[data-sample-logo]')!;
+  const sampleLogoText = sample.querySelector<HTMLElement>('[data-sample-logo-text]')!;
+  const logoInput = form.querySelector<HTMLInputElement>('input[name="logoFile"]')!;
+  let logoPreviewUrl: string | undefined;
+
+  function selectedPlan() {
+    return form.querySelector<HTMLInputElement>('input[name="plan"]:checked')!.value as keyof typeof plans;
+  }
+
+  function publicContacts() {
+    const contacts = form.querySelectorAll<HTMLInputElement>('[data-social], input[name="contactValue"]');
+    return [...contacts].filter(input => !input.disabled).map(input => input.value.trim()).filter(Boolean);
+  }
+
+  function syncPreview() {
+    const read = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!.value.trim();
+    const firstName = read('firstName');
+    const lastName = read('lastName');
+    sample.dataset.finish = form.querySelector<HTMLInputElement>('input[name="finish"]:checked')!.value;
+    sample.querySelector('[data-sample-name]')!.textContent = [firstName, lastName].filter(Boolean).join(' ') || 'Tu nombre';
+    sample.querySelector('[data-sample-role]')!.textContent = read('occupation') || 'Tu profesión o marca';
+    sampleLogoText.textContent = [firstName, lastName].map(word => Array.from(word)[0] ?? '').join('').toLocaleUpperCase('es') || 'LOGO';
+    const contacts = publicContacts();
+    sample.querySelectorAll('[data-sample-contact]').forEach((line, i) => {
+      line.textContent = contacts[i] || (i === 0 ? 'Tu teléfono o red' : 'Tu correo o sitio web');
+    });
+  }
+
+  function syncLogo() {
+    if (logoPreviewUrl) URL.revokeObjectURL(logoPreviewUrl);
+    logoPreviewUrl = undefined;
+    const logo = logoInput.files?.[0];
+    if (logo && logo.size <= maxAttachmentBytes && ['image/jpeg', 'image/png', 'image/webp'].includes(logo.type)) {
+      logoPreviewUrl = URL.createObjectURL(logo);
+      sampleLogo.src = logoPreviewUrl;
+    } else {
+      sampleLogo.removeAttribute('src');
+    }
+    sampleLogo.hidden = !logoPreviewUrl;
+    sampleLogoText.hidden = Boolean(logoPreviewUrl);
+  }
+
+  function syncPlan() {
+    const plan = selectedPlan();
+    const { limit } = plans[plan];
+    for (const section of sections) {
+      section.hidden = section.dataset.planDetails !== plan;
+      section.disabled = section.hidden;
+    }
+    [...rows.children].forEach((row, index) => {
+      const contactRow = row as HTMLElement;
+      contactRow.hidden = index >= limit;
+      for (const control of contactRow.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input, select, button')) {
+        control.disabled = contactRow.hidden;
+      }
+    });
+    const count = publicContacts().length;
+    add.disabled = rows.children.length >= limit || count >= limit;
+    hint.textContent = plan === 'Estándar' || count >= limit
+      ? `${count} de ${limit} redes o datos de contacto.${count > limit ? ' Quita los que exceden el límite.' : ''}`
+      : 'Agrega las redes y los datos de contacto que deseas publicar.';
+    syncPreview();
+  }
+
+  add.addEventListener('click', () => {
+    const row = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const select = row.querySelector<HTMLSelectElement>('select')!;
+    const input = row.querySelector<HTMLInputElement>('input')!;
+    const remove = row.querySelector<HTMLButtonElement>('button')!;
+    const updateInput = () => {
+      const phone = select.value === 'WhatsApp' || select.value === 'Teléfono';
+      input.type = phone ? 'tel' : select.value === 'Correo' ? 'email' : urlChannels.some(channel => channel === select.value) ? 'url' : 'text';
+      input.placeholder = phone ? '+503 7000 0000' : select.value === 'Correo' ? 'hola@ejemplo.com' : 'https:// o @usuario';
+    };
+    select.addEventListener('change', updateInput);
+    remove.addEventListener('click', () => {
+      row.remove();
+      syncPlan();
+      add.focus();
+    });
+    rows.append(row);
+    updateInput();
+    syncPlan();
+    select.focus();
+  });
+
+  form.addEventListener('input', syncPlan);
+  form.addEventListener('change', syncPlan);
+  logoInput.addEventListener('change', syncLogo);
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    status.hidden = true;
+
+    try {
+      const { limit } = plans[selectedPlan()];
+      if (publicContacts().length > limit) throw new Error(`Puedes incluir hasta ${limit} redes o datos de contacto.`);
+      const payload = new FormData(form);
+      const documents = payload.getAll('documents').filter(value => value instanceof File && value.size);
+      const files = [...payload.values()].filter(value => value instanceof File && value.size);
+      if (documents.length > maxDocuments) throw new Error('Puedes adjuntar hasta tres materiales.');
+      if (files.some(file => file.size > maxAttachmentBytes)) throw new Error('Cada archivo puede pesar hasta 5 MB.');
+      if (files.reduce((total, file) => total + file.size, 0) > maxCombinedBytes) {
+        throw new Error('Los archivos pueden sumar hasta 10 MB.');
+      }
+      if (files.length) submit.textContent = 'Subiendo archivos…';
+      // A named form input can shadow the form.action property.
+      const endpoint = form.getAttribute('action');
+      if (!endpoint) throw new Error('El formulario no tiene una dirección de envío.');
+      const response = await fetch(endpoint, { method: 'POST', body: payload });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        throw new Error(result?.message || (response.status === 413
+          ? 'Los archivos superan el tamaño permitido.'
+          : 'No pudimos confirmar el envío. Tus datos siguen en el formulario. Inténtalo de nuevo.'));
+      }
+      form.reset();
+      rows.replaceChildren();
+      syncLogo();
+      syncPlan();
+      status.textContent = 'Recibimos tu solicitud. Te contactaremos al correo que compartiste.';
+      status.dataset.state = 'success';
+    } catch (error) {
+      status.textContent = error instanceof Error && error.name === 'Error'
+        ? error.message
+        : 'No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.';
+      status.dataset.state = 'error';
+    } finally {
+      status.hidden = false;
+      status.focus();
+      submit.disabled = false;
+      submit.textContent = 'Enviar solicitud';
+    }
+  });
+  syncPlan();
+</script>
+
+<style>
+  .intake { padding-block: clamp(56px, 9vw, 116px); }
+  .intake-heading { margin-bottom: 38px; max-width: 740px; }
+  .intake-heading h1 { font-size: clamp(38px, 7vw, 78px); line-height: 1.04; margin: 13px 0 16px; }
+  .intake-heading > p:last-child { max-width: 560px; color: #aab9b0; line-height: 1.65; }
+  .intake-form { background: #0b100d; border: 1px solid #29362c; border-radius: 22px; padding: clamp(17px, 4vw, 44px); }
+  .intake-section { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+  .intake-section + .intake-section { margin-top: 30px; }
+  .intake-section legend { color: #e7eee9; font-size: 1.23rem; font-weight: 650; padding: 0; margin-bottom: 13px; }
+  .type-grid, .field-grid, .finish-grid, .palette-grid, .contact-row { display: grid; gap: 12px; }
+  .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-stage { margin-top: 32px; padding-top: 30px; border-top: 1px solid #29362c; }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-grid.primary-socials { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
+  .direct-contact {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px;
+    margin-top: 17px; padding: 15px; border: 1px solid #3c5a43; border-radius: 10px; background: #122017;
+  }
+  .direct-contact p { margin: 4px 0 0; color: #aab9b0; font-size: .87rem; }
+  .direct-contact .button { white-space: normal; }
+  .design-stage { border: 1px solid #34473a; border-radius: 16px; background: #101913; padding: clamp(14px, 3.5vw, 30px); }
+  .design-heading h2 { margin: 0 0 7px; font-size: clamp(1.55rem, 4vw, 2rem); line-height: 1.14; }
+  .design-heading { margin-bottom: 20px; }
+  .finish-grid { grid-template-columns: repeat(2, minmax(0, 180px)); }
+  .palette-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); }
+  .field-grid .full { grid-column: 1 / -1; }
+  .field-grid label, .contact-row label { display: grid; align-content: start; gap: 7px; color: #dbe6de; font-size: .9rem; }
+  .field-grid input, .field-grid select, .field-grid textarea, .contact-row input, .contact-row select {
+    width: 100%; min-width: 0; border: 1px solid #3b4a40; border-radius: 9px; background: #101914;
+    color: #f0f6f2; padding: 10px 12px; font: inherit; font-size: 1rem; color-scheme: dark;
+  }
+  .intake-attachments { margin-top: 30px; padding-top: 20px; border-top: 1px solid #29362c; }
+  .intake-attachments legend { float: left; width: 100%; }
+  .intake-attachments .hint { clear: both; }
+  .field-grid input[type="file"] { padding: 7px; color: #e7eee9; font-size: .9rem; }
+  .field-grid input[type="file"]::file-selector-button {
+    border: 1px solid #567052; border-radius: 6px; padding: 8px 10px;
+    margin-right: 8px; background: #1c3020; color: #c7f897; font: inherit; cursor: pointer;
+  }
+  .field-grid textarea { resize: vertical; }
+  .field-grid input::placeholder, .field-grid textarea::placeholder, .contact-row input::placeholder { color: #9aa99f; }
+  .intake-form :is(input, select, textarea, button):focus-visible { outline: 2px solid #b6f765; outline-offset: 3px; }
+  .choice { display: flex; border: 1px solid #35433a; border-radius: 12px; padding: 12px; cursor: pointer; background: #121c15; color: #edf5ee; }
+  .choice:has(input:checked) { border-color: #b6f765; background: #172619; }
+  .choice input { accent-color: #b6f765; margin: 0; flex: none; }
+  .type-choice { align-items: flex-start; gap: 9px; }
+  .type-choice input { margin-top: 4px; }
+  .type-choice strong { display: block; margin-bottom: 4px; }
+  .type-choice small, .hint, .field-grid small { display: block; color: #aab9b0; font-size: .85rem; line-height: 1.45; }
+  .hint { margin: 0 0 12px; }
+  .contact-row { grid-template-columns: minmax(102px, .75fr) minmax(0, 1.45fr) auto; align-items: end; margin-bottom: 12px; }
+  .contact-row[hidden] { display: none; }
+  [data-add-contact], .remove-contact { color: #b6f765; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; padding: 8px 0; }
+  [data-add-contact]:disabled { opacity: .5; cursor: default; }
+  .remove-contact { color: #dbe6de; padding: 10px 0; font-size: .83rem; }
+  .finish-choice, .custom-choice { align-items: center; gap: 8px; }
+  .finish-choice { font-size: .9rem; }
+  .finish-chip { width: 20px; height: 14px; flex: none; border: 1px solid #707b74; border-radius: 4px; background: #111; }
+  .finish-chip.white { background: #f3f4ee; }
+  .custom-choice { width: fit-content; margin: 20px auto 0; }
+  .palette-choice { flex-direction: column; gap: 9px; min-width: 0; padding: 9px; }
+  .finish-label { display: flex; align-items: center; gap: 6px; font-size: .82rem; overflow-wrap: anywhere; }
+  .swatches { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+  .swatches span { flex: 1; }
+  .intake-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 19px; margin-top: 30px; padding-top: 22px; border-top: 1px solid #29362c; }
+  .intake-submit .hint { margin: 0; }
+  .submit-status { color: #e9f1eb; margin: 15px 0 0; padding: 13px 15px; border: 1px solid #5b7f54; border-radius: 10px; }
+  .submit-status[data-state="error"] { border-color: #b86c59; }
+  @media (max-width: 530px) {
+    .type-grid, .field-grid, .field-grid.primary-socials { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { padding: 9px; }
+    .contact-row { grid-template-columns: minmax(90px, 1fr) minmax(0, 1.45fr); gap: 5px 9px; }
+    .remove-contact { grid-column: 2; justify-self: end; padding: 3px 0 8px; }
+  }
+</style>

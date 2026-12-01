@@ -1,0 +1,41 @@
+---
+import { intakePath } from '../nfc/intake';
+import Portfolio from '../layouts/Portfolio.astro';
+import Projects from '../components/portfolio/Projects.astro';
+import CardGallery from '../components/portfolio/CardGallery.astro';
+import Profiles from '../components/portfolio/Profiles.astro';
+---
+<Portfolio>
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">CATÁLOGO / NFC</div>
+    <h1>Perfiles que conectan<br/>
+      <span class="lime">el mundo físico y digital.</span>
+    </h1>
+    <p>Ejemplos publicados y demostraciones del sistema de perfiles y stands NFC. Cada proyecto se identifica según su estado.</p>
+  </div>
+</div>
+<section class="section wrap">
+  <div class="panel" style="margin-bottom:25px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">DIRECTORIO VIVO / WIX CMS</div>
+      <h3 style="margin:12px 0 6px">Más perfiles, un mismo sistema.</h3>
+      <p class="muted" style="margin:0;font-size:13px">Explora los perfiles publicados y las muestras por profesión.</p>
+    </div>
+    <a class="button secondary" href="/perfiles#sectores">Abrir catálogo vivo ↗</a>
+  </div>
+  <Projects mode="nfc"/>
+</section>
+<CardGallery/>
+<Profiles/>
+<section class="section wrap" style="padding-top:0">
+  <div class="cta-band">
+    <div>
+      <h2>¿Cómo se vería <span class="lime">el tuyo?</span>
+      </h2>
+      <p>Los perfiles se diseñan para tu información, necesidades y estilo.</p>
+    </div>
+    <a class="button primary" href={intakePath}>Solicita tu Identidad NFC</a>
+  </div>
+</section>
+</Portfolio>

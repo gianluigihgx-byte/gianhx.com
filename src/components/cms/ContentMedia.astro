@@ -1,0 +1,21 @@
+---
+import { httpsMedia, text } from '../../products/policy';
+import type { CmsItem } from '../../wix/cms/types';
+
+interface Props {
+  item: CmsItem;
+}
+const { item } = Astro.props;
+const video = httpsMedia(item.contentVideo);
+const document = httpsMedia(item.publicDocument);
+const label = text(item.documentLabel, 80) ?? 'Abrir documento';
+---
+{(video || document) && <div class="cms-media">
+  {video && <video src={video} controls playsinline preload="none" aria-label="Video del proyecto" />}
+  {document && <p><a href={document} target="_blank" rel="noopener noreferrer">{label} ↗</a></p>}
+</div>}
+<style>
+  .cms-media { display: grid; gap: .75rem; margin-block: 1rem; }
+  .cms-media video { width: 100%; display: block; border-radius: .75rem; }
+  .cms-media a { text-decoration: underline; text-underline-offset: .25em; }
+</style>

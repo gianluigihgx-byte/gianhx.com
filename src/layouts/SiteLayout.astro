@@ -1,0 +1,10 @@
+---
+import { brand } from '../portfolio/brand';
+import '../styles/global.css';
+const { title, description, image, indexable = true, profile = false, wixManaged = !profile } = Astro.props;
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>{!wixManaged && <title>{title}</title>}{!wixManaged && description && <meta name="description" content={description}/>}
+{!wixManaged && <meta property="og:title" content={title} />}
+{!wixManaged && description && <meta property="og:description" content={description} />}
+{!wixManaged && image && <meta property="og:image" content={image} />}
+{!indexable && <meta name="robots" content="noindex" />}{!profile && <link rel="icon" href={brand.favicon} type="image/svg+xml" />}<slot name="seo-tags" /></head><body>{!profile && <header class="site-header"><a class="brand" href="/"><b>{brand.name}</b></a><a href="/#sectores">Explorar estilos ↗</a></header>}<main><slot /></main>{!profile && <footer class="site-footer">{brand.name} · Perfiles digitales para conexiones reales.</footer>}</body></html>

@@ -1,0 +1,51 @@
+---
+import { publication, selectSeo } from '../../products/policy';
+import ContentMedia from '../../components/cms/ContentMedia.astro';
+import { brand } from '../../portfolio/brand';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EstelaProfile from '../../components/EstelaProfile.astro';
+import IfgProfile from '../../components/IfgProfile.astro';
+import InsuranceProfile from '../../components/InsuranceProfile.astro';
+import MedicalProfile from '../../components/MedicalProfile.astro';
+import StandProfile from '../../components/StandProfile.astro';
+import { getItemBy } from '../../wix/cms/items';
+let item = null;
+try { item = await getItemBy('Profiles', 'slug', Astro.params.slug); } catch (error) { console.error('Profile unavailable', error); }
+if (!item || !item.active || !publication(item).published) return new Response('Perfil no disponible', { status: 404 });
+const clean = value => String(value ?? '').trim();
+const url = value => { try { const u = new URL(clean(value)); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
+const digits = value => clean(value).replace(/[^\d]/g,'');
+const phone=digits(item.phone), whatsapp=digits(item.whatsapp), booking=url(item.bookingUrl), website=url(item.websiteUrl);
+const style=['clinico','editorial','contemporaneo','institucional','color','medico-hgx','seguros','ifg','estela'].includes(item.style) ? item.style : 'editorial';
+const socials=[['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],['LinkedIn',item.linkedinUrl],['TikTok',item.tiktokUrl],[clean(item.otherSocialLabel)||'Otro enlace',item.otherSocialUrl]].map(([label,link])=>({label,href:url(link)})).filter(s=>s.href).slice(0,5);
+const doctorSlug='dr-juan-carlos-hernandez-guinea';
+const isMarlon = item.slug === 'marlon-mendez';
+const doctorReviewUrls={1:'https://search.google.com/local/writereview?placeid=ChIJ10srzC4xY48RPBQg11XZIWo',2:'https://search.google.com/local/writereview?placeid=ChIJP7ER00wvY48RIo8OBByD11E'};
+const settings = publication(item);
+if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
+const seo = selectSeo(item, {
+  title: `${item.name} · ${item.role}${item.slug === doctorSlug ? ' | Guinea Ortopeda' : ''}`,
+  description: `${item.name}, ${item.role}. Contacto y ubicaciones.`,
+  image: typeof item.photo === 'string' ? item.photo : undefined,
+});
+const locations=[1,2,3,4].map(n=>({name:clean(item[`location${n}Name`]),address:clean(item[`location${n}Address`]),hours:clean(item[`location${n}Hours`]),phone:digits(item[`location${n}Phone`]),map:url(item[`location${n}MapUrl`]),review:item.slug===doctorSlug?doctorReviewUrls[n]||url(item[`location${n}ReviewUrl`]):''})).filter(l=>l.name||l.address||l.map);
+const initials=clean(item.name).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||brand.name;
+const demo=clean(item.name).toLowerCase().includes('muestra');
+const vcard=['BEGIN:VCARD','VERSION:3.0',`FN:${clean(item.name).replace(/[\n;\\]/g,' ')}`,(whatsapp||phone)?`TEL;TYPE=WORK:+${whatsapp||phone}`:'',item.email?`EMAIL:${clean(item.email)}`:'',website?`URL:${website}`:'','END:VCARD'].filter(Boolean).join('\r\n');
+---
+<SiteLayout profile {...seo} indexable={settings.indexable}>
+{isMarlon && <meta slot="seo-tags" name="twitter:title" content={seo.title} />}
+{item.slug===doctorSlug ? <StandProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials.filter(s=>['Instagram','Facebook','TikTok'].includes(s.label)).map(s=>({name:s.label,href:s.href}))} emergency={digits(item.emergencyPhone)} /> : style==='medico-hgx' ? <MedicalProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials} vcard={vcard} /> : style==='estela' ? <EstelaProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='ifg' ? <IfgProfile item={item} phone={phone} website={website} /> : style==='seguros' ? (
+  <InsuranceProfile item={item} phone={phone} whatsapp={whatsapp} portrait={isMarlon ? '/profiles/marlon-mendez/portrait.jpeg' : undefined} showCoverageGuide={isMarlon} />
+) : <>
+<div class={`profile-page theme-${style}`}><article class="profile-shell"><div class="profile-top">{item.photo ? <img class="profile-photo" src={item.photo} alt={`Retrato de ${item.name}`} /> : <div class="monogram" aria-hidden="true">{initials}</div>}</div><div class="profile-content"><span class="kicker">{demo ? 'DISEÑO DE MUESTRA · ' : ''}{item.sector}</span><h1>{item.name}</h1><p class="role">{item.role}</p>{item.organization && <p class="org">{item.organization}</p>}{item.tagline && <p class="tagline">{item.tagline}</p>}
+{(booking||whatsapp||phone||website) && <div class="actions">{booking ? <a class="primary" href={booking} target="_blank" rel="noopener noreferrer">Agendar cita ↗</a> : whatsapp ? <a class="primary" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">{item.sector==='salud'?'Agendar por WhatsApp ↗':'Conversemos por WhatsApp ↗'}</a> : website ? <a class="primary" href={website} target="_blank" rel="noopener noreferrer">{item.websiteLabel||'Visitar sitio web'} ↗</a> : <a class="primary" href={`tel:+${phone}`}>Llamar</a>}
+{(whatsapp||phone) && <div class="action-row">{whatsapp && <a class="secondary" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}{phone && <a class="secondary" href={`tel:+${phone}`}>Llamar ↗</a>}</div>}
+{!demo && <a class="tertiary" href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`} download={`${item.slug}.vcf`}>Guardar contacto ↓</a>}
+{website && (booking||whatsapp||phone) && <a class="secondary" href={website} target="_blank" rel="noopener noreferrer">{item.websiteLabel||'Sitio web / catálogo'} ↗</a>}</div>}
+{locations.length>0 && <section class="section"><p class="section-label">UBICACIONES</p>{locations.map(loc=><div class="location"><strong>{loc.name||'Ubicación'}</strong>{loc.address && <p>{loc.address}</p>}{loc.hours && <p>Horario: {loc.hours}</p>}{loc.phone && <p><a href={`tel:+${loc.phone}`}>Llamar a esta sede ↗</a></p>}{loc.map && <a href={loc.map} target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>}</div>)}</section>}
+{socials.length>0 && <section class="section"><p class="section-label">EN REDES</p><div class="socials">{socials.map(s=><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}</div></section>}
+<ContentMedia item={item} />
+<p class="profile-foot">PERFIL DIGITAL POR <a href="/">{brand.name}</a></p></div></article></div>
+</>}
+</SiteLayout>

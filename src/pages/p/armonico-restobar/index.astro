@@ -1,0 +1,74 @@
+---
+import { publication } from '../../../products/policy';
+import { productSettings } from '../../../products/settings';
+import ArmonicoLayout from "../../../layouts/ArmonicoLayout.astro";
+import { readArmonicoMenu } from "../../../wix/armonico/menu";
+import { menuPath, restaurant } from "../../../wix/armonico/restaurant";
+
+const config = productSettings('armonico-landing');
+const menu = await readArmonicoMenu().catch((error) => {
+  console.error("Armónico menu unavailable", error);
+  return [];
+});
+const dishes = menu.flatMap((category) => category.dishes);
+const hero = dishes.find((dish) => dish.slug === "taquiza-familiar" && dish.image) ??
+  dishes.find((dish) => dish.image);
+const settings = publication(await config, false);
+if (!settings.published) return new Response('Producto no disponible', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+<ArmonicoLayout indexable={settings.indexable} activePage="home">
+  <section class="arm-hero" aria-labelledby="arm-title">
+    <div class="arm-hero-copy">
+      <p class="arm-eyebrow">Soyapango, El Salvador</p>
+      <h1 id="arm-title" class="arm-wordmark">
+        <img src="/armonico/wordmark.png" width="960" height="960" alt="Armónico Resto Bar" />
+      </h1>
+      <p>Tacos, hamburguesas al carbón y bebidas para compartir.</p>
+      <div class="arm-actions">
+        <a class="arm-btn arm-btn-main" href={menuPath}>Ver menú</a>
+        <a class="arm-btn arm-btn-line" href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+    {hero && <div class="arm-hero-photo">
+      <img src={hero.image} alt={hero.title} fetchpriority="high" decoding="async" />
+    </div>}
+  </section>
+
+  {menu.length > 0 && <section class="arm-section" aria-labelledby="explorar-carta">
+    <h2 id="explorar-carta">Explora el menú</h2>
+    <nav class="arm-category-grid" aria-label="Categorías del menú">
+      {menu.map((category) => <a href={`${menuPath}#${category.slug}`}>{category.title}</a>)}
+    </nav>
+  </section>}
+
+  <section class="arm-section arm-visit" id="visitanos" aria-labelledby="arm-location">
+    <div>
+      <h2 id="arm-location">Visítanos</h2>
+      <p>{restaurant.address}</p>
+      <p><a href="tel:+50376757833">{restaurant.phoneDisplay}</a></p>
+      <p><a class="arm-btn arm-btn-line" href={restaurant.map} target="_blank" rel="noopener noreferrer">Cómo llegar</a></p>
+    </div>
+    <div class="arm-hours">
+      <h3>Horario</h3>
+      <dl>
+        {restaurant.hours.map(([day, hours]) => <div><dt>{day}</dt><dd>{hours}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="arm-section" id="resenas" aria-labelledby="arm-reviews">
+    <h2 id="arm-reviews">Reseñas en Google</h2>
+    <div class="arm-reviews">
+      {restaurant.highlights.map((review) => <article class="arm-review">
+        <p class="arm-stars" aria-label="5 de 5 estrellas">★★★★★</p>
+        <p>{review.summary}</p>
+        <h3>{review.name}</h3>
+      </article>)}
+    </div>
+    <div class="arm-actions arm-review-actions">
+      <a class="arm-btn arm-btn-main" href={restaurant.writeReview} target="_blank" rel="noopener noreferrer">Deja tu reseña</a>
+      <a class="arm-btn arm-btn-line" href={restaurant.reviews} target="_blank" rel="noopener noreferrer">Leer reseñas en Google</a>
+    </div>
+  </section>
+</ArmonicoLayout>

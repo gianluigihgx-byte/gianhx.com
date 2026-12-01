@@ -1,0 +1,76 @@
+---
+import { brand } from '../portfolio/brand';
+import Portfolio from '../layouts/Portfolio.astro';
+---
+<Portfolio>
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">DEMO / PERFIL DIGITAL</div>
+    <h1>Una presentación personal<br/>
+      <span class="lime">que evoluciona contigo.</span>
+    </h1>
+    <p>Este perfil demuestra cómo un enlace, una tarjeta NFC o un código QR pueden convertirse en una experiencia digital útil.</p>
+  </div>
+</div>
+<section class="profile-wrap wrap">
+  <div class="profile-layout">
+    <div class="reveal">
+      <div class="eyebrow">GIANLUIGI HERNÁNDEZ / {brand.name}</div>
+      <h2 style="margin:20px 0">No es una tarjeta.<br/>Es el principio de una conexión.</h2>
+      <p class="muted">Una tarjeta física puede abrir un perfil actualizado con tus servicios, datos, portafolio y contacto. El contenido cambia; la tarjeta sigue siendo la misma.</p>
+      <div class="feature-bits" style="grid-template-columns:repeat(2,1fr);margin:30px 0">
+        <div class="feature-bit">
+          <span class="num">01</span>
+          <strong>Una sola URL</strong>
+          <small>Tu información en un lugar.</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">02</span>
+          <strong>Contenido flexible</strong>
+          <small>Actualiza sin reimprimir.</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">03</span>
+          <strong>Contacto directo</strong>
+          <small>Menos pasos para conectar.</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">04</span>
+          <strong>NFC + QR</strong>
+          <small>Dos formas de acceder.</small>
+        </div>
+      </div>
+      <p class="note">Perfil de demostración de {brand.name} con mis datos profesionales de contacto.</p>
+      <div style="margin-top:24px">
+        <a class="button primary" href="/contacto">Quiero un perfil como este <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="profile-display reveal">
+      <div class="profile-device">
+        <div class="profile-cover">
+          <img src="/portfolio/gian-640.webp" alt="Gian" srcset="/portfolio/gian-96.webp 96w, /portfolio/gian-320.webp 320w, /portfolio/gian-640.webp 640w, /portfolio/gian-789.webp 789w" sizes="(max-width: 650px) 65vw, 380px" width="789" height="626" decoding="async" loading="lazy"/>
+        </div>
+        <h2>Gianluigi Hernández</h2>
+        <p class="subtitle">Comunicación · Diseño · Tecnología</p>
+        <div style="display:flex;justify-content:center;margin-top:12px">
+          <span class="pill live">{brand.name} / Perfil digital</span>
+        </div>
+        <div class="profile-actions">
+          <a class="button primary" href="/contacto">✳ &#160; Hablemos de tu idea ↗</a>
+          <a class="button secondary" href="/proyectos">◈ &#160; Ver mis proyectos ↗</a>
+        </div>
+        <div class="profile-contact">
+          <a id="download-vcard" href="/portfolio/gianluigi-hernandez.vcf" download="gianluigi-hernandez.vcf">Guardar contacto</a>
+          <a id="copy-link" href="#">Copiar enlace</a>
+          <a href="/servicios">Servicios</a>
+          <a href="/laboratorio">Laboratorio</a>
+          <a href="https://wa.me/50362217476">WhatsApp ↗</a>
+          <a href="mailto:gianluigi.ghx@gmail.com">Correo ↗</a>
+        </div>
+        <p style="font-size:10px;color:#8ea19a;text-align:center;margin-top:20px">DISEÑADO POR {brand.name} · DEMOSTRACIÓN INTERACTIVA</p>
+      </div>
+    </div>
+  </div>
+</section>
+</Portfolio>

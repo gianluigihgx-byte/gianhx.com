@@ -1,0 +1,318 @@
+---
+import { brand } from '../portfolio/brand';
+import { httpsMedia, text } from '../products/policy';
+import type { CmsItem } from '../wix/cms/types';
+import CoverageGuide from './insurance/CoverageGuide.astro';
+
+interface Props {
+  item: CmsItem;
+  phone: string;
+  whatsapp: string;
+  portrait?: string;
+  showCoverageGuide?: boolean;
+}
+
+const { item, phone, whatsapp, portrait, showCoverageGuide } = Astro.props;
+const logo = httpsMedia(item.photo);
+const email = text(item.email, 254);
+const contactHref = `/contact/${encodeURIComponent(String(item.slug))}.vcf`;
+const contactNumber = phone || whatsapp;
+const description = text(item.tagline, 500);
+const address = text(item.location1Address, 250);
+const map = httpsMedia(item.location1MapUrl);
+---
+
+<div class="insurance-page">
+  <article class="insurance-card" aria-labelledby="profile-name">
+    {logo && <div class="brand-bar"><div class="logo-panel"><img src={logo} alt={`Logotipo de ${item.name}`} width="500" height="500" /></div></div>}
+    {portrait && <div class="portrait-stage">
+      <div class="portrait-frame">
+        <img src={portrait} alt={`Retrato de ${item.name}`} width="853" height="1280" fetchpriority="high" />
+      </div>
+    </div>}
+    <header class="identity">
+      <h1 id="profile-name">{item.name}</h1>
+      <p>{item.role}</p>
+    </header>
+    {description && <p class="profile-description">{description}</p>}
+
+    <nav class="quick-actions" aria-label="Acciones de contacto">
+      {whatsapp && <a class="whatsapp" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.5Z" />
+          <path d="M8.3 8.4c.4-.4.8-.4 1.1.1l.9 1.3c.2.4.2.6-.1.9l-.5.6a6.2 6.2 0 0 0 2.9 2.8l.6-.6c.3-.3.5-.3.9-.1l1.4.8c.5.3.5.7.1 1.1-.5.7-1.1 1-1.9.9-2.8-.3-5.3-2.7-5.8-5.2-.1-.7 0-1.3.4-1.8Z" />
+        </svg>
+        Escribir por WhatsApp
+      </a>}
+      <div class="secondary-actions">
+        {showCoverageGuide ? <a href="#coberturas">Ver coberturas <span aria-hidden="true">↓</span></a> : phone && <a href={`tel:+${phone}`}>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5c-1.1 0-2 .9-2 2a16 16 0 0 0 16 16c1.1 0 2-.9 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z" /></svg>
+          Llamar
+        </a>}
+        <a href={contactHref} data-insurance-android-phone={contactNumber ? `tel:+${contactNumber}` : undefined}>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M19 8v6m-3-3h6" /></svg>
+          <span data-contact-label>Guardar contacto</span>
+        </a>
+      </div>
+    </nav>
+    <details class="contact-help">
+      <summary>Ayuda para guardar el contacto</summary>
+      <p><strong>iPhone:</strong> abre la ficha y toca «Crear nuevo contacto». Si Safari descarga la ficha, búscala en Descargas.</p>
+      {contactNumber && <p><strong>Android:</strong> toca «Agregar número», elige la app Teléfono y selecciona «Crear nuevo contacto» o «Agregar a un contacto».</p>}
+      <a href={contactHref}>Descargar la ficha completa (.vcf)</a>
+    </details>
+
+    {showCoverageGuide && <CoverageGuide whatsapp={whatsapp} />}
+
+    {(address || map) && <section class="location" aria-labelledby="location-heading">
+      <h2 id="location-heading">Dónde encontrarme</h2>
+      <div class="location-card">
+        {address && <p>{address}</p>}
+        {map && <a href={map} target="_blank" rel="noopener noreferrer">Cómo llegar en Google Maps <span aria-hidden="true">↗</span></a>}
+      </div>
+    </section>}
+
+    {(phone || email) && <section class="contact-details" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Datos de contacto</h2>
+      {phone && <a href={`tel:+${phone}`} aria-label={`Llamar al ${item.phone}`}>{item.phone}</a>}
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+    </section>}
+    <footer>Perfil digital por <a href="/">{brand.name}</a></footer>
+  </article>
+</div>
+
+<script>
+  const contact = document.querySelector<HTMLAnchorElement>('[data-insurance-android-phone]');
+  if (contact?.dataset.insuranceAndroidPhone && /Android/i.test(navigator.userAgent)) {
+    contact.href = contact.dataset.insuranceAndroidPhone;
+    const label = contact.querySelector('[data-contact-label]');
+    if (label) label.textContent = 'Agregar número';
+  }
+</script>
+
+<style>
+  .insurance-page {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at top, #183357, #0a1424 65%);
+    padding: clamp(10px, 3vw, 32px);
+    color: #edf4ff;
+    font-family: system-ui, sans-serif;
+  }
+  .insurance-card {
+    --card-inset: clamp(15px, 5vw, 26px);
+    width: min(100%, 474px);
+    overflow: hidden;
+    padding-bottom: 25px;
+    border: 1px solid #354a69;
+    border-radius: 25px;
+    background: #101d30;
+    box-shadow: 0 20px 48px #050b1680;
+    text-align: center;
+  }
+  .brand-bar {
+    padding: 10px var(--card-inset);
+    background: #132238;
+  }
+  .logo-panel {
+    position: relative;
+    overflow: hidden;
+    width: 153px;
+    height: 61px;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .logo-panel img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 84%;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+  .portrait-stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    height: clamp(157px, 42vw, 194px);
+    border-block: 1px solid #354a69;
+    background:
+      linear-gradient(145deg, transparent 61%, #f7931e4d 61.1% 61.3%, transparent 61.4% 66%, #f7931e38 66.1% 66.3%, transparent 66.4%),
+      linear-gradient(145deg, transparent 24%, #73b0f94d 24.1% 24.3%, transparent 24.4% 29%, #73b0f940 29.1% 29.3%, transparent 29.4%),
+      radial-gradient(ellipse at 49% 8%, #3e6398, #1a2d49 54%, #101d30 90%);
+  }
+  .portrait-frame {
+    width: clamp(127px, 35vw, 161px);
+    aspect-ratio: 0.95;
+    overflow: hidden;
+    transform: translateY(14px);
+    border: 2px solid #8dbaf4;
+    border-radius: 25px;
+    background: #333f4b;
+    box-shadow: 0 5px 18px #050b16a0;
+  }
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transform: scale(1.4);
+    transform-origin: center 27%;
+  }
+  .identity {
+    margin: 29px var(--card-inset) 23px;
+  }
+  .identity h1 {
+    margin: 0 0 6px;
+    font-family: inherit;
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+  .identity p {
+    margin: 0;
+    color: #ffb55d;
+    font-weight: 650;
+  }
+  .profile-description {
+    margin: -7px var(--card-inset) 19px;
+    color: #c5d3e6;
+    font-size: 0.91rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .quick-actions, .contact-help, .contact-details {
+    margin-inline: var(--card-inset);
+  }
+  .quick-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .quick-actions svg {
+    flex: none;
+  }
+  .quick-actions .whatsapp {
+    background: #73b0f9;
+    color: #0b1526;
+  }
+  .quick-actions .whatsapp:hover {
+    background: #9ecaff;
+  }
+  .secondary-actions {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .secondary-actions a {
+    font-size: clamp(0.75rem, 3.2vw, 0.9rem);
+    border: 1px solid #526386;
+    background: #1a2b46;
+    color: #edf4ff;
+  }
+  .secondary-actions a:hover {
+    background: #223b5e;
+  }
+  .contact-help {
+    margin-top: 12px;
+    color: #b8c6da;
+    font-size: 0.8rem;
+  }
+  .contact-help summary {
+    width: fit-content;
+    min-height: 30px;
+    margin-inline: auto;
+    padding: 5px;
+    cursor: pointer;
+  }
+  .contact-help p {
+    margin: 6px 0 0;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .contact-help a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #aad1ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .location {
+    margin: 28px var(--card-inset) 0;
+    padding-top: 24px;
+    border-top: 1px solid #374968;
+    text-align: start;
+  }
+  .location h2 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  .location-card {
+    padding: 15px;
+    border: 1px solid #334e73;
+    border-radius: 15px;
+    background: #14243a;
+  }
+  .location-card p { margin: 0 0 10px; color: #c3d1e4; font-size: 0.9rem; }
+  .location-card a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #526e98;
+    border-radius: 10px;
+    background: #1a304e;
+    color: #d8eaff;
+    font-size: 0.85rem;
+    font-weight: 690;
+  }
+  .location-card a:hover { background: #223b5e; }
+  .contact-details {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin-top: 19px;
+    padding: 19px 5px 0;
+    border-top: 1px solid #374968;
+  }
+  .contact-details h2 {
+    margin: 0 0 2px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  .contact-details a, footer a {
+    color: #a0cbff;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contact-details a {
+    padding-block: 4px;
+  }
+  .insurance-card :focus-visible {
+    outline: 2px solid #ffb55d;
+    outline-offset: 4px;
+  }
+  footer {
+    margin-top: 22px;
+    color: #b8c6da;
+    font-size: 0.8rem;
+  }
+</style>

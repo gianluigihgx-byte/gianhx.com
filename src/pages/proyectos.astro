@@ -1,0 +1,32 @@
+---
+import { intakePath } from '../nfc/intake';
+import Portfolio from '../layouts/Portfolio.astro';
+import Projects from '../components/portfolio/Projects.astro';
+---
+<Portfolio>
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">02 / PROYECTOS</div>
+    <h1>Trabajo real.<br/>
+      <span class="lime">Ideas en construcción.</span>
+    </h1>
+    <p>Explora los proyectos publicados y las demostraciones del laboratorio.</p>
+  </div>
+</div>
+<section class="section wrap">
+  <div class="filterbar" role="group" aria-label="Filtrar proyectos">
+    <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos</button>
+    <button class="filter-button" data-filter="web" aria-pressed="false">Web</button>
+    <button class="filter-button" data-filter="nfc" aria-pressed="false">NFC y perfiles</button>
+    <button class="filter-button" data-filter="lab" aria-pressed="false">Laboratorio</button>
+  </div>
+  <Projects excludeSlugs={['guinea-stand-nfc']}/>
+  <div class="cta-band" style="margin-top:28px">
+    <div><h2>¿Quieres tu propio perfil digital?</h2><p>Comparte tus datos y elige el estilo de tu tarjeta NFC.</p></div>
+    <a class="button primary" href={intakePath}>Solicita tu Identidad NFC</a>
+  </div>
+</section>
+<section class="section wrap" style="padding-top:0">
+  <div class="note">Los prototipos y conceptos son demostraciones de capacidad y no se presentan como trabajos contratados. Los enlaces de clientes apuntan a sus proyectos publicados.</div>
+</section>
+</Portfolio>

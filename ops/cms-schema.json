@@ -1,0 +1,249 @@
+{
+  "extend": {
+    "Profiles": [
+      {
+        "key": "visibility",
+        "displayName": "Visibilidad en el sitio",
+        "type": "TEXT"
+      },
+      {
+        "key": "indexable",
+        "displayName": "Indexable",
+        "type": "BOOLEAN"
+      },
+      {
+        "key": "seoTitle",
+        "displayName": "Título SEO",
+        "type": "TEXT"
+      },
+      {
+        "key": "seoDescription",
+        "displayName": "Descripción SEO",
+        "type": "TEXT"
+      },
+      {
+        "key": "seoImage",
+        "displayName": "Imagen social",
+        "type": "IMAGE"
+      },
+      {
+        "key": "contentVideo",
+        "displayName": "Video público HTTPS",
+        "type": "URL"
+      },
+      {
+        "key": "publicDocument",
+        "displayName": "Documento público HTTPS",
+        "type": "URL"
+      },
+      {
+        "key": "documentLabel",
+        "displayName": "Etiqueta del documento",
+        "type": "TEXT"
+      },
+      {
+        "key": "order",
+        "displayName": "Orden del directorio",
+        "type": "NUMBER"
+      }
+    ],
+    "GHXProjects": [
+      {
+        "key": "visibility",
+        "displayName": "Visibilidad en el sitio",
+        "type": "TEXT"
+      },
+      {
+        "key": "contentVideo",
+        "displayName": "Video público HTTPS",
+        "type": "URL"
+      },
+      {
+        "key": "publicDocument",
+        "displayName": "Documento público HTTPS",
+        "type": "URL"
+      },
+      {
+        "key": "documentLabel",
+        "displayName": "Etiqueta del documento",
+        "type": "TEXT"
+      },
+      {
+        "key": "contentKind",
+        "displayName": "Clase de proyecto",
+        "type": "TEXT"
+      }
+    ],
+    "GHXServices": [
+      {
+        "key": "visibility",
+        "displayName": "Visibilidad en el sitio",
+        "type": "TEXT"
+      }
+    ]
+  },
+  "create": [
+    {
+      "id": "GIANHXSiteContent",
+      "displayName": "GIANHX · Marca y contenido",
+      "permissions": {
+        "read": "ANYONE",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "displayName": "Encabezado",
+          "type": "TEXT"
+        },
+        {
+          "key": "highlight",
+          "displayName": "Texto destacado",
+          "type": "TEXT"
+        },
+        {
+          "key": "intro",
+          "displayName": "Introducción",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "GIANHXProductSettings",
+      "displayName": "GIANHX · Publicación de productos",
+      "permissions": {
+        "read": "ANYONE",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "visibility",
+          "displayName": "Visibilidad en el sitio",
+          "type": "TEXT"
+        },
+        {
+          "key": "indexable",
+          "displayName": "Indexable",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "id": "GIANHXRouteRegistry",
+      "displayName": "GIANHX · Enlaces NFC permanentes",
+      "permissions": {
+        "read": "ANYONE",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "destination",
+          "displayName": "Ruta interna",
+          "type": "TEXT"
+        },
+        {
+          "key": "enabled",
+          "displayName": "Activo",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "id": "GIANHXPrivateContent",
+      "displayName": "GIANHX · Contenido privado",
+      "permissions": {
+        "read": "ADMIN",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "displayName": "Título interno",
+          "type": "TEXT"
+        },
+        {
+          "key": "productPath",
+          "displayName": "Ruta del producto",
+          "type": "TEXT"
+        },
+        {
+          "key": "notes",
+          "displayName": "Notas internas",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "GIANHXTickets",
+      "displayName": "GIANHX · Solicitudes privadas",
+      "permissions": {
+        "read": "ADMIN",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "formId",
+          "displayName": "Formulario Wix",
+          "type": "TEXT"
+        },
+        {
+          "key": "contactId",
+          "displayName": "Contacto CRM",
+          "type": "TEXT"
+        },
+        {
+          "key": "productPath",
+          "displayName": "Producto asociado",
+          "type": "TEXT"
+        },
+        {
+          "key": "initialStatus",
+          "displayName": "Estado inicial",
+          "type": "TEXT"
+        },
+        {
+          "key": "source",
+          "displayName": "Origen",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "id": "GIANHXTicketHistory",
+      "displayName": "GIANHX · Historial de solicitudes",
+      "permissions": {
+        "read": "ADMIN",
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN"
+      },
+      "fields": [
+        {
+          "key": "ticketId",
+          "displayName": "ID de solicitud",
+          "type": "TEXT"
+        },
+        {
+          "key": "status",
+          "displayName": "Estado",
+          "type": "TEXT"
+        },
+        {
+          "key": "note",
+          "displayName": "Nota interna",
+          "type": "TEXT"
+        }
+      ]
+    }
+  ]
+}

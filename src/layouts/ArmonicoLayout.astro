@@ -1,0 +1,57 @@
+---
+import "../styles/armonico.css";
+import { landingPath, menuPath, restaurant } from "../wix/armonico/restaurant";
+
+interface Props {
+  activePage: "home" | "menu";
+  indexable?: boolean;
+}
+const { activePage, indexable = false } = Astro.props;
+---
+<!doctype html>
+<html lang="es-SV">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131313" />
+    <!-- The fixed Wix SEO page owns its title and description. -->
+    {!indexable && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="arm-body">
+    <a class="arm-skip" href="#contenido">Ir al contenido</a>
+    <div class="arm-shell">
+      <header class="arm-header">
+        <a class="arm-brand" href={landingPath} aria-label="Armónico Restobar, inicio">
+          <span class="arm-wordmark" aria-hidden="true">
+            <img src="/armonico/wordmark.png" width="960" height="960" alt="" />
+          </span>
+        </a>
+        <nav class="arm-top-links" aria-label="Armónico Restobar">
+          <a href={menuPath} aria-current={activePage === "menu" ? "page" : undefined}>Menú</a>
+          <a href={`${landingPath}#visitanos`}>Visítanos</a>
+        </nav>
+      </header>
+      <main id="contenido"><slot /></main>
+      <footer class="arm-footer">
+        <span>Armónico Restobar · Soyapango</span>
+        <nav class="arm-socials" aria-label="Redes sociales">
+          <a href={restaurant.instagram} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            Instagram
+          </a>
+          <a href={restaurant.facebook} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.2 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.4-4.2 4.2v2.4H8V13h2.8v8h3.4Z" />
+            </svg>
+            Facebook
+          </a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import { publication } from '../../../products/policy';
+import { productSettings } from '../../../products/settings';
+import ArmonicoLayout from "../../../layouts/ArmonicoLayout.astro";
+import { readArmonicoMenu } from "../../../wix/armonico/menu";
+import { landingPath, restaurant } from "../../../wix/armonico/restaurant";
+
+let failed = false;
+const config = productSettings('armonico-menu');
+const menu = await readArmonicoMenu().catch((error) => {
+  console.error("Armónico menu unavailable", error);
+  failed = true;
+  return [];
+});
+if (failed) Astro.response.status = 503;
+Astro.response.headers.set("Cache-Control", "no-store");
+const settings = publication(await config, false);
+if (!settings.published) return new Response('Producto no disponible', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+<ArmonicoLayout indexable={settings.indexable} activePage="menu">
+  <header class="arm-menu-header">
+    <a class="arm-back" href={landingPath}>Volver al inicio</a>
+    <h1>Menú</h1>
+    <a class="arm-btn arm-btn-line" href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+  </header>
+  {menu.length > 0 ? <>
+    <nav class="arm-menu-nav" aria-label="Ir a una categoría">
+      {menu.map((category) => <a href={`#${category.slug}`}>{category.title}</a>)}
+    </nav>
+    <div class="arm-menu-content">
+      {menu.map((category) => <section class="arm-menu-section" id={category.slug} aria-labelledby={`${category.slug}-title`}>
+        <h2 id={`${category.slug}-title`}>{category.title}</h2>
+        {category.dishes.length > 0 ?
+          <div class="arm-dish-grid">
+            {category.dishes.map((dish) => <article class="arm-dish" id={`platillo-${dish.slug || dish.id}`}>
+              {dish.image && <img src={dish.image} class:list={{ "arm-packaged": ["gaseosa-en-lata", "agua-cristal-de-600-mililitros"].includes(dish.slug) }} alt={dish.title} loading="lazy" decoding="async" />}
+              <div class="arm-dish-copy">
+                <div class="arm-dish-title"><h3>{dish.title}</h3><span>{dish.price}</span></div>
+                {dish.description && <p>{dish.description}</p>}
+              </div>
+            </article>)}
+          </div> :
+          <p class="arm-empty">Consulta las opciones de esta categoría por WhatsApp.</p>}
+      </section>)}
+    </div>
+  </> : <p class="arm-empty arm-section">El menú no está disponible en este momento. Consúltalo por WhatsApp.</p>}
+</ArmonicoLayout>

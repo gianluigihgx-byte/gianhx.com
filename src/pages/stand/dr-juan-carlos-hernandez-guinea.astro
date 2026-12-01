@@ -1,0 +1,24 @@
+---
+import { publication } from '../../products/policy';
+import { productSettings } from '../../products/settings';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StandProfile from '../../components/StandProfile.astro';
+import { getItemBy } from '../../wix/cms/items';
+const slug = 'dr-juan-carlos-hernandez-guinea';
+const [item, config] = await Promise.all([
+  getItemBy('Profiles', 'slug', slug).catch(() => null),
+  productSettings('stand-dr-juan-carlos-hernandez-guinea'),
+]);
+const settings = publication(config);
+if (!item || !item.active || !publication(item).published || !settings.published) return new Response('Perfil no disponible', { status: 404 });
+if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
+const clean = value => String(value ?? '').trim();
+const url = value => { try { const u = new URL(clean(value)); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
+const digits = value => clean(value).replace(/[^\d]/g,'');
+const directReviewUrls = {1:'https://search.google.com/local/writereview?placeid=ChIJ10srzC4xY48RPBQg11XZIWo',2:'https://search.google.com/local/writereview?placeid=ChIJP7ER00wvY48RIo8OBByD11E'};
+const locations = [1,2,3,4].map(n => ({ name:clean(item[`location${n}Name`]), address:clean(item[`location${n}Address`]), hours:clean(item[`location${n}Hours`]), phone:digits(item[`location${n}Phone`]), map:url(item[`location${n}MapUrl`]), review:directReviewUrls[n] || url(item[`location${n}ReviewUrl`]) })).filter(l=>l.name||l.address||l.map);
+const socials = [['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],['TikTok',item.tiktokUrl]].map(([name,href])=>({name,href:url(href)})).filter(s=>s.href);
+---
+<SiteLayout profile wixManaged indexable={settings.indexable} title={`Información y contacto · ${item.name} | Guinea Ortopeda`} description={`Consultorios, contacto y redes de ${item.name}, ${item.role}.`}>
+  <StandProfile item={item} locations={locations} socials={socials} whatsapp={digits(item.whatsapp)} emergency={digits(item.emergencyPhone)} />
+</SiteLayout>

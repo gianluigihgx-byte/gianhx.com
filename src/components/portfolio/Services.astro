@@ -1,0 +1,15 @@
+---
+import { collection } from '../../portfolio/catalog';
+const { data } = Astro.props;
+const { items, error } = data ?? await collection('GHXServices');
+const icon: Record<string, string> = { nfc: '↗', web: '◈', automatizaciones: '⌘', branding: '✳', estrategia: '◇' };
+const targets: Record<string, string> = { nfc: '/perfiles', automatizaciones: '/servicios#automatizacion', web: '/servicios#web', branding: '/servicios#branding', estrategia: '/servicios#estrategia', experiencias: '/laboratorio' };
+---
+<div class="cards">
+  {items.map((item, i) => <a class="service-card reveal" data-service={item.slug} href={targets[String(item.slug)] || '/contacto#solicitud'}>
+    <span class="num">{String(i + 1).padStart(2, '0')} / {String(item.group || 'Servicio').toUpperCase()}</span>
+    <span class="card-arrow" aria-hidden="true">↗</span><span class="service-icon" aria-hidden="true">{icon[String(item.slug)] || '◎'}</span>
+    <h3>{item.title}</h3><p>{item.summary}</p>
+  </a>)}
+</div>
+{!items.length && <p class="note">{error ? 'Los servicios no cargaron en este momento.' : 'Aún no hay servicios publicados.'} <a class="text-link" href="/contacto">Consultar un servicio ↗</a></p>}
