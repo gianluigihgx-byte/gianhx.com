@@ -17,8 +17,24 @@ const { activePage, indexable = false } = Astro.props;
     <!-- The fixed Wix SEO page owns its title and description. -->
     {!indexable && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
+    <!-- The welcome screen plays once per visit; repeat visits in the same session skip it. -->
+    <script is:inline>try{if(sessionStorage.getItem('arm-welcome'))document.documentElement.classList.add('arm-seen')}catch(e){}</script>
+    <link rel="stylesheet" href="/armonico/ui.css?v=1" />
+    <script src="/armonico/ui.js?v=1" defer></script>
   </head>
   <body class="arm-body">
+    <div class="arm-welcome" aria-hidden="true" data-arm-welcome>
+      <div class="arm-welcome-inner">
+        <span class="arm-wordmark arm-welcome-mark"><img src="/armonico/wordmark.png" width="960" height="960" alt="" /></span>
+        <svg class="arm-waves" viewBox="0 0 320 60" preserveAspectRatio="none">
+          <path class="w1" d="M0 30 Q 40 6 80 30 T 160 30 T 240 30 T 320 30" />
+          <path class="w2" d="M0 30 Q 20 14 40 30 T 80 30 T 120 30 T 160 30 T 200 30 T 240 30 T 280 30 T 320 30" />
+          <path class="w3" d="M0 30 Q 13.3 20 26.6 30 T 53.3 30 T 80 30 T 106.6 30 T 133.3 30 T 160 30 T 186.6 30 T 213.3 30 T 240 30 T 266.6 30 T 293.3 30 T 320 30" />
+        </svg>
+        <p class="arm-welcome-tag">Soyapango, El Salvador</p>
+      </div>
+      <span class="arm-curtain top"></span><span class="arm-curtain bottom"></span>
+    </div>
     <a class="arm-skip" href="#contenido">Ir al contenido</a>
     <div class="arm-shell">
       <header class="arm-header">

@@ -38,7 +38,14 @@ if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
   {menu.length > 0 && <section class="arm-section" aria-labelledby="explorar-carta">
     <h2 id="explorar-carta">Explora el menú</h2>
     <nav class="arm-category-grid" aria-label="Categorías del menú">
-      {menu.map((category) => <a href={`${menuPath}#${category.slug}`}>{category.title}</a>)}
+      {menu.map((category, k) => {
+        const cover = category.dishes.find((dish) => dish.image)?.image;
+        return <a href={`${menuPath}#${category.slug}`} class="arm-cat-card" style={`--k:${k}`}>
+          {cover && <img src={cover} alt="" loading="lazy" decoding="async" />}
+          <span class="arm-cat-name">{category.title}</span>
+          <span class="arm-cat-count">{category.dishes.length} {category.dishes.length === 1 ? 'opción' : 'opciones'}</span>
+        </a>;
+      })}
     </nav>
   </section>}
 

@@ -22,27 +22,70 @@ if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
   <header class="arm-menu-header">
     <a class="arm-back" href={landingPath}>Volver al inicio</a>
     <h1>Menú</h1>
-    <a class="arm-btn arm-btn-line" href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+    <p class="arm-menu-hint">Toca un platillo para ver su foto y sus detalles.</p>
+    <a class="arm-btn arm-btn-line" href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
   </header>
   {menu.length > 0 ? <>
-    <nav class="arm-menu-nav" aria-label="Ir a una categoría">
-      {menu.map((category) => <a href={`#${category.slug}`}>{category.title}</a>)}
-    </nav>
+    <div class="arm-toolbar" data-arm-toolbar>
+      <nav class="arm-menu-nav" aria-label="Ir a una categoría">
+        <span class="arm-nav-pill" aria-hidden="true"></span>
+        {menu.map((category) => <a href={`#${category.slug}`} data-cat={category.slug}>{category.title}</a>)}
+      </nav>
+      <label class="arm-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="arm-sr">Buscar en el menú</span>
+        <input type="search" placeholder="Buscar platillo o bebida" autocomplete="off" data-arm-search />
+      </label>
+    </div>
+    <p class="arm-no-results" data-arm-empty hidden>No encontramos ese platillo. <a href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer">Pregúntanos por WhatsApp</a>.</p>
     <div class="arm-menu-content">
-      {menu.map((category) => <section class="arm-menu-section" id={category.slug} aria-labelledby={`${category.slug}-title`}>
-        <h2 id={`${category.slug}-title`}>{category.title}</h2>
+      {menu.map((category) => <section class="arm-menu-section" id={category.slug} aria-labelledby={`${category.slug}-title`} data-section={category.slug}>
+        <div class="arm-section-head">
+          <h2 id={`${category.slug}-title`}>{category.title}</h2>
+          <span class="arm-count">{category.dishes.length} {category.dishes.length === 1 ? 'opción' : 'opciones'}</span>
+          <svg class="arm-wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 7.5 0 15 6 T 30 6 T 45 6 T 60 6 T 75 6 T 90 6 T 105 6 T 120 6" /></svg>
+        </div>
         {category.dishes.length > 0 ?
           <div class="arm-dish-grid">
-            {category.dishes.map((dish) => <article class="arm-dish" id={`platillo-${dish.slug || dish.id}`}>
-              {dish.image && <img src={dish.image} class:list={{ "arm-packaged": ["gaseosa-en-lata", "agua-cristal-de-600-mililitros"].includes(dish.slug) }} alt={dish.title} loading="lazy" decoding="async" />}
+            {category.dishes.map((dish, k) => <article class="arm-dish" id={`platillo-${dish.slug || dish.id}`} style={`--k:${k % 6}`}
+              data-title={dish.title} data-price={dish.price} data-description={dish.description} data-image={dish.image} data-category={category.title}>
+              <div class="arm-dish-photo">
+                {dish.image ? <img src={dish.image} class:list={{ "arm-packaged": ["gaseosa-en-lata", "agua-cristal-de-600-mililitros"].includes(dish.slug) }} alt={dish.title} loading="lazy" decoding="async" /> : <span class="arm-dish-noimg" aria-hidden="true">{dish.title.slice(0, 1)}</span>}
+                <span class="arm-price-tag">{dish.price}</span>
+              </div>
               <div class="arm-dish-copy">
-                <div class="arm-dish-title"><h3>{dish.title}</h3><span>{dish.price}</span></div>
+                <h3>{dish.title}</h3>
                 {dish.description && <p>{dish.description}</p>}
+                <button type="button" class="arm-dish-open" aria-haspopup="dialog">Ver detalle<span class="arm-sr"> de {dish.title}</span> <i aria-hidden="true">+</i></button>
               </div>
             </article>)}
           </div> :
           <p class="arm-empty">Consulta las opciones de esta categoría por WhatsApp.</p>}
       </section>)}
     </div>
+
+    <dialog class="arm-carta" data-arm-carta aria-labelledby="arm-carta-title" data-wa={restaurant.whatsapp}>
+      <div class="arm-carta-card">
+        <span class="arm-carta-grip" aria-hidden="true"></span>
+        <button type="button" class="arm-carta-close" data-arm-close aria-label="Cerrar">×</button>
+        <div class="arm-carta-photo"><img alt="" data-arm-c-img /></div>
+        <div class="arm-carta-body">
+          <p class="arm-carta-cat" data-arm-c-cat></p>
+          <div class="arm-carta-head"><h2 id="arm-carta-title" data-arm-c-title></h2><span class="arm-carta-price" data-arm-c-price></span></div>
+          <svg class="arm-wave" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 7.5 0 15 6 T 30 6 T 45 6 T 60 6 T 75 6 T 90 6 T 105 6 T 120 6" /></svg>
+          <p class="arm-carta-desc" data-arm-c-desc></p>
+          <div class="arm-carta-actions">
+            <a class="arm-btn arm-btn-main" data-arm-c-wa target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp</a>
+            <button type="button" class="arm-btn arm-btn-line" data-arm-share>Compartir</button>
+          </div>
+          <div class="arm-carta-nav">
+            <button type="button" data-arm-prev><span aria-hidden="true">←</span> Anterior</button>
+            <span data-arm-c-pos></span>
+            <button type="button" data-arm-next>Siguiente <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div class="arm-toast" role="status" aria-live="polite" data-arm-toast></div>
   </> : <p class="arm-empty arm-section">El menú no está disponible en este momento. Consúltalo por WhatsApp.</p>}
 </ArmonicoLayout>

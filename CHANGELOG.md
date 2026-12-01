@@ -51,3 +51,7 @@
 ## GIANHX — Production V1.7
 
 - Perfil de Gerardo Machado, fotógrafo (`style = gerardo`, `src/components/GerardoProfile.astro`, `public/profiles/gerardo/`): "cuarto oscuro". Apertura con luz roja de seguridad y su firma escribiéndose, retrato que se revela como una copia colgada de una pinza, cifras como pantalla de cámara, "Mis mundos" como tira de negativos con enlaces a su portafolio, cita, sobre mí, testimonios y contacto.
+
+## GIANHX — Production V1.8
+
+- Armónico Restobar: bienvenida con el logotipo bajo un barrido de luz y tres ondas armónicas que se aplanan en un telón (una vez por visita, se salta con un toque), barra fija de categorías con indicador deslizante y buscador, tarjetas con el precio sobre la foto y la "carta" de cada platillo (foto que crece desde la tarjeta, WhatsApp con el platillo escrito, compartir, anterior/siguiente, deslizar para cerrar, botón Atrás del teléfono, enlace directo `#platillo-…`). Portada con foto por categoría. Misma paleta, mismas fotos, mismas direcciones y anclas.

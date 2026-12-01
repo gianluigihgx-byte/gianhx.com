@@ -1,0 +1,183 @@
+/* Armónico Restobar — visual upgrade. Same palette (black, greys, white), same serif + DM Sans.
+   The brand's name gives the motif: harmonic waves. Welcome screen, sticky category bar with a
+   sliding pill, search, photo cards with the price on the photo, and a "carta" for each dish. */
+:root { --arm-ease: cubic-bezier(.16, 1, .3, 1); --arm-spring: cubic-bezier(.34, 1.56, .64, 1); }
+.arm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── welcome screen: wordmark under a sweeping light, three harmonics that settle into a line ── */
+.arm-welcome { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #000; cursor: pointer; }
+html.arm-seen .arm-welcome { display: none; }
+.arm-welcome-inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: 18px; width: min(80vw, 380px); transition: opacity .4s, transform .6s var(--arm-ease); }
+.arm-welcome-mark { width: 100%; opacity: 0; transform: scale(.94); animation: arm-mark-in 1s var(--arm-ease) .15s forwards;
+  -webkit-mask: linear-gradient(100deg, rgba(0,0,0,.35) 30%, #000 50%, rgba(0,0,0,.35) 70%) 150% 0 / 300% 100%; mask: linear-gradient(100deg, rgba(0,0,0,.35) 30%, #000 50%, rgba(0,0,0,.35) 70%) 150% 0 / 300% 100%; }
+.arm-welcome-mark { animation: arm-mark-in 1s var(--arm-ease) .15s forwards, arm-sweep 2.2s ease-in-out .2s forwards; }
+@keyframes arm-mark-in { to { opacity: 1; transform: none; } }
+@keyframes arm-sweep { to { -webkit-mask-position: -50% 0; mask-position: -50% 0; } }
+.arm-waves { width: 100%; height: 46px; overflow: visible; }
+.arm-waves path { fill: none; stroke: #fafafa; stroke-width: 1.2; stroke-linecap: round; transform-origin: 50% 50%; transform-box: fill-box; }
+.arm-waves .w1 { opacity: .9; animation: arm-vibrate 1.1s ease-in-out infinite alternate; }
+.arm-waves .w2 { opacity: .55; animation: arm-vibrate .8s ease-in-out infinite alternate-reverse; }
+.arm-waves .w3 { opacity: .3; animation: arm-vibrate .55s ease-in-out infinite alternate; }
+@keyframes arm-vibrate { from { transform: scaleY(1); } to { transform: scaleY(-1); } }
+.arm-welcome.settle .arm-waves path { animation: arm-settle .5s var(--arm-ease) forwards; }
+@keyframes arm-settle { to { transform: scaleY(0); opacity: .9; } }
+.arm-welcome-tag { margin: 0; color: #9a9a9a; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; opacity: 0; animation: arm-mark-in .8s var(--arm-ease) .7s forwards; }
+.arm-curtain { position: absolute; left: 0; right: 0; height: 50%; background: #000; z-index: 0; transition: transform .8s var(--arm-ease); }
+.arm-curtain.top { top: 0; }
+.arm-curtain.bottom { bottom: 0; }
+.arm-welcome.open { background: transparent; pointer-events: none; }
+.arm-welcome.open .arm-welcome-inner { opacity: 0; transform: scale(1.04); transition: opacity .12s, transform .4s var(--arm-ease); }
+.arm-welcome.open .arm-curtain.top { transform: translateY(-100%); }
+.arm-welcome.open .arm-curtain.bottom { transform: translateY(100%); }
+
+/* ── page entrance (after the welcome) ── */
+/* the header is left out: animating it would isolate the wordmark's screen blend */
+.arm-shell > main, .arm-shell > .arm-footer { animation: arm-rise .8s var(--arm-ease) .08s both; }
+html:not(.arm-seen) .arm-shell > main, html:not(.arm-seen) .arm-shell > .arm-footer { animation-delay: 2.15s; }
+@keyframes arm-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ── harmonic wave under section titles ── */
+.arm-wave { display: block; width: 120px; height: 12px; overflow: visible; }
+.arm-wave path { fill: none; stroke: #fafafa; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.2s var(--arm-ease); }
+.is-in .arm-wave path, .arm-carta[open] .arm-wave path { stroke-dashoffset: 0; }
+
+/* ── buttons: lift + press ── */
+.arm-btn { position: relative; overflow: hidden; isolation: isolate; transition: background-color .25s, border-color .25s, transform .35s var(--arm-spring), box-shadow .35s var(--arm-ease); }
+.arm-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(255, 255, 255, .35); }
+.arm-btn:active { transform: scale(.97); }
+.arm-btn-main::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgba(0, 0, 0, .12) 50%, transparent 65%); transform: translateX(-120%); }
+.arm-btn-main:hover::after { animation: arm-sheen .8s var(--arm-ease); }
+@keyframes arm-sheen { to { transform: translateX(120%); } }
+
+/* ── menu header ── */
+.arm-menu-hint { margin: 0; color: var(--arm-muted); }
+
+/* ── sticky toolbar: categories with a sliding pill + search ── */
+.arm-toolbar { position: sticky; top: 0; z-index: 20; display: grid; gap: 10px; margin: 0 -20px; padding: 12px 20px; background: rgba(19, 19, 19, .86);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.arm-toolbar.stuck { border-bottom-color: var(--arm-border); }
+.arm-menu-nav { position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 0; border: 0; }
+.arm-menu-nav::-webkit-scrollbar { display: none; }
+.arm-menu-nav a { position: relative; z-index: 1; flex: none; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--arm-border); background: transparent; color: var(--arm-muted);
+  font-size: .9rem; font-weight: 650; text-decoration: none; transition: color .3s, border-color .3s; }
+.arm-menu-nav a:hover { color: var(--arm-text); border-color: #6a6a6a; }
+.arm-menu-nav a.on { color: var(--arm-ink); border-color: transparent; }
+.arm-nav-pill { position: absolute; z-index: 0; top: 2px; left: 0; height: calc(100% - 4px); width: 0; border-radius: 999px; background: var(--arm-accent); opacity: 0;
+  transition: transform .5s var(--arm-ease), width .5s var(--arm-ease), opacity .3s; }
+.arm-search { position: relative; display: flex; align-items: center; }
+.arm-search svg { position: absolute; left: 14px; width: 18px; height: 18px; color: #8d8d8d; pointer-events: none; }
+.arm-search input { width: 100%; min-height: 44px; padding: 10px 14px 10px 42px; border-radius: 999px; border: 1px solid var(--arm-border); background: var(--arm-panel); color: var(--arm-text); font: inherit; font-size: .95rem; transition: border-color .3s, background-color .3s; }
+.arm-search input::placeholder { color: #8d8d8d; }
+.arm-search input:focus { outline: none; border-color: var(--arm-accent); background: var(--arm-panel-light); }
+.arm-no-results { margin: 26px 0 0; color: var(--arm-muted); }
+.arm-no-results a { color: var(--arm-text); }
+
+/* ── sections ── */
+.arm-menu-section { scroll-margin-top: 130px; padding-top: 40px; }
+.arm-section-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; margin-bottom: 18px; }
+.arm-section-head h2 { margin: 0 !important; }
+.arm-count { color: #8d8d8d; font-size: .88rem; padding-bottom: 8px; }
+.arm-section-head .arm-wave { grid-column: 1 / -1; }
+.arm-menu-section[hidden], .arm-dish[hidden] { display: none !important; }
+
+/* ── dish cards: the whole card opens the carta ── */
+.arm-dish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.arm-dish { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; border: 1px solid var(--arm-border); background: var(--arm-panel);
+  transition: transform .45s var(--arm-spring), border-color .3s, box-shadow .45s var(--arm-ease); }
+.arm-dish:hover { transform: translateY(-4px); border-color: #6a6a6a; box-shadow: 0 22px 40px -26px rgba(0, 0, 0, .9); }
+.arm-dish:active { transform: scale(.98); }
+.arm-dish-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--arm-panel-light); }
+.arm-dish-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--arm-ease), filter .6s; }
+.arm-dish-photo img.arm-packaged { object-fit: contain; padding: 10px; }
+.arm-dish:hover .arm-dish-photo img { transform: scale(1.06); }
+.arm-dish-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .55)); pointer-events: none; }
+.arm-dish-noimg { display: grid; place-items: center; height: 100%; font: 400 3rem/1 var(--arm-serif); color: #5a5a5a; }
+.arm-price-tag { position: absolute; z-index: 1; left: 10px; bottom: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(250, 250, 250, .94); color: var(--arm-ink); font-weight: 800; font-size: .88rem;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .6); }
+.arm-dish-copy { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 13px 13px 12px; }
+.arm-dish-copy h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.arm-dish-copy p { margin: 0; color: var(--arm-muted); font-size: .88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.arm-dish-open { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 0 0; border: 0; background: none; color: var(--arm-text); font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
+.arm-dish-open::before { content: ''; position: absolute; inset: 0; z-index: 2; }
+.arm-dish-open i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid #6a6a6a; font-style: normal; line-height: 1; transition: transform .45s var(--arm-spring), background-color .3s, color .3s; }
+.arm-dish:hover .arm-dish-open i { transform: rotate(90deg); background: var(--arm-accent); color: var(--arm-ink); border-color: var(--arm-accent); }
+.arm-dish-open:focus-visible { outline: none; }
+.arm-dish:has(.arm-dish-open:focus-visible) { outline: 2px solid var(--arm-accent); outline-offset: 3px; }
+html.arm-js .arm-dish { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--arm-ease), transform .7s var(--arm-ease), border-color .3s, box-shadow .45s; transition-delay: calc(var(--k, 0) * 60ms), calc(var(--k, 0) * 60ms), 0s, 0s; }
+html.arm-js .arm-dish.is-in { opacity: 1; transform: none; }
+html.arm-js .arm-dish.is-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* ── the carta: a small card with everything about the dish ── */
+.arm-carta { width: min(92vw, 460px); max-height: 92vh; margin: auto; padding: 0; border: 0; border-radius: 22px; background: transparent; color: var(--arm-text); overflow: visible; }
+.arm-carta::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.arm-carta[open] { animation: arm-carta-in .45s var(--arm-spring); }
+@keyframes arm-carta-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+.arm-carta.closing { animation: arm-carta-out .25s ease-in forwards; }
+@keyframes arm-carta-out { to { opacity: 0; transform: translateY(24px) scale(.97); } }
+.arm-carta-card { position: relative; max-height: 92vh; overflow-y: auto; border-radius: 22px; background: var(--arm-panel); border: 1px solid var(--arm-border); box-shadow: 0 40px 80px -30px #000; overscroll-behavior: contain; }
+.arm-carta-grip { display: none; }
+.arm-carta-close { position: absolute; z-index: 3; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(19, 19, 19, .8); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform .35s var(--arm-spring), background-color .3s; }
+.arm-carta-close:hover { transform: rotate(90deg); background: #000; }
+.arm-carta-photo { aspect-ratio: 4 / 3; background: var(--arm-panel-light); overflow: hidden; }
+.arm-carta-photo img { width: 100%; height: 100%; object-fit: cover; view-transition-name: none; }
+.arm-carta-photo.packaged img { object-fit: contain; padding: 18px; }
+.arm-carta-body { display: grid; gap: 12px; padding: 18px 20px 20px; }
+.arm-carta-cat { margin: 0; color: #9a9a9a; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.arm-carta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.arm-carta-head h2 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.2rem) !important; line-height: 1.05; }
+.arm-carta-price { flex: none; font-weight: 800; font-size: 1.25rem; }
+.arm-carta-desc { margin: 0; color: var(--arm-muted); }
+.arm-carta-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.arm-carta-actions .arm-btn { flex: 1 1 auto; cursor: pointer; font: inherit; font-weight: 700; color: inherit; }
+.arm-carta-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--arm-border); color: #8d8d8d; font-size: .85rem; }
+.arm-carta-nav button { min-height: 40px; padding: 6px 4px; border: 0; background: none; color: var(--arm-text); font: inherit; font-weight: 700; cursor: pointer; transition: transform .35s var(--arm-spring); }
+.arm-carta-nav button:disabled { opacity: .3; cursor: default; }
+.arm-carta-nav [data-arm-prev]:not(:disabled):hover { transform: translateX(-3px); }
+.arm-carta-nav [data-arm-next]:not(:disabled):hover { transform: translateX(3px); }
+.arm-carta.swap .arm-carta-body > *, .arm-carta.swap .arm-carta-photo img { animation: arm-swap .4s var(--arm-ease); }
+@keyframes arm-swap { from { opacity: 0; transform: translateX(var(--dir, 12px)); } }
+::view-transition-group(arm-dish-photo) { animation-duration: .45s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+.arm-toast { position: fixed; left: 50%; bottom: 20px; z-index: 1100; padding: 11px 18px; border-radius: 999px; background: var(--arm-accent); color: var(--arm-ink); font-weight: 700; font-size: .9rem;
+  transform: translate(-50%, 20px); opacity: 0; visibility: hidden; transition: transform .4s var(--arm-spring), opacity .3s, visibility 0s .4s; pointer-events: none; }
+.arm-toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .4s var(--arm-spring), opacity .3s, visibility 0s; }
+
+/* ── landing: categories with a photo from each ── */
+.arm-category-grid .arm-cat-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 150px; padding: 14px; overflow: hidden; isolation: isolate;
+  border: 1px solid var(--arm-border); border-radius: 14px; background: var(--arm-panel); transition: transform .45s var(--arm-spring), border-color .3s; }
+.arm-cat-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35) brightness(.7); transition: transform .9s var(--arm-ease), filter .5s; }
+.arm-cat-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, .8)); }
+.arm-cat-card:hover { transform: translateY(-4px); border-color: var(--arm-accent) !important; }
+.arm-cat-card:hover img { transform: scale(1.07); filter: none; }
+.arm-cat-name { font: 400 1.35rem/1.1 var(--arm-serif); letter-spacing: -.02em; }
+.arm-cat-count { color: #bdbdbd; font-size: .8rem; font-weight: 500; }
+.arm-hero-photo img { animation: arm-kenburns 18s ease-in-out infinite alternate; }
+@keyframes arm-kenburns { to { transform: scale(1.08); } }
+html.arm-js .arm-reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--arm-ease), transform .8s var(--arm-ease); }
+html.arm-js .arm-reveal.is-in { opacity: 1; transform: none; }
+
+@media (min-width: 760px) {
+  .arm-toolbar { grid-template-columns: 1fr 280px; align-items: center; }
+  .arm-dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .arm-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* the carta becomes a bottom sheet you can drag down */
+  .arm-carta { width: 100vw; max-width: 100vw; max-height: 94vh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .arm-carta-card { max-height: 94vh; border-radius: 22px 22px 0 0; border-bottom: 0; touch-action: pan-y; }
+  .arm-carta[open] { animation: arm-sheet-in .45s var(--arm-ease); }
+  @keyframes arm-sheet-in { from { transform: translateY(100%); } }
+  .arm-carta.closing { animation: arm-sheet-out .28s ease-in forwards; }
+  @keyframes arm-sheet-out { to { transform: translateY(100%); } }
+  .arm-carta-grip { display: block; position: absolute; z-index: 3; top: 8px; left: 50%; width: 42px; height: 5px; translate: -50% 0; border-radius: 999px; background: rgba(255, 255, 255, .55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arm-welcome { display: none; }
+  .arm-body *, .arm-body *::before, .arm-body *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  html.arm-js .arm-dish, html.arm-js .arm-reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 560px) {
+  .arm-toolbar { margin: 0 -14px; padding: 10px 14px; }
+  .arm-dish-grid { gap: 9px; }
+  .arm-dish-copy { padding: 11px 10px 11px; }
+  .arm-dish-copy h3 { font-size: .94rem; }
+}
