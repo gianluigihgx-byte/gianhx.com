@@ -23,3 +23,9 @@
 - Directorio de `/perfiles#sectores` con tarjetas animadas, ordenadas por "Orden del directorio" y con los mismos enlaces.
 - Campos nuevos en `Profiles` (solo añadidos): `bio`, `cover`, `accentColor`, `initials`, `whatsappMessage`, `firstName`, `lastName`.
 - Verificación: 35 de 36 rutas históricas idénticas byte a byte a la compilación anterior con datos sintéticos; solo cambia `/perfiles`.
+
+## GIANHX — Production V1.3
+
+- Capa de movimiento y marca "la señal" en todo el portafolio, con momento firma en la portada.
+- Perfiles de clientes con apertura NFC en su color, entrada coreografiada, efectos por plantilla y barra flotante con Compartir, QR descargable y Guardar contacto.
+- Verificación: las 40 rutas comprobadas responden igual que en V1.2 y ninguna página pierde enlaces.

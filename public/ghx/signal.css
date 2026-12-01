@@ -1,0 +1,130 @@
+/* GIANHX profile signal: NFC-tap opening, entrance choreography, dock + QR, tactile feedback.
+   Layered on top of each client template; colours come from --sig (the client's accent).
+   Pure CSS where possible so nothing is hidden if the script never runs. */
+:root { --sig-enter: .95s; --sig-ease: cubic-bezier(.16, 1, .3, 1); --sig-spring: cubic-bezier(.34, 1.56, .64, 1); }
+body:has(.sig) { padding-bottom: 92px; }
+
+/* ── opening: a short NFC tap in the client's colour, gone on its own ── */
+.sig-intro { position: fixed; inset: 0; z-index: 9990; display: grid; place-items: center; background: #050806; pointer-events: none;
+  clip-path: circle(150% at 50% 46%); animation: sig-out .75s var(--sig-ease) var(--sig-enter) forwards; }
+.sig-tap { position: relative; width: 104px; height: 104px; display: grid; place-items: center; }
+.sig-tap span { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--sig); color: var(--sig-ink);
+  font: 700 22px/1 'Space Grotesk', 'DM Sans', system-ui, sans-serif; letter-spacing: -.04em; animation: sig-pop .6s var(--sig-spring) both; }
+.sig-tap i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--sig); opacity: 0; animation: sig-wave 1s var(--sig-ease) infinite; }
+.sig-tap i:nth-child(2) { animation-delay: .2s; }
+.sig-tap i:nth-child(3) { animation-delay: .4s; }
+@keyframes sig-out { to { clip-path: circle(0% at 50% 46%); visibility: hidden; } }
+@keyframes sig-pop { from { transform: scale(0) rotate(-35deg); } }
+@keyframes sig-wave { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.5); opacity: 0; } }
+
+/* ── entrance choreography, mapped onto each template's own parts ── */
+@keyframes sig-cover { from { clip-path: inset(0 0 100% 0); transform: scale(1.06); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes sig-portrait { from { opacity: 0; transform: scale(.6) rotate(-10deg); } }
+@keyframes sig-rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+@keyframes sig-btn-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+@keyframes sig-halo { 0% { outline-offset: 0; outline-color: var(--sig); } 70%, 100% { outline-offset: 16px; outline-color: transparent; } }
+
+/* covers / banners */
+.estela .cover, .ifg-page .cover, .insurance-page .brand-bar, .stand-anatomy, .personal-profile .cover, .profile-top, .med-hero {
+  animation: sig-cover 1.1s var(--sig-ease) calc(var(--sig-enter) + .05s) both; transform-origin: 50% 0; }
+/* portraits get a broadcast halo after they land */
+.estela .portrait, .ifg-page .portrait, .insurance-page .portrait-frame, .stand-avatar, .personal-profile .portrait, .profile-photo, .monogram, .med-portrait {
+  outline: 2px solid transparent; animation: sig-portrait .8s var(--sig-spring) calc(var(--sig-enter) + .3s) both, sig-halo 3.2s var(--sig-ease) calc(var(--sig-enter) + 1.4s) infinite; }
+/* names, roles, intros */
+.estela h1, .ifg-page h1, .insurance-page h1, .stand-hero-identity h1, .personal-profile h1, .profile-content h1, .med-identity h1 { animation: sig-rise .9s var(--sig-ease) calc(var(--sig-enter) + .42s) both; }
+.ifg-page .role, .ifg-page .bio, .insurance-page .identity p, .insurance-page .profile-description, .stand-hero-identity p, .stand-kicker, .stand-intro,
+.personal-profile .identity-copy p, .profile-content .role, .profile-content .org, .profile-content .tagline, .profile-content .kicker, .estela .identity p {
+  animation: sig-rise .8s var(--sig-ease) calc(var(--sig-enter) + .6s) both; }
+/* primary buttons cascade in (the script spaces them with --k) */
+.estela .actions a, .estela .jump-links a, .ifg-page .save, .ifg-page .action, .insurance-page .quick-actions a, .insurance-page .secondary-actions a, .insurance-page .secondary-actions button,
+.stand-quick a, .personal-profile .actions a, .personal-profile .links a, .profile-content .actions a, .med-primary-actions a {
+  animation: sig-btn-in .6s var(--sig-spring) calc(var(--sig-enter) + .7s + var(--k, 0) * 60ms) both; }
+
+/* scroll reveals (only once the script has marked the page) */
+html.sig-js [data-sig-reveal] { opacity: 0; transform: translateY(28px); filter: blur(5px); transition: opacity .9s var(--sig-ease), transform .9s var(--sig-ease), filter .9s var(--sig-ease); }
+html.sig-js [data-sig-reveal].sig-on { opacity: 1; transform: none; filter: none; }
+
+/* tactile: pressing anything sends a ring in the client's colour */
+.sig-ring { position: fixed; z-index: 9980; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--sig); pointer-events: none; animation: sig-ring .65s var(--sig-ease) forwards; }
+@keyframes sig-ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+
+/* ── dock ── */
+.sig-dock { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9970; display: flex; gap: 6px; padding: 6px; transform: translateX(-50%);
+  border-radius: 999px; background: rgba(8, 12, 12, .72); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .6); animation: sig-dock-in .7s var(--sig-spring) calc(var(--sig-enter) + 1.1s) both; }
+@keyframes sig-dock-in { from { opacity: 0; transform: translate(-50%, 30px) scale(.9); } }
+.sig-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: #f2f5ef; font: 700 13.5px/1 'DM Sans', system-ui, sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s, color .3s, transform .35s var(--sig-spring); }
+.sig-btn svg { width: 18px; height: 18px; flex: none; transition: transform .45s var(--sig-spring); }
+.sig-btn:hover { background: rgba(255, 255, 255, .1); }
+.sig-btn:active { transform: scale(.94); }
+.sig-btn:focus-visible { outline: 2px solid var(--sig); outline-offset: 2px; }
+.sig-dock .sig-save { background: var(--sig); color: var(--sig-ink); }
+.sig-dock .sig-save:hover { background: var(--sig); filter: brightness(1.08); }
+.sig-dock [data-sig-share]:hover svg { transform: translateY(-3px); }
+.sig-dock [data-sig-qr]:hover svg { transform: scale(1.15) rotate(90deg); }
+.sig-dock .sig-save:hover svg { transform: rotate(-8deg) scale(1.12); }
+
+/* ── QR dialog ── */
+.sig-qr { margin: auto; padding: 22px; border: 0; border-radius: 26px; width: min(22rem, calc(100vw - 32px)); background: #f4f8f0; color: #070b0a; text-align: center; }
+.sig-qr::backdrop { background: rgba(5, 8, 6, .76); backdrop-filter: blur(6px); }
+.sig-qr[open] { animation: sig-dialog .5s var(--sig-spring) both; }
+@keyframes sig-dialog { from { opacity: 0; transform: translateY(20px) scale(.9); } }
+.sig-qr-code { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid #d8e0d8; }
+.sig-qr-code svg { display: block; width: 100%; height: auto; }
+.sig-scan { position: absolute; left: 0; right: 0; top: -24%; height: 24%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sig) 60%, transparent), transparent); animation: sig-scan 2.4s var(--sig-ease) .4s infinite; }
+@keyframes sig-scan { to { top: 100%; } }
+.sig-qr-name { margin: 14px 0 2px; font: 700 20px/1.2 'Space Grotesk', 'DM Sans', sans-serif; letter-spacing: -.03em; }
+.sig-qr-hint { margin: 0; font: 400 14px/1.4 'DM Sans', sans-serif; color: #4a5753; }
+.sig-qr-actions { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.sig-qr-actions form { margin: 0; }
+.sig-qr .sig-dark { background: #070b0a; color: #f4f8f0; }
+.sig-qr .sig-dark:hover { background: #1b2420; }
+.sig-qr .sig-ghost { color: #070b0a; box-shadow: inset 0 0 0 1px #b9c4bd; }
+.sig-qr .sig-ghost:hover { background: #e4ebe2; }
+.sig-qr-url { margin: 12px 0 0; font: 400 12px/1.4 'DM Sans', sans-serif; color: #5d6a66; word-break: break-all; }
+.sig-toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 9975; padding: 11px 18px; border-radius: 999px; background: var(--sig); color: var(--sig-ink);
+  font: 700 14px/1 'DM Sans', sans-serif; white-space: nowrap; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; transition: transform .45s var(--sig-spring), opacity .3s, visibility 0s .45s; pointer-events: none; }
+.sig-toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s var(--sig-spring), opacity .3s, visibility 0s; }
+
+@media (max-width: 380px) { .sig-btn { padding: 0 12px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sig-intro { display: none; }
+  :root { --sig-enter: 0s; }
+  .sig *, .sig-ring { animation: none !important; }
+  .estela *, .ifg-page *, .insurance-page *, .stand-page *, .personal-profile *, .profile-page *, .med-page * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+  html.sig-js [data-sig-reveal] { opacity: 1; transform: none; filter: none; }
+}
+
+/* ── per-template life: covers breathe, the main action catches the eye ── */
+.sig-btn { white-space: nowrap; }
+@keyframes sig-kenburns { 0% { background-size: cover, auto 390px; transform: scale(1); } 100% { transform: scale(1.08); } }
+@keyframes sig-drift { to { background-position: 140px 0, 0 0, 0 0; } }
+@keyframes sig-sheen { 0%, 70% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(230%) skewX(-18deg); } }
+.stand-hero, .personal-profile .cover, .profile-top { overflow: hidden; }
+.stand-anatomy { animation: sig-cover 1.1s var(--sig-ease) calc(var(--sig-enter) + .05s) both, sig-kenburns 18s ease-in-out calc(var(--sig-enter) + 1.2s) infinite alternate; transform-origin: 40% 30%; }
+.ifg-page .cover { animation: sig-cover 1.1s var(--sig-ease) calc(var(--sig-enter) + .05s) both, sig-drift 9s linear calc(var(--sig-enter) + 1.2s) infinite; }
+.personal-profile .cover img { animation: sig-float 6s ease-in-out calc(var(--sig-enter) + 1s) infinite; }
+@keyframes sig-float { 50% { transform: translateY(-8px) rotate(1.5deg); } }
+/* sample profiles: a signal field behind the monogram */
+.profile-top::before, .profile-top::after { animation: sig-orbit 7s ease-in-out infinite alternate; }
+.profile-top::after { animation-duration: 9s; animation-direction: alternate-reverse; }
+@keyframes sig-orbit { from { transform: scale(.85) rotate(0); opacity: .25; } to { transform: scale(1.12) rotate(25deg); opacity: .6; } }
+/* the main action of each template gets a periodic sheen */
+.estela .actions .primary, .ifg-page .save, .insurance-page .quick-actions .whatsapp, .stand-main-button, .personal-profile .actions .primary, .profile-content .actions .primary, .med-primary {
+  position: relative; overflow: hidden; isolation: isolate; }
+.estela .actions .primary::after, .ifg-page .save::after, .insurance-page .quick-actions .whatsapp::after, .stand-main-button::after, .personal-profile .actions .primary::after, .profile-content .actions .primary::after, .med-primary::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: sig-sheen 4.2s var(--sig-ease) calc(var(--sig-enter) + 2s) infinite; }
+/* names react to the pointer, a small reward for curiosity */
+.ifg-page h1, .insurance-page h1, .stand-hero-identity h1, .personal-profile h1, .profile-content h1 { transition: letter-spacing .6s var(--sig-ease), color .4s; }
+.ifg-page h1:hover, .insurance-page h1:hover, .stand-hero-identity h1:hover, .personal-profile h1:hover, .profile-content h1:hover { letter-spacing: -.02em; }
+/* location / contact cards lift and glow in the client colour */
+.stand-location, .insurance-page .location-card, .ifg-page .action, .estela .panel, .personal-profile .links a, .profile-content .location { transition: transform .45s var(--sig-spring), box-shadow .45s var(--sig-ease), border-color .3s; }
+.stand-location:hover, .insurance-page .location-card:hover, .ifg-page .action:hover, .estela .panel:hover, .personal-profile .links a:hover, .profile-content .location:hover {
+  transform: translateY(-3px); box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--sig) 70%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .stand-anatomy, .ifg-page .cover, .personal-profile .cover img, .profile-top::before, .profile-top::after { animation: none !important; }
+  .estela .actions .primary::after, .ifg-page .save::after, .insurance-page .quick-actions .whatsapp::after, .stand-main-button::after, .personal-profile .actions .primary::after, .profile-content .actions .primary::after, .med-primary::after { display: none; }
+}

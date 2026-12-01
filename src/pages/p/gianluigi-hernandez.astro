@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { brand } from '../../portfolio/brand';
 import { email, whatsapp } from '../../portfolio/contact';
+import ProfileSignal from '../../components/ProfileSignal.astro';
 
 const title = `${brand.founder} | Perfil digital GIANHX`;
 const description = 'Gianluigi Hernández, creativo y relacionista público. Diseño, comunicación y tecnología para proyectos digitales.';
@@ -60,6 +61,7 @@ const projects = [
       </div>
     </article>
   </div>
+  <ProfileSignal url={canonical} name={brand.founder} vcf="/portfolio/gianluigi-hernandez.vcf" accent="#c8ff3d" ink="#070b0a" initials="GH" />
 </SiteLayout>
 
 <style>

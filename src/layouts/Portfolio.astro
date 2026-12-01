@@ -2,6 +2,7 @@
 import { brand } from '../portfolio/brand';
 import Gian from '../components/portfolio/Gian.astro';
 import '../styles/portfolio.css';
+import '../styles/motion.css';
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const organizationId = brand.origin + '/#organization';

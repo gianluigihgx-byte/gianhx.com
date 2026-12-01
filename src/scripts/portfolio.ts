@@ -1,3 +1,5 @@
+import './ghx-motion';
+import './ghx-home';
 import { brand } from '../portfolio/brand';
 import { whatsapp } from '../portfolio/contact';
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

@@ -1,0 +1,124 @@
+/* GIANHX motion layer — "la señal".
+   One idea carries the brand: a signal that locks in (NFC tap, tuning). Everything else is quiet.
+   Every effect here is decorative and switches off under prefers-reduced-motion. */
+
+/* ── cross-page transitions (links stay normal links) ── */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: ghx-page-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: ghx-page-in .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes ghx-page-out { to { opacity: 0; transform: translateY(-10px) scale(.995); filter: blur(3px); } }
+@keyframes ghx-page-in { from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 12% 0); } }
+
+/* ── film grain: keeps the black from looking flat ── */
+body::after { content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ── header: tucks away on the way down, returns on the way up; a lime line tracks progress ── */
+.site-header { transition: transform .45s cubic-bezier(.16, 1, .3, 1), background-color .3s; }
+.site-header.is-tucked { transform: translateY(-100%); }
+.ghx-progress { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, var(--lime), var(--orange)); box-shadow: 0 0 10px rgba(200, 255, 61, .6); pointer-events: none; }
+
+/* ── headlines arrive word by word from behind a mask ── */
+.ghx-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.ghx-split .w > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 42ms); }
+.ghx-split.lit .w > span { transform: none; }
+/* gradient text keeps its gradient across split words */
+.text-gradient .w > span, .text-gradient.ghx-split .w > span { background: linear-gradient(100deg, var(--lime), #edf6bc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* softer, sharper reveal for blocks (replaces the plain fade) */
+.motion-ready .reveal { opacity: 0; transform: translateY(22px); filter: blur(6px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1); }
+.motion-ready .reveal.visible { opacity: 1; transform: none; filter: none; }
+
+/* ── every tap emits a signal ring ── */
+.ghx-tap { position: fixed; z-index: 210; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid var(--lime); pointer-events: none;
+  animation: ghx-tap-ring .7s cubic-bezier(.16, 1, .3, 1) forwards; }
+.ghx-tap.two { animation-delay: .09s; border-color: rgba(200, 255, 61, .55); opacity: 0; }
+@keyframes ghx-tap-ring { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(4.2); opacity: 0; } }
+
+/* ── cursor halo (mouse only): a small ring that leans toward what you can press ── */
+.ghx-cursor { position: fixed; left: 0; top: 0; z-index: 205; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(200, 255, 61, .55); transition: width .35s cubic-bezier(.16, 1, .3, 1), height .35s cubic-bezier(.16, 1, .3, 1), margin .35s cubic-bezier(.16, 1, .3, 1), background-color .3s, border-color .3s, opacity .3s; opacity: 0; }
+.ghx-cursor.on { opacity: 1; }
+.ghx-cursor.hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(200, 255, 61, .08); border-color: var(--lime); }
+
+/* ── cards: a light that follows the pointer along the edge ── */
+.service-card, .project-card, .path-card, .panel, .contact-method, .feature-bit, .metric-card { --mx: 50%; --my: 50%; }
+.service-card::after, .project-card::after, .path-card::after, .panel::after, .contact-method::after, .feature-bit::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(200, 255, 61, .09), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0); }
+.path-card, .contact-method, .feature-bit { position: relative; }
+.service-card:hover::after, .project-card:hover::after, .path-card:hover::after, .panel:hover::after, .contact-method:hover::after, .feature-bit:hover::after { opacity: 1; }
+.project-card .project-art img, .project-card .mock-browser, .project-card .mock-phone, .project-card .mock-nfc { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.project-card:hover .project-art img, .project-card:hover .mock-browser, .project-card:hover .mock-phone, .project-card:hover .mock-nfc { transform: scale(1.04) rotate(-1deg); }
+
+/* ── buttons: magnetic pull and an arrow that travels ── */
+.button { will-change: transform; }
+.button span[aria-hidden="true"] { display: inline-block; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.button:hover span[aria-hidden="true"] { transform: translate(3px, -3px); }
+.button.primary { position: relative; overflow: hidden; isolation: isolate; }
+.button.primary::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-120%); }
+.button.primary:hover::before { animation: ghx-sheen .9s cubic-bezier(.16, 1, .3, 1); }
+@keyframes ghx-sheen { to { transform: translateX(120%); } }
+
+/* ── nav: the active link carries a live dot ── */
+.nav-links a { position: relative; }
+.nav-links a.active::after { content: ''; position: absolute; top: 8px; right: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); animation: ghx-blink 2.4s ease-in-out infinite; }
+@keyframes ghx-blink { 50% { opacity: .25; } }
+
+/* ── eyebrows: the leading rule draws itself in ── */
+.motion-ready .reveal .eyebrow::before, .motion-ready .page-hero .eyebrow::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.16, 1, .3, 1) .2s; }
+.motion-ready .reveal.visible .eyebrow::before, .motion-ready .page-hero.lit .eyebrow::before { transform: none; }
+
+/* ── page heroes: a slow signal field behind inner-page titles ── */
+.page-hero::after { content: ''; position: absolute; right: -12vw; top: -30vw; width: 60vw; height: 60vw; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 46px, rgba(200, 255, 61, .07) 47px 48px); mask-image: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: ghx-field 14s linear infinite; }
+@keyframes ghx-field { to { transform: rotate(360deg) scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .ghx-split .w > span { transform: none !important; transition: none; }
+  .ghx-cursor, .ghx-tap, .ghx-progress { display: none; }
+  .site-header.is-tucked { transform: none; }
+  .page-hero::after { animation: none; }
+}
+@media (pointer: coarse) { .ghx-cursor { display: none; } }
+
+/* ── home hero: the signature moment ── */
+.hero { --hx: 70%; --hy: 40%; }
+.hero-grid { transition: opacity .6s; }
+.hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+  background: radial-gradient(320px circle at var(--hx) var(--hy), rgba(200, 255, 61, .09), transparent 70%); }
+.hero h1.is-tuning { text-shadow: 0 0 18px rgba(200, 255, 61, .25); }
+.hero h1.is-tuning::after, .hero h1.is-locked::after { content: ''; display: inline-block; width: .08em; height: .82em; margin-left: .08em; vertical-align: -.06em; background: var(--lime); }
+.hero h1.is-locked::after { animation: ghx-caret 1s steps(1) 3 forwards; }
+@keyframes ghx-caret { 50% { opacity: 0; } 100% { opacity: 0; } }
+.hero .lead, .hero .hero-actions, .hero .hero-meta { transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); }
+.hero:not(.is-live) .lead, .hero:not(.is-live) .hero-actions, .hero:not(.is-live) .hero-meta { opacity: 0; transform: translateY(14px); }
+.hero.is-live .hero-actions { transition-delay: .12s; }
+.hero.is-live .hero-meta { transition-delay: .24s; }
+
+.hero-stage { --dx: 0; --dy: 0; }
+.hero-stage .gian-window { translate: calc(var(--dx) * -22px) calc(var(--dy) * -16px); transition: translate .6s cubic-bezier(.16, 1, .3, 1); }
+.hero-stage .float-chip.a { translate: calc(var(--dx) * 34px) calc(var(--dy) * 26px); transition: translate .7s cubic-bezier(.16, 1, .3, 1); }
+.hero-stage .float-chip.b { translate: calc(var(--dx) * 44px) calc(var(--dy) * 30px); transition: translate .7s cubic-bezier(.16, 1, .3, 1); }
+.hero-stage .orb { translate: calc(var(--dx) * 12px) calc(var(--dy) * 10px); }
+/* Gian broadcasts: rings leave the window once the headline locks */
+.signal-rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 0; }
+.signal-rings i { position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(200, 255, 61, .45); opacity: 0; }
+.hero.is-live .signal-rings i { animation: ghx-broadcast 3.6s cubic-bezier(.16, 1, .3, 1) infinite; }
+.hero.is-live .signal-rings i:nth-child(2) { animation-delay: 1.2s; border-color: rgba(255, 138, 0, .4); }
+.hero.is-live .signal-rings i:nth-child(3) { animation-delay: 2.4s; border-color: rgba(152, 93, 255, .45); }
+@keyframes ghx-broadcast { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(2.1); opacity: 0; } }
+.gian-window { z-index: 1; }
+.float-chip { z-index: 2; }
+.ticker-track span { transition: color .3s; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track span:hover { color: var(--lime); }
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.is-live) .lead, .hero:not(.is-live) .hero-actions, .hero:not(.is-live) .hero-meta { opacity: 1; transform: none; }
+  .signal-rings { display: none; }
+}
+@media (max-width: 780px) { .signal-rings i { width: 220px; height: 220px; } }

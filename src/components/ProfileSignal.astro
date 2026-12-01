@@ -1,0 +1,66 @@
+---
+// Shared enhancement for the client profile templates (doctor, Estela, IFG, seguros, medico,
+// Gianluigi and the style samples). It adds the GIANHX "signal": an NFC-tap opening in the
+// client's own accent colour, a choreographed entrance, tactile buttons, and a floating dock
+// with Share, a printable QR (SVG download) and Save contact. Each template keeps its own
+// identity, content and links; this component only adds on top. Styles/script are static
+// files so the templates' own CSS bundles stay untouched.
+import { qrModules } from '../profiles/qr';
+
+interface Props {
+  url: string;          // public address encoded in the QR and shared
+  name: string;
+  vcf?: string;         // contact card link (inline vCard)
+  accent?: string;      // client accent, #rrggbb
+  ink?: string;         // text colour on the accent
+  initials?: string;
+}
+const { url, name, vcf, accent = '#c8ff3d', ink = '#070b0a', initials = '' } = Astro.props;
+const { n, path } = qrModules(url);
+const q = 4;
+const size = n + q * 2;
+const file = 'qr-' + (url.split('/').filter(Boolean).pop() || 'perfil') + '.svg';
+---
+<link rel="stylesheet" href="/ghx/signal.css?v=1" />
+<script src="/ghx/signal.js?v=1" defer></script>
+<div class="sig" style={`--sig:${accent};--sig-ink:${ink}`} data-sig>
+  <div class="sig-intro" aria-hidden="true">
+    <div class="sig-tap"><i></i><i></i><i></i><span>{initials}</span></div>
+  </div>
+
+  <nav class="sig-dock" aria-label="Compartir este perfil">
+    <button type="button" class="sig-btn" data-sig-share data-url={url} data-title={name}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      <span>Compartir</span>
+    </button>
+    <button type="button" class="sig-btn" data-sig-qr>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm-3 3h3v2h-3zm5-6h3v3h-3zm0 6h3v2h-3z"/></svg>
+      <span>QR</span>
+    </button>
+    {vcf && (
+      <a class="sig-btn sig-save" href={vcf}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>
+        <span>Guardar</span>
+      </a>
+    )}
+  </nav>
+
+  <dialog class="sig-qr" data-sig-dialog aria-labelledby="sig-qr-name">
+    <div class="sig-qr-code">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-q} ${-q} ${size} ${size}`} width="1024" height="1024" shape-rendering="crispEdges" role="img" aria-label={`Código QR de ${url}`} data-sig-svg>
+        <title>{`${name} · GIANHX`}</title>
+        <rect x={-q} y={-q} width={size} height={size} fill="#ffffff" />
+        <path d={path} fill="#050806" />
+      </svg>
+      <span class="sig-scan" aria-hidden="true"></span>
+    </div>
+    <p id="sig-qr-name" class="sig-qr-name">{name}</p>
+    <p class="sig-qr-hint">Escanéalo con la cámara para abrir este perfil.</p>
+    <div class="sig-qr-actions">
+      <button type="button" class="sig-btn sig-dark" data-sig-download={file}>Descargar SVG <span aria-hidden="true">↓</span></button>
+      <form method="dialog"><button class="sig-btn sig-ghost">Cerrar</button></form>
+    </div>
+    <p class="sig-qr-url">{url.replace(/^https?:\/\//, '')}</p>
+  </dialog>
+  <div class="sig-toast" role="status" aria-live="polite" data-sig-toast></div>
+</div>

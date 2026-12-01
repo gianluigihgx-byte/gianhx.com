@@ -9,6 +9,8 @@ import InsuranceProfile from '../../components/InsuranceProfile.astro';
 import MedicalProfile from '../../components/MedicalProfile.astro';
 import StandProfile from '../../components/StandProfile.astro';
 import GhxProfile from '../../components/GhxProfile.astro';
+import ProfileSignal from '../../components/ProfileSignal.astro';
+import { PUBLIC_ORIGIN, initialsOf } from '../../profiles/profile';
 import { findProfile, profileSlug } from '../../profiles/profile';
 let item = null;
 // Exact Slug match first (every delivered address resolves as before); otherwise a normalized match.
@@ -26,6 +28,9 @@ const socials=[['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],['L
 const doctorSlug='dr-juan-carlos-hernandez-guinea';
 const isMarlon = item.slug === 'marlon-mendez';
 const doctorReviewUrls={1:'https://search.google.com/local/writereview?placeid=ChIJ10srzC4xY48RPBQg11XZIWo',2:'https://search.google.com/local/writereview?placeid=ChIJP7ER00wvY48RIo8OBByD11E'};
+// The client's own accent for the shared GIANHX signal layer (intro, dock, QR).
+const accents={'medico-hgx':['#78dabb','#062019'],estela:['#f3bdba','#321e30'],ifg:['#70bdff','#092044'],seguros:['#73b0f9','#071632'],clinico:['#087e87','#ffffff'],editorial:['#9e573b','#ffffff'],contemporaneo:['#91efc5','#092522'],institucional:['#245075','#ffffff'],color:['#274abe','#ffffff']};
+const [sigAccent,sigInk]=item.slug==='dr-juan-carlos-hernandez-guinea'?['#78dabb','#062019']:accents[style]??['#c8ff3d','#070b0a'];
 const settings = publication(item);
 if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
 const seo = selectSeo(item, {
@@ -53,4 +58,5 @@ const vcard=['BEGIN:VCARD','VERSION:3.0',`FN:${clean(item.name).replace(/[\n;\\]
 <ContentMedia item={item} />
 <p class="profile-foot">PERFIL DIGITAL POR <a href="/">{brand.name}</a></p></div></article></div>
 </>}
+{style!=='ghx' && <ProfileSignal url={`${PUBLIC_ORIGIN}/p/${profileSlug(item)}`} name={clean(item.name)} vcf={demo ? undefined : `/p/${profileSlug(item)}.vcf`} accent={sigAccent} ink={sigInk} initials={initialsOf(item)} />}
 </SiteLayout>
