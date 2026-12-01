@@ -1,0 +1,132 @@
+---
+// Gerardo Machado — fotógrafo. "Cuarto oscuro": a safelight opening while his signature writes
+// itself, the portrait developing like a print hanging from a clip, his numbers as a camera
+// readout, his four worlds as a strip of film. Contact data comes from the CMS; the copy is
+// edited from his own site text. Static assets live in /profiles/gerardo/.
+import { httpsMedia } from '../products/policy';
+const { item, phone, whatsapp, socials } = Astro.props;
+const cmsPhoto = httpsMedia(item.photo) ?? '';
+// The CMS points at the light JPG (used inside the contact card); the page shows the sharper WebP.
+const photo = !cmsPhoto || cmsPhoto.endsWith('/profiles/gerardo/portrait.jpg') ? '/profiles/gerardo/portrait.webp' : cmsPhoto;
+const contact = '/contact/' + encodeURIComponent(item.slug) + '.vcf';
+const name = String(item.name);
+const email = String(item.email ?? '').trim();
+const webRaw = String(item.websiteUrl ?? '').trim();
+const web = /^https?:\/\//.test(webRaw) ? webRaw : '';
+const instagram = (socials as { label: string; href: string }[]).find((s) => s.label === 'Instagram')?.href ?? '';
+const wa = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent('Hola, Gerardo. Vi tu perfil y quiero contarte mi historia.')}` : '';
+const mail = email ? `mailto:${email}?subject=${encodeURIComponent('Quiero contarte mi historia')}` : '';
+const site = 'https://gerardomachadoph.com';
+const stats = [
+  { n: '6', label: 'años de experiencia' },
+  { n: '200+', label: 'clientes satisfechos' },
+  { n: '50+', label: 'eventos al año' },
+  { n: '0', label: 'filtros. Al natural.' },
+];
+const worlds = [
+  { title: 'Bodas', line: 'Amor en su forma más pura', tags: 'Ceremonias, recepciones y sesiones de pareja', text: 'Cubro cada boda como si fuera única, porque lo es. Desde los nervios previos hasta el último baile, mi trabajo es no perderme ningún gesto real.', href: `${site}/#/portfolio/bodas` },
+  { title: 'Eventos', line: 'Energía que no se repite', tags: 'Corporativos, festivales y lanzamientos', text: 'Del escenario a la pista, capturo la energía colectiva que solo pasa una vez, para que la revivas cada vez que veas las fotos.', href: `${site}/#/portfolio/eventos` },
+  { title: 'Producto', line: 'Donde la forma encuentra la luz', tags: 'Campañas, catálogos y editorial de marca', text: 'Trabajo cada producto como una escultura: busco el ángulo, la luz y el detalle que hacen que una marca se sienta deseable y honesta a la vez.', href: `${site}/#/portfolio/producto` },
+  { title: 'Retratos', line: 'El alma en un solo cuadro', tags: 'Marca personal, familias y artistas', text: 'Un buen retrato muestra quién eres. Trabajo despacio, con calma, hasta encontrar la mirada que realmente te representa.', href: `${site}/#/portfolio/retratos` },
+];
+const reviews = [
+  { text: 'Gerardo y su equipo son jóvenes talentosos, amables y muy profesionales. Hacen un trabajo impecable de fotografía y video. Captaron cada momento especial.', who: 'Gustavo & Marlen', kind: 'Boda' },
+  { text: 'Recomendado al 100%. Realizaron la cobertura de mi boda y quedé muy satisfecha. Son muy amables, profesionales, responsables y puntuales.', who: 'Andres & Michelle', kind: 'Boda' },
+];
+---
+<link rel="stylesheet" href="/profiles/gerardo/gerardo.css?v=1" />
+<script src="/profiles/gerardo/gerardo.js?v=1" defer></script>
+<main class="gm">
+  <div class="gm-intro" aria-hidden="true">
+    <span class="gm-intro-sign"></span>
+  </div>
+
+  <header class="gm-hero">
+    <figure class="gm-print-wrap">
+      <span class="gm-line" aria-hidden="true"></span>
+      <div class="gm-print" data-tilt>
+        <span class="gm-clip" aria-hidden="true"></span>
+        <div class="gm-photo"><img src={photo} width="960" height="960" fetchpriority="high" alt={`Retrato de ${name} con su cámara`} /></div>
+        <figcaption>{name} · Fotógrafo</figcaption>
+      </div>
+    </figure>
+
+    <div class="gm-intro-copy">
+      <h1 class="gm-sign" aria-label={`${name} Photography`}><span class="gm-sign-mask"></span></h1>
+      <p class="gm-headline">Capturo lo que sientes.</p>
+      <p class="gm-lead">Fotógrafo de bodas, eventos, producto y retratos. Mi lente busca la emoción auténtica: la que no se posa, la que simplemente sucede.</p>
+      <nav class="gm-actions" aria-label="Contacto">
+        {wa && <a class="gm-btn gm-primary" href={wa} target="_blank" rel="noopener noreferrer">Cuéntame tu historia por WhatsApp</a>}
+        {!wa && mail && <a class="gm-btn gm-primary" href={mail}>Cuéntame tu historia</a>}
+        <a class="gm-btn gm-ghost" href={contact} data-gm-save>Guardar contacto</a>
+        {phone && <a class="gm-btn gm-ghost" href={`tel:+${phone}`}>Llamar</a>}
+        {instagram && <a class="gm-btn gm-ghost" href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}
+      </nav>
+    </div>
+  </header>
+
+  <section class="gm-readout" aria-label="En números">
+    <span class="gm-rec" aria-hidden="true"><i></i>REC</span>
+    <ul>
+      {stats.map((s, i) => <li style={`--i:${i}`}><b data-count={s.n}>{s.n}</b><span>{s.label}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="gm-section" aria-labelledby="gm-worlds">
+    <h2 id="gm-worlds" class="gm-h2" data-gm-reveal>Mis mundos</h2>
+    <p class="gm-p" data-gm-reveal>Cada proyecto es un universo distinto. Elige el tuyo y veamos qué historia podemos contar juntos.</p>
+    <div class="gm-strip">
+      <span class="gm-holes top" aria-hidden="true"></span>
+      <div class="gm-frames">
+        {worlds.map((w, i) => (
+          <a class="gm-frame" href={w.href} target="_blank" rel="noopener noreferrer" data-gm-reveal style={`--i:${i}`}>
+            <span class="gm-frame-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}A</span>
+            <h3>{w.title}</h3>
+            <p class="gm-frame-line">{w.line}</p>
+            <p class="gm-frame-tags">{w.tags}</p>
+            <p class="gm-frame-text">{w.text}</p>
+            <span class="gm-frame-cta">Ver portafolio de {w.title.toLowerCase()} <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <span class="gm-holes bottom" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="gm-quote-wrap" aria-label="Filosofía">
+    <blockquote class="gm-quote" data-gm-reveal>
+      <p>“La mejor foto no es la más perfecta. Es la que te devuelve al instante exacto en que todo cambió.”</p>
+      <cite>Gerardo Machado</cite>
+    </blockquote>
+  </section>
+
+  <section class="gm-section gm-about" aria-labelledby="gm-about-h">
+    <h2 id="gm-about-h" class="gm-h2" data-gm-reveal>Sobre mí</h2>
+    <p class="gm-p" data-gm-reveal>Desde el sí más esperado hasta el producto que define una marca, busco siempre lo que no se repite. He trabajado con parejas, empresas y artistas en más de 8 países, con la misma convicción: cada historia merece ser contada con honestidad, luz y alma.</p>
+  </section>
+
+  <section class="gm-section" aria-labelledby="gm-reviews">
+    <h2 id="gm-reviews" class="gm-h2" data-gm-reveal>Lo que dicen quienes confiaron</h2>
+    <div class="gm-reviews">
+      {reviews.map((r, i) => (
+        <figure class="gm-review" data-gm-reveal style={`--i:${i}`}>
+          <span class="gm-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>{r.text}</blockquote>
+          <figcaption><b>{r.who}</b><span>{r.kind}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="gm-section gm-contact" aria-labelledby="gm-contact-h">
+    <h2 id="gm-contact-h" class="gm-h2" data-gm-reveal>Hagamos algo juntos</h2>
+    <p class="gm-p" data-gm-reveal>Cada proyecto empieza con una conversación. Cuéntame tu idea y veamos cómo darle forma.</p>
+    <div class="gm-cards">
+      {phone && <a href={`tel:+${phone}`}><span>Teléfono</span><b>{item.phone}</b></a>}
+      {email && <a href={mail}><span>Correo</span><b>{email}</b></a>}
+      {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer"><span>Instagram</span><b>@gerardomachadoph</b></a>}
+      {web && <a href={web} target="_blank" rel="noopener noreferrer"><span>Sitio web</span><b>{item.websiteLabel || 'gerardomachadoph.com'}</b></a>}
+    </div>
+    <p class="gm-foot">Perfil digital por <a href="/">GIANHX</a></p>
+  </section>
+</main>

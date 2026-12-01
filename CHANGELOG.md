@@ -47,3 +47,7 @@
 - Contenido nuevo editado desde su texto: tres pilares para empresas, cinco ejes de formación (acordeón), coaching (bases, método, para quién es y para quién no), inversión (sesión $40, Programa Metamorfosis $120 con cuotas), trayectoria y contacto.
 - Tres guías gratuitas descargables (comprimidas de 42 MB a 4.9 MB) en `/profiles/estela/`.
 - Anclas conservadas: `#servicios`, `#agendar`, `#eventos`, `#proyectos`, `#estela-contact`.
+
+## GIANHX — Production V1.7
+
+- Perfil de Gerardo Machado, fotógrafo (`style = gerardo`, `src/components/GerardoProfile.astro`, `public/profiles/gerardo/`): "cuarto oscuro". Apertura con luz roja de seguridad y su firma escribiéndose, retrato que se revela como una copia colgada de una pinza, cifras como pantalla de cámara, "Mis mundos" como tira de negativos con enlaces a su portafolio, cita, sobre mí, testimonios y contacto.

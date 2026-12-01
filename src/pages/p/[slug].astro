@@ -10,6 +10,7 @@ import MedicalProfile from '../../components/MedicalProfile.astro';
 import StandProfile from '../../components/StandProfile.astro';
 import GhxProfile from '../../components/GhxProfile.astro';
 import GhxTeamProfile from '../../components/GhxTeamProfile.astro';
+import GerardoProfile from '../../components/GerardoProfile.astro';
 import ProfileSignal from '../../components/ProfileSignal.astro';
 import { PUBLIC_ORIGIN, initialsOf } from '../../profiles/profile';
 import { findProfile, profileSlug } from '../../profiles/profile';
@@ -24,13 +25,13 @@ const digits = value => clean(value).replace(/[^\d]/g,'');
 const phone=digits(item.phone), whatsapp=digits(item.whatsapp), booking=url(item.bookingUrl), website=url(item.websiteUrl);
 const rawStyle=clean(item.style);
 // 'ghx' (or an empty Style field) selects the GIANHX design; any other unknown value keeps the historical default.
-const style=rawStyle==='' ? 'ghx' : ['clinico','editorial','contemporaneo','institucional','color','medico-hgx','seguros','ifg','estela','ghx','ghx-team'].includes(rawStyle) ? rawStyle : 'editorial';
+const style=rawStyle==='' ? 'ghx' : ['clinico','editorial','contemporaneo','institucional','color','medico-hgx','seguros','ifg','estela','ghx','ghx-team','gerardo'].includes(rawStyle) ? rawStyle : 'editorial';
 const socials=[['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],['LinkedIn',item.linkedinUrl],['TikTok',item.tiktokUrl],[clean(item.otherSocialLabel)||'Otro enlace',item.otherSocialUrl]].map(([label,link])=>({label,href:url(link)})).filter(s=>s.href).slice(0,5);
 const doctorSlug='dr-juan-carlos-hernandez-guinea';
 const isMarlon = item.slug === 'marlon-mendez';
 const doctorReviewUrls={1:'https://search.google.com/local/writereview?placeid=ChIJ10srzC4xY48RPBQg11XZIWo',2:'https://search.google.com/local/writereview?placeid=ChIJP7ER00wvY48RIo8OBByD11E'};
 // The client's own accent for the shared GIANHX signal layer (intro, dock, QR).
-const accents={'medico-hgx':['#78dabb','#062019'],estela:['#2f6a8a','#ffffff'],ifg:['#70bdff','#092044'],seguros:['#73b0f9','#071632'],clinico:['#087e87','#ffffff'],editorial:['#9e573b','#ffffff'],contemporaneo:['#91efc5','#092522'],institucional:['#245075','#ffffff'],color:['#274abe','#ffffff']};
+const accents={'medico-hgx':['#78dabb','#062019'],estela:['#2f6a8a','#ffffff'],gerardo:['#d63a2f','#ffffff'],ifg:['#70bdff','#092044'],seguros:['#73b0f9','#071632'],clinico:['#087e87','#ffffff'],editorial:['#9e573b','#ffffff'],contemporaneo:['#91efc5','#092522'],institucional:['#245075','#ffffff'],color:['#274abe','#ffffff']};
 const [sigAccent,sigInk]=item.slug==='dr-juan-carlos-hernandez-guinea'?['#78dabb','#062019']:accents[style]??['#c8ff3d','#070b0a'];
 const settings = publication(item);
 if (!settings.indexable) Astro.response.headers.set('X-Robots-Tag', 'noindex');
@@ -46,7 +47,7 @@ const vcard=['BEGIN:VCARD','VERSION:3.0',`FN:${clean(item.name).replace(/[\n;\\]
 ---
 <SiteLayout profile {...seo} indexable={settings.indexable}>
 {isMarlon && <meta slot="seo-tags" name="twitter:title" content={seo.title} />}
-{item.slug===doctorSlug ? <StandProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials.filter(s=>['Instagram','Facebook','TikTok'].includes(s.label)).map(s=>({name:s.label,href:s.href}))} emergency={digits(item.emergencyPhone)} /> : style==='medico-hgx' ? <MedicalProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials} vcard={vcard} /> : style==='estela' ? <EstelaProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='ifg' ? <IfgProfile item={item} phone={phone} website={website} /> : style==='ghx' ? <GhxProfile item={item} /> : style==='ghx-team' ? <GhxTeamProfile item={item} /> : style==='seguros' ? (
+{item.slug===doctorSlug ? <StandProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials.filter(s=>['Instagram','Facebook','TikTok'].includes(s.label)).map(s=>({name:s.label,href:s.href}))} emergency={digits(item.emergencyPhone)} /> : style==='medico-hgx' ? <MedicalProfile item={item} whatsapp={whatsapp} locations={locations} socials={socials} vcard={vcard} /> : style==='estela' ? <EstelaProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='ifg' ? <IfgProfile item={item} phone={phone} website={website} /> : style==='ghx' ? <GhxProfile item={item} /> : style==='ghx-team' ? <GhxTeamProfile item={item} /> : style==='gerardo' ? <GerardoProfile item={item} phone={phone} whatsapp={whatsapp} socials={socials} /> : style==='seguros' ? (
   <InsuranceProfile item={item} phone={phone} whatsapp={whatsapp} portrait={isMarlon ? '/profiles/marlon-mendez/portrait.jpeg' : undefined} showCoverageGuide={isMarlon} />
 ) : <>
 <div class={`profile-page theme-${style}`}><article class="profile-shell"><div class="profile-top">{item.photo ? <img class="profile-photo" src={item.photo} alt={`Retrato de ${item.name}`} /> : <div class="monogram" aria-hidden="true">{initials}</div>}</div><div class="profile-content"><span class="kicker">{demo ? 'DISEÑO DE MUESTRA · ' : ''}{item.sector}</span><h1>{item.name}</h1><p class="role">{item.role}</p>{item.organization && <p class="org">{item.organization}</p>}{item.tagline && <p class="tagline">{item.tagline}</p>}
