@@ -62,11 +62,16 @@
 
   // ── wake-up terminal: types three lines, then the rain floods in; tap to skip ──
   var boot = root.querySelector('[data-boot]');
+  var cardIntro = root.querySelector('[data-cardintro]');
+  if (cardIntro) {
+    if (reduce) cardIntro.remove();
+    else cardIntro.addEventListener('animationend', function (e) { if (e.target === cardIntro) cardIntro.remove(); });
+  }
   if (boot) {
     if (reduce) boot.remove();
     else {
       var bootRain = canvases.boot ? Rain(canvases.boot, { size: 18, fade: 0.06, speed: 1.6, spread: 0.3 }) : null;
-      setTimeout(function () { if (bootRain) bootRain.start(); }, 1150);
+      setTimeout(function () { if (bootRain) bootRain.start(); }, 1500);
       var lines = boot.querySelectorAll('[data-type]');
       var at = 80;
       lines.forEach(function (p) {
@@ -77,11 +82,16 @@
           var iv = setInterval(function () {
             p.textContent = text.slice(0, ++k);
             if (k >= text.length) { clearInterval(iv); setTimeout(function () { p.classList.remove('typing'); }, 120); }
-          }, 22);
+          }, 32);
         }, at);
-        at += text.length * 22 + 160;
+        at += text.length * 32 + 240;
       });
-      boot.addEventListener('click', function () { boot.classList.add('skip'); });
+      // Tap skips the terminal and the card: the profile comes in right away.
+      boot.addEventListener('click', function () {
+        boot.classList.add('skip');
+        if (cardIntro) cardIntro.classList.add('skip');
+        root.style.setProperty('--enter', '0.15s');
+      });
       boot.addEventListener('animationend', function (e) {
         if (e.target === boot) setTimeout(function () { if (bootRain) bootRain.stop(); boot.remove(); }, 50);
       });
@@ -89,7 +99,7 @@
   }
 
   // ── the name decodes out of the rain, letter by letter ──
-  var enter = reduce ? 0 : 2150;
+  var enter = reduce ? 0 : 5350;
   var chars = root.querySelectorAll('.ceo-ch');
   if (!reduce && chars.length) {
     chars.forEach(function (ch) { ch.classList.add('decoding'); ch.textContent = pick(); });

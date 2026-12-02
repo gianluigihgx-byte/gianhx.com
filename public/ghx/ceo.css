@@ -5,7 +5,7 @@
 body:has(.ceo) { margin: 0; background: #000; overflow-x: hidden; }
 .ceo { --bk: #000; --lime: #c8ff3d; --code: #9dff4f; --orange: #ff8a00; --violet: #985dff; --fg: #f2f5ef; --muted: #96a39f; --line: #1f2a26;
   --display: 'CEO Grotesk', 'Space Grotesk', system-ui, sans-serif; --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); --enter: 2.15s;
+  --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); --enter: 5.35s;
   position: relative; min-height: 100vh; color: var(--fg); font: 400 16px/1.6 'DM Sans', system-ui, sans-serif; overflow: hidden; }
 .ceo *, .ceo *::before, .ceo *::after { box-sizing: border-box; }
 :where(.ceo) a { color: inherit; text-decoration: none; }
@@ -15,16 +15,44 @@ body:has(.ceo) { margin: 0; background: #000; overflow-x: hidden; }
 
 /* ── wake-up terminal ── */
 .ceo-boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #000; cursor: pointer;
-  animation: ceo-boot-out .6s var(--ease) 1.95s forwards; }
+  animation: ceo-boot-out .6s var(--ease) 3.4s forwards; }
 .ceo-boot.skip { animation: ceo-boot-out .35s var(--ease) forwards; }
-.ceo-boot-rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: ceo-fade-in .5s linear 1.25s forwards; }
-.ceo-boot-term { position: relative; width: min(88vw, 520px); font: 500 clamp(16px, 4.4vw, 22px)/1.6 var(--mono); color: var(--code); text-shadow: 0 0 10px rgba(157, 255, 79, .55); }
+.ceo-boot-rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: ceo-fade-in .6s linear 1.6s forwards; }
+/* A dark plate under the lines keeps them readable once the rain floods in. */
+.ceo-boot-term { position: relative; width: min(90vw, 540px); padding: 18px 22px; border-radius: 14px; background: rgba(0, 0, 0, .78); box-shadow: 0 0 0 1px rgba(157, 255, 79, .14), 0 0 60px 30px rgba(0, 0, 0, .7);
+  font: 500 clamp(16px, 4.4vw, 22px)/1.6 var(--mono); color: var(--code); text-shadow: 0 0 6px rgba(157, 255, 79, .4); }
 .ceo-boot-term p { min-height: 1.6em; white-space: nowrap; overflow: hidden; }
-.ceo-boot-term p.hot { color: var(--orange); text-shadow: 0 0 12px rgba(255, 138, 0, .6); }
+.ceo-boot-term p.hot { margin-top: .25em; font-weight: 800; font-size: 1.12em; letter-spacing: .01em; color: #ffa53a; text-shadow: 0 0 1px #ffd9a8, 0 0 8px rgba(255, 138, 0, .45); }
 .ceo-boot-term p.typing::after { content: '█'; margin-left: 2px; animation: ceo-caret .6s steps(1) infinite; }
 @keyframes ceo-caret { 50% { opacity: 0; } }
 @keyframes ceo-fade-in { to { opacity: 1; } }
 @keyframes ceo-boot-out { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }
+
+/* ── then the printed card flips front → back (as on the team profiles) ── */
+.ceo-cardintro { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; background: #000; pointer-events: none; animation: ceo-boot-out .55s var(--ease) 4.9s forwards; }
+.ceo-cardintro.skip { animation: ceo-boot-out .3s var(--ease) forwards; }
+.ceo-flip-wrap { width: min(84vw, 440px); aspect-ratio: 1.75; perspective: 1400px; animation: ceo-card-in .45s var(--ease) 3.45s both, ceo-card-away .5s var(--ease) 4.85s forwards; }
+.ceo-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: ceo-card-flip .75s cubic-bezier(.65, 0, .35, 1) 4s both; }
+.ceo-face { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #000;
+  box-shadow: 0 40px 90px -30px rgba(200, 255, 61, .25), 0 0 0 1px rgba(255, 255, 255, .08); }
+.ceo-front { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+.ceo-front-gian { width: 118%; max-width: none; margin-left: -12%; align-self: end; height: auto; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .6)); }
+.ceo-front-word { padding-right: 9%; }
+.ceo-front-word b { display: block; font: 700 clamp(30px, 9vw, 50px)/.9 var(--display); letter-spacing: -.03em; color: #fff; }
+.ceo-front-word b span { color: var(--lime); }
+.ceo-front-word small { display: block; margin-top: 6px; font: 700 clamp(7px, 1.9vw, 10px)/1.2 'DM Sans', sans-serif; letter-spacing: .02em; color: #fff; text-transform: uppercase; }
+.ceo-front .ceo-br { width: 28px; height: 28px; }
+.ceo-front .ceo-br.tl { top: 8%; left: auto; right: 6%; border-left-width: 0; border-right-width: 4px; }
+.ceo-front .ceo-br.br { bottom: 8%; right: 6%; }
+.ceo-back { transform: rotateY(180deg); display: grid; place-items: center; }
+.ceo-back .ceo-dots { width: 60%; height: 80%; }
+.ceo-back-id { position: relative; z-index: 2; text-align: left; padding-left: 16px; border-left: 4px solid var(--lime); }
+.ceo-back-id b { display: block; font: 700 clamp(22px, 6.5vw, 34px)/.95 var(--display); letter-spacing: -.02em; text-transform: uppercase; color: #fff; }
+.ceo-back-id b span { display: block; }
+.ceo-back-id small { display: block; margin-top: 6px; font: 700 11px/1 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+@keyframes ceo-card-in { from { opacity: 0; transform: translateY(30px) scale(.86) rotateX(14deg); } }
+@keyframes ceo-card-flip { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes ceo-card-away { to { transform: scale(1.9); opacity: 0; } }
 
 /* ── halftone dots ── */
 .ceo-dots { position: absolute; pointer-events: none; width: 340px; height: 340px; --dx: 0px; --dy: 0px; translate: var(--dx) var(--dy); transition: translate .8s var(--ease); z-index: 1; }
@@ -72,7 +100,10 @@ body:has(.ceo) { margin: 0; background: #000; overflow-x: hidden; }
 .ceo-mono { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 28%; font: 700 clamp(96px, 26vw, 150px)/1 var(--display); letter-spacing: -.06em; color: var(--lime);
   text-shadow: 0 0 24px rgba(200, 255, 61, .65), 0 0 2px #fff; animation: ceo-flicker 6s steps(1) calc(var(--enter) + 2s) infinite; }
 @keyframes ceo-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .35; } 98% { opacity: 1; } 99% { opacity: .5; } }
-.ceo-gian { position: absolute; left: 50%; bottom: -6%; width: 78%; height: auto; translate: -50% 0; filter: drop-shadow(0 -6px 22px rgba(0, 0, 0, .8));
+/* The portrait, framed high so Gian can peek over the bottom edge without covering the face. */
+.ceo-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.ceo-portrait::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .55)); pointer-events: none; }
+.ceo-gian { position: absolute; z-index: 2; left: 50%; bottom: 0; width: 50%; height: auto; translate: -50% 24%; filter: drop-shadow(0 -6px 22px rgba(0, 0, 0, .8));
   animation: ceo-gian-up .9s var(--spring) calc(var(--enter) + .7s) both; }
 @keyframes ceo-gian-up { from { transform: translateY(70%); } }
 .ceo-scan { position: absolute; left: 0; right: 0; top: -30%; height: 30%; pointer-events: none; mix-blend-mode: screen;
@@ -252,7 +283,7 @@ html.ceo-js [data-ceo-reveal].on { opacity: 1; transform: none; }
   .ceo-card-actions { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ceo-boot { display: none; }
+  .ceo-boot, .ceo-cardintro { display: none; }
   .ceo { --enter: 0s; }
   .ceo *, .ceo *::before, .ceo *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html.ceo-js [data-ceo-reveal], html.ceo-js .ceo-term .ceo-term-body > * { opacity: 1; transform: none; }

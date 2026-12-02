@@ -11,7 +11,7 @@ import { qrModules } from '../../profiles/qr';
 const title = `${brand.founder} | CEO y fundador de GIANHX`;
 const description = 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.';
 const canonical = 'https://www.gianhx.com/p/gianluigi-hernandez';
-const coverImage = 'https://www.gianhx.com/portfolio/gian-789.webp';
+const coverImage = 'https://www.gianhx.com/portfolio/gianluigi-og.jpg';
 const vcf = '/portfolio/gianluigi-hernandez.vcf';
 const phone = '+50362217476';
 const phoneLabel = '+503 6221 7476';
@@ -35,10 +35,10 @@ let i = 0;
     <link rel="icon" href={brand.favicon} type="image/svg+xml" />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image:alt" content="Gian, el gato naranja de GIANHX" />
+    <meta property="og:image:alt" content="Gianluigi Hernández, CEO y fundador de GIANHX" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/ghx/ceo.css?v=2" />
-    <script src="/ghx/ceo.js?v=1" defer></script>
+    <link rel="stylesheet" href="/ghx/ceo.css?v=3" />
+    <script src="/ghx/ceo.js?v=2" defer></script>
   </Fragment>
 
   <div class="ceo" data-ceo>
@@ -50,6 +50,20 @@ let i = 0;
         <p data-type="GIANHX te encontró."></p>
         <p data-type="Sigue al gato naranja." class="hot"></p>
       </div>
+    </div>
+    <!-- Then the printed card flips from its front (Gian + GIANHX) to its back (the name). -->
+    <div class="ceo-cardintro" aria-hidden="true" data-cardintro>
+      <div class="ceo-flip-wrap"><div class="ceo-flip">
+        <div class="ceo-face ceo-front">
+          <img src="/portfolio/gian-320.webp" alt="" width="320" height="254" class="ceo-front-gian" />
+          <div class="ceo-front-word"><b>GIAN<span>HX</span></b><small>Soluciones digitales creativas</small></div>
+          <i class="ceo-br tl"></i><i class="ceo-br br"></i>
+        </div>
+        <div class="ceo-face ceo-back">
+          <span class="ceo-dots lime"></span><span class="ceo-dots violet"></span>
+          <div class="ceo-back-id"><b><span>Gianluigi</span><span>Hernández</span></b><small>CEO y fundador</small></div>
+        </div>
+      </div></div>
     </div>
 
     <header class="ceo-top">
@@ -66,8 +80,7 @@ let i = 0;
         <div class="ceo-frame" data-tilt>
           <i class="ceo-br tl"></i><i class="ceo-br tr"></i><i class="ceo-br bl"></i><i class="ceo-br br"></i>
           <div class="ceo-portrait">
-            <canvas class="ceo-rain-in" data-rain="portrait" aria-hidden="true"></canvas>
-            <span class="ceo-mono" aria-hidden="true">GH</span>
+            <img class="ceo-photo" src="/portfolio/gianluigi-480.webp" srcset="/portfolio/gianluigi-480.webp 480w, /portfolio/gianluigi-800.webp 800w" sizes="(min-width: 900px) 24rem, 80vw" width="480" height="600" fetchpriority="high" alt="Gianluigi Hernández, CEO y fundador de GIANHX" />
             <img class="ceo-gian" src="/portfolio/gian-320.webp" alt="" width="320" height="254" />
             <span class="ceo-scan" aria-hidden="true"></span>
           </div>

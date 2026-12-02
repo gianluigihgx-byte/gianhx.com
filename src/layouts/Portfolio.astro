@@ -11,7 +11,7 @@ const entities = path === '/' ? {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', '@id': organizationId, url: brand.origin, name: brand.name, description: brand.description, logo: brand.origin + brand.favicon, founder: { '@id': founderId } },
-    { '@type': 'Person', '@id': founderId, name: brand.founder, url: brand.origin + '/sobre-mi' },
+    { '@type': 'Person', '@id': founderId, name: brand.founder, url: brand.origin + '/sobre-mi', image: brand.origin + '/portfolio/gianluigi-800.webp' },
   ],
 } : null;
 const nav = [['/', 'Inicio'], ['/servicios','Servicios'], ['/proyectos','Proyectos'], ['/laboratorio','Laboratorio'], ['/sobre-mi','Sobre mí'], ['/contacto','Contacto']];

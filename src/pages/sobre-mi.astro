@@ -3,12 +3,15 @@ import Portfolio from '../layouts/Portfolio.astro';
 ---
 <Portfolio>
 <div class="page-hero">
-  <div class="wrap">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 48px">
+    <div style="flex:1 1 520px;min-width:0">
     <div class="eyebrow">04 / SOBRE MÍ</div>
     <h1>Curiosidad, criterio<br/>
       <span class="orange">y cosas que funcionan.</span>
     </h1>
     <p>Soy Gianluigi Hernández. Trabajo entre comunicación, creatividad y tecnología. Me gustan las ideas difíciles de clasificar y los problemas que merecen soluciones simples.</p>
+    </div>
+    <img src="/portfolio/gianluigi-480.webp" srcset="/portfolio/gianluigi-480.webp 480w, /portfolio/gianluigi-800.webp 800w" sizes="(max-width: 780px) 60vw, 280px" width="480" height="600" alt="Gianluigi Hernández, CEO y fundador de GIANHX" decoding="async" style="flex:none;width:min(280px,60vw);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:22px;border:1px solid rgba(200,255,61,.35);box-shadow:0 30px 80px rgba(0,0,0,.55)"/>
   </div>
 </div>
 <section class="section wrap">

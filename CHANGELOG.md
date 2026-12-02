@@ -71,3 +71,8 @@
 ## GIANHX — Production V1.12
 
 - Dr. Guinea en Android: "Guardar contacto" (en la página y en la barra flotante) abre directamente el formulario "Crear contacto" de Android con los datos ya llenos, sin descargar archivo. Incluye nombre, empresa, cargo, tres teléfonos con su etiqueta, dos correos con etiqueta y la dirección de Clínicas Médicas. El cuarto teléfono, la dirección de Santa Elena y los enlaces van en Notas. Si el teléfono no admite esa apertura, descarga la tarjeta completa como antes. iPhone no cambia.
+
+## GIANHX — Production V1.13
+
+- Perfil de Gianluigi Hernández: la terminal escribe un poco más lento. "Sigue al gato naranja." se ve en un panel oscuro, más grande y nítido, y se queda más tiempo en pantalla. Después la tarjeta impresa gira (frente con Gian y GIANHX, reverso con el nombre y "CEO y fundador"), como en el perfil de Mauricio Zelaya, y luego abre el perfil como antes. Tocar la intro la salta.
+- Foto de Gianluigi en el retrato del perfil, con Gian asomándose por el borde inferior. También se usa en la vista previa al compartir (og:image), en la tarjeta de contacto (.vcf), en su tarjeta del directorio de perfiles, en "Sobre mí" y en los datos estructurados. Archivos: `public/portfolio/gianluigi-*`.
