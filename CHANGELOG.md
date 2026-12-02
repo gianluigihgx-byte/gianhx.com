@@ -63,3 +63,7 @@
 ## GIANHX — Production V1.10
 
 - Dr. Juan Carlos Hernández Guinea: el botón "Guardar contacto" entrega su tarjeta completa (`src/profiles/doctor-card.ts`), en `/contact/dr-juan-carlos-hernandez-guinea.vcf` y en `/p/dr-juan-carlos-hernandez-guinea.vcf`. Incluye cuatro teléfonos con su etiqueta, dos correos, dos direcciones, título, organización, WhatsApp, Instagram, perfil digital y foto. En iPhone abre "Crear contacto". En Android ya no cambia el botón por una llamada: descarga la tarjeta para Contactos. Las etiquetas, el segundo correo y las direcciones vienen de los archivos de contacto del doctor. Los números y la foto vienen del CMS. Las demás tarjetas no cambian.
+
+## GIANHX — Production V1.11
+
+- Dr. Guinea: el botón principal dice "Info y citas por WhatsApp". "Cómo llegar" de Clínicas Médicas abre el lugar de Google Maps que eligió el doctor (`maps.app.goo.gl/D8SxVCnTHFqUf3ba6`). Las reseñas no cambian. El botón "Guardar contacto" apunta a `…vcf?v=2`, para que los teléfonos que guardaron la página antigua pidan la tarjeta completa (el enlace sin `?v=2` sigue funcionando).
