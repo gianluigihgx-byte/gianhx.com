@@ -76,3 +76,7 @@
 
 - Perfil de Gianluigi Hernández: la terminal escribe un poco más lento. "Sigue al gato naranja." se ve en un panel oscuro, más grande y nítido, y se queda más tiempo en pantalla. Después la tarjeta impresa gira (frente con Gian y GIANHX, reverso con el nombre y "CEO y fundador"), como en el perfil de Mauricio Zelaya, y luego abre el perfil como antes. Tocar la intro la salta.
 - Foto de Gianluigi en el retrato del perfil, con Gian asomándose por el borde inferior. También se usa en la vista previa al compartir (og:image), en la tarjeta de contacto (.vcf), en su tarjeta del directorio de perfiles, en "Sobre mí" y en los datos estructurados. Archivos: `public/portfolio/gianluigi-*`.
+
+## GIANHX — Production V1.14
+
+- "Sobre mí" rediseñada como experiencia con animación en scroll (`src/pages/sobre-mi.astro`, estilos y script en `public/ghx/about/`). La foto de Gianluigi se funde con la página, sin marco. El titular "La curiosidad… ¡dio vida al gato!" entra palabra por palabra. "Multi" y "disciplina" llegan desde lados opuestos y se unen con el scroll, cada mitad con su propio tratamiento. Gian aparece con sudadera y responde al tocarlo. Las cuatro disciplinas entran conectadas por una línea que se dibuja, cada una con su ícono animado. Cierra con "Cuéntame tu proyecto" (`/contacto#solicitud`). El texto nuevo parte del texto de Gianluigi e integra el original. Se respeta "reducir movimiento". El resto del sitio no cambia.
