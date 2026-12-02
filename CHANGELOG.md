@@ -80,3 +80,8 @@
 ## GIANHX — Production V1.14
 
 - "Sobre mí" rediseñada como experiencia con animación en scroll (`src/pages/sobre-mi.astro`, estilos y script en `public/ghx/about/`). La foto de Gianluigi se funde con la página, sin marco. El titular "La curiosidad… ¡dio vida al gato!" entra palabra por palabra. "Multi" y "disciplina" llegan desde lados opuestos y se unen con el scroll, cada mitad con su propio tratamiento. Gian aparece con sudadera y responde al tocarlo. Las cuatro disciplinas entran conectadas por una línea que se dibuja, cada una con su ícono animado. Cierra con "Cuéntame tu proyecto" (`/contacto#solicitud`). El texto nuevo parte del texto de Gianluigi e integra el original. Se respeta "reducir movimiento". El resto del sitio no cambia.
+
+## GIANHX — Production V1.15
+
+- Contacto: el formulario ya no es un iframe externo. Es el formulario nativo del sitio, "GHX | Solicitudes desde el portafolio" (`a78c261e-b8f5-49e4-b60a-26ba9249540d`), dibujado desde su esquema en vivo con el código oficial de Wix Forms (`src/wix/forms/`, `src/hooks/forms/`, isla `src/components/forms/ContactForm.tsx`). Las respuestas llegan al panel de Wix (Formularios → Envíos) y crean o actualizan el contacto en el CRM. Si se editan los campos en el panel, la página los sigue sin cambiar código.
+- Rediseño de la página: el formulario es el protagonista, con validación y mensajes en español, y un estado de "Recibido" con Gian. Al lado quedan WhatsApp, correo y el chat de Gian. Se quitaron la numeración 01–04 y el botón "Ir al formulario". Animación en scroll. El ancla `#solicitud` se conserva.
