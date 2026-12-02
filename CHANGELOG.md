@@ -59,3 +59,7 @@
 ## GIANHX — Production V1.9
 
 - Armónico Restobar: capa de animación premium (solo `public/armonico/ui.css` y `ui.js`, versión `?v=2`). Las fotos aparecen despacio con un fundido suave. Los títulos se revelan palabra por palabra. El texto de los botones rueda al pasar el cursor. Las reseñas entran escalonadas y sus estrellas se encienden una a una. La carta del platillo abre en cascada. Respeta "reducir movimiento". Sin cambios en enlaces, anclas, contenido ni CMS.
+
+## GIANHX — Production V1.10
+
+- Dr. Juan Carlos Hernández Guinea: el botón "Guardar contacto" entrega su tarjeta completa (`src/profiles/doctor-card.ts`), en `/contact/dr-juan-carlos-hernandez-guinea.vcf` y en `/p/dr-juan-carlos-hernandez-guinea.vcf`. Incluye cuatro teléfonos con su etiqueta, dos correos, dos direcciones, título, organización, WhatsApp, Instagram, perfil digital y foto. En iPhone abre "Crear contacto". En Android ya no cambia el botón por una llamada: descarga la tarjeta para Contactos. Las etiquetas, el segundo correo y las direcciones vienen de los archivos de contacto del doctor. Los números y la foto vienen del CMS. Las demás tarjetas no cambian.

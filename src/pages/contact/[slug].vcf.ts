@@ -1,12 +1,20 @@
 import type { APIRoute } from 'astro';
 import { httpsMedia, publication } from '../../products/policy';
 import { getItemBy } from '../../wix/cms/items';
+import { PUBLIC_ORIGIN } from '../../profiles/profile';
+import { photoOf } from '../../profiles/photo';
+import { DOCTOR_SLUG, doctorCardResponse, doctorVCard } from '../../profiles/doctor-card';
 
 const safe = (value: unknown) => String(value ?? '').replace(/[\r\n;\\]/g, ' ').trim();
 const digits = (value: unknown) => String(value ?? '').replace(/[^\d]/g, '');
 export const GET: APIRoute = async ({ params, request }) => {
   const profile = await getItemBy('Profiles', 'slug', params.slug ?? '');
   if (!profile?.active || !publication(profile).published) return new Response('Contacto no disponible', { status: 404 });
+  if (profile.slug === DOCTOR_SLUG) {
+    // His full card, labels included (see profiles/doctor-card.ts).
+    const full = doctorVCard(profile, { profileUrl: `${PUBLIC_ORIGIN}/p/${DOCTOR_SLUG}`, photo: await photoOf(profile.photo) });
+    return doctorCardResponse(full, request.headers.get('User-Agent') || '');
+  }
   const phone = digits(profile.whatsapp || profile.phone);
   const name = safe(profile.name);
   const [givenName, familyName, ...rest] = name.split(/\s+/);

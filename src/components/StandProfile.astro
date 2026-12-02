@@ -17,12 +17,6 @@ import '../styles/stand.css';
   </div>
 </main></div>
 <script>
-  const contact = document.querySelector<HTMLAnchorElement>('.stand-contact');
-  if (contact && /Android/i.test(navigator.userAgent)) {
-    contact.href = contact.dataset.androidPhone || contact.href;
-    const label = contact.querySelector('span');
-    if (label) label.textContent = 'Agregar número';
-  }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const sections = document.querySelectorAll('.stand-section,.stand-urgent,.stand-location');
     const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); } }), {threshold:.08});
