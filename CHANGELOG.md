@@ -85,3 +85,7 @@
 
 - Contacto: el formulario ya no es un iframe externo. Es el formulario nativo del sitio, "GHX | Solicitudes desde el portafolio" (`a78c261e-b8f5-49e4-b60a-26ba9249540d`), dibujado desde su esquema en vivo con el código oficial de Wix Forms (`src/wix/forms/`, `src/hooks/forms/`, isla `src/components/forms/ContactForm.tsx`). Las respuestas llegan al panel de Wix (Formularios → Envíos) y crean o actualizan el contacto en el CRM. Si se editan los campos en el panel, la página los sigue sin cambiar código.
 - Rediseño de la página: el formulario es el protagonista, con validación y mensajes en español, y un estado de "Recibido" con Gian. Al lado quedan WhatsApp, correo y el chat de Gian. Se quitaron la numeración 01–04 y el botón "Ir al formulario". Animación en scroll. El ancla `#solicitud` se conserva.
+
+## GIANHX — Production V1.16
+
+- "Sobre mí": nueva foto de Gianluigi en la portada (`public/ghx/about/gianluigi-v2-*.webp`). Lo demás no cambia.
