@@ -4,6 +4,7 @@ import { productSettings } from '../../products/settings';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import StandProfile from '../../components/StandProfile.astro';
 import ProfileSignal from '../../components/ProfileSignal.astro';
+import { doctorAndroidIntent } from '../../profiles/doctor-card';
 import { getItemBy } from '../../wix/cms/items';
 const slug = 'dr-juan-carlos-hernandez-guinea';
 const [item, config] = await Promise.all([
@@ -22,5 +23,5 @@ const socials = [['Instagram',item.instagramUrl],['Facebook',item.facebookUrl],[
 ---
 <SiteLayout profile wixManaged indexable={settings.indexable} title={`Información y contacto · ${item.name} | Guinea Ortopeda`} description={`Consultorios, contacto y redes de ${item.name}, ${item.role}.`}>
   <StandProfile item={item} locations={locations} socials={socials} whatsapp={digits(item.whatsapp)} emergency={digits(item.emergencyPhone)} />
-  <ProfileSignal url={`https://www.gianhx.com/stand/${slug}`} name={clean(item.name)} vcf={`/contact/${slug}.vcf`} accent="#78dabb" ink="#062019" initials="JC" />
+  <ProfileSignal url={`https://www.gianhx.com/stand/${slug}`} name={clean(item.name)} vcf={`/contact/${slug}.vcf`} accent="#78dabb" ink="#062019" initials="JC" androidContact={doctorAndroidIntent(item, `https://www.gianhx.com/contact/${slug}.vcf?v=2`)} />
 </SiteLayout>

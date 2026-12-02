@@ -87,6 +87,54 @@ export function doctorVCard(p: CmsItem, opts: { profileUrl: string; photo?: { ba
   return lines.map(fold).join('\r\n') + '\r\n';
 }
 
+/**
+ * Android: a link that asks the phone to open Contacts' "new contact" form already filled in
+ * (Android's insert-contact intent). The form takes three numbers and one address, each number
+ * with its own label; the fourth number and the second address go in the notes. If the phone
+ * refuses the link, Chrome falls back to the full card file.
+ */
+export function doctorAndroidIntent(p: CmsItem, fallbackUrl: string): string {
+  const e = encodeURIComponent;
+  const numbers: [string, string][] = [];
+  const seen = new Set<string>();
+  for (const [label, value] of [
+    ['Información y citas', p.whatsapp || p.phone],
+    ['Emergencias y directo al Dr.', p.emergencyPhone],
+    ['Clínicas Médicas', p.location1Phone],
+    ['Clínica Santa Elena', p.location2Phone],
+  ] as [string, unknown][]) {
+    const number = tel(value);
+    if (number && !seen.has(number)) {
+      seen.add(number);
+      numbers.push([label, number]);
+    }
+  }
+  const extras: [string, string][] = [
+    ['name', 'Dr. Juan Carlos Hernández Guinea - Cirujano Ortopedista y Traumatólogo'],
+    ['company', 'GuineaOrtopeda'],
+    ['job_title', 'Cirujano ortopedista y traumatólogo'],
+  ];
+  const keys = ['', 'secondary_', 'tertiary_'];
+  numbers.slice(0, 3).forEach(([label, number], i) => extras.push([`${keys[i]}phone`, number], [`${keys[i]}phone_type`, label]));
+  extras.push(
+    ['email', str(p.email) || 'clinica@guineaortopeda.com'],
+    ['email_type', 'Clínica'],
+    ['secondary_email', 'asistente@guineaortopeda.com'],
+    ['secondary_email_type', 'Asistente'],
+    ['postal', 'Condominio Clínicas Médicas, 25 Avenida Norte, #640, Primera Planta, Local 9, San Salvador, El Salvador'],
+    ['postal_type', 'Clínicas Médicas'],
+  );
+  const notes = [
+    ...numbers.slice(3).map(([label, number]) => `${label}: ${number}`),
+    'Dirección Clínica Santa Elena: Clínicas De Santa Elena, Del Hospital Diagnóstico, Blvd Orden de Malta y avenida bella vista, lote #1 Urbanización Madre Selva, Local #20, Antiguo Cuscatlán',
+    `WhatsApp: https://wa.me/${tel(p.whatsapp || p.phone).replace('+', '')}`,
+    'Instagram: https://www.instagram.com/guineaortopeda/',
+    `Perfil digital: https://www.gianhx.com/p/${DOCTOR_SLUG}`,
+  ];
+  extras.push(['notes', notes.join('\n')], ['browser_fallback_url', fallbackUrl]);
+  return `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;${extras.map(([k, v]) => `S.${k}=${e(v)}`).join(';')};end`;
+}
+
 /** Apple opens an inline card as "Crear contacto nuevo"; Android needs the file to hand to Contacts. */
 export function doctorCardResponse(card: string, userAgent: string): Response {
   const apple = /iPhone|iPad|iPod|Macintosh/i.test(userAgent);

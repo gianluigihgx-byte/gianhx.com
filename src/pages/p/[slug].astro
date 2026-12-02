@@ -12,6 +12,7 @@ import GhxProfile from '../../components/GhxProfile.astro';
 import GhxTeamProfile from '../../components/GhxTeamProfile.astro';
 import GerardoProfile from '../../components/GerardoProfile.astro';
 import ProfileSignal from '../../components/ProfileSignal.astro';
+import { doctorAndroidIntent } from '../../profiles/doctor-card';
 import { PUBLIC_ORIGIN, initialsOf } from '../../profiles/profile';
 import { findProfile, profileSlug } from '../../profiles/profile';
 let item = null;
@@ -60,5 +61,5 @@ const vcard=['BEGIN:VCARD','VERSION:3.0',`FN:${clean(item.name).replace(/[\n;\\]
 <ContentMedia item={item} />
 <p class="profile-foot">PERFIL DIGITAL POR <a href="/">{brand.name}</a></p></div></article></div>
 </>}
-{style!=='ghx' && style!=='ghx-team' && <ProfileSignal url={`${PUBLIC_ORIGIN}/p/${profileSlug(item)}`} name={clean(item.name)} vcf={demo ? undefined : `/p/${profileSlug(item)}.vcf`} accent={sigAccent} ink={sigInk} initials={initialsOf(item)} />}
+{style!=='ghx' && style!=='ghx-team' && <ProfileSignal url={`${PUBLIC_ORIGIN}/p/${profileSlug(item)}`} name={clean(item.name)} vcf={demo ? undefined : `/p/${profileSlug(item)}.vcf`} accent={sigAccent} ink={sigInk} initials={initialsOf(item)} androidContact={item.slug===doctorSlug ? doctorAndroidIntent(item, `${PUBLIC_ORIGIN}/p/${profileSlug(item)}.vcf`) : undefined} />}
 </SiteLayout>

@@ -14,8 +14,9 @@ interface Props {
   accent?: string;      // client accent, #rrggbb
   ink?: string;         // text colour on the accent
   initials?: string;
+  androidContact?: string; // Android: link that opens Contacts' new-contact form filled in
 }
-const { url, name, vcf, accent = '#c8ff3d', ink = '#070b0a', initials = '' } = Astro.props;
+const { url, name, vcf, accent = '#c8ff3d', ink = '#070b0a', initials = '', androidContact } = Astro.props;
 const { n, path } = qrModules(url);
 const q = 4;
 const size = n + q * 2;
@@ -38,7 +39,7 @@ const file = 'qr-' + (url.split('/').filter(Boolean).pop() || 'perfil') + '.svg'
       <span>QR</span>
     </button>
     {vcf && (
-      <a class="sig-btn sig-save" href={vcf}>
+      <a class="sig-btn sig-save" href={vcf} data-android-contact={androidContact}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>
         <span>Guardar</span>
       </a>
@@ -64,3 +65,4 @@ const file = 'qr-' + (url.split('/').filter(Boolean).pop() || 'perfil') + '.svg'
   </dialog>
   <div class="sig-toast" role="status" aria-live="polite" data-sig-toast></div>
 </div>
+{androidContact && <script is:inline>if(/Android/i.test(navigator.userAgent))document.querySelectorAll('[data-android-contact]').forEach(function(a){a.href=a.dataset.androidContact});</script>}

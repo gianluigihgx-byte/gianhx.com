@@ -67,3 +67,7 @@
 ## GIANHX — Production V1.11
 
 - Dr. Guinea: el botón principal dice "Info y citas por WhatsApp". "Cómo llegar" de Clínicas Médicas abre el lugar de Google Maps que eligió el doctor (`maps.app.goo.gl/D8SxVCnTHFqUf3ba6`). Las reseñas no cambian. El botón "Guardar contacto" apunta a `…vcf?v=2`, para que los teléfonos que guardaron la página antigua pidan la tarjeta completa (el enlace sin `?v=2` sigue funcionando).
+
+## GIANHX — Production V1.12
+
+- Dr. Guinea en Android: "Guardar contacto" (en la página y en la barra flotante) abre directamente el formulario "Crear contacto" de Android con los datos ya llenos, sin descargar archivo. Incluye nombre, empresa, cargo, tres teléfonos con su etiqueta, dos correos con etiqueta y la dirección de Clínicas Médicas. El cuarto teléfono, la dirección de Santa Elena y los enlaces van en Notas. Si el teléfono no admite esa apertura, descarga la tarjeta completa como antes. iPhone no cambia.
