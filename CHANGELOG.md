@@ -89,3 +89,7 @@
 ## GIANHX — Production V1.16
 
 - "Sobre mí": nueva foto de Gianluigi en la portada (`public/ghx/about/gianluigi-v2-*.webp`). Lo demás no cambia.
+
+## GIANHX — Production V1.17
+
+- Nuevo perfil de asesor de Grupo Q (Ford y Mazda) en `/p/grupo-q/{agente}`. La demo usa los datos de Gianluigi (`/p/grupo-q/gianluigi-hernandez`, noindex). Intro: una tarjeta propia de Grupo Q (asfalto, línea de carril, logos de Ford y Mazda) por la que pasan dos llantas que dejan su huella y levantan polvo; luego gira al nombre del asesor y abre el perfil. El perfil incluye WhatsApp, llamada, contacto (.vcf) y compartir; manuales técnicos por marca y modelo, con prueba de manejo; la lista de requisitos para financiar por segmento, marcable, que arma el mensaje de lo que falta; la sala de ventas y sus reseñas; y una calificación del asesor por WhatsApp. Datos en `src/profiles/grupoq.ts`. Los enlaces de manuales y formularios quedan vacíos hasta recibir sus URL; mientras tanto, cada botón ofrece pedirlos por WhatsApp.

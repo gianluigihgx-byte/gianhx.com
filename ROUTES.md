@@ -15,3 +15,4 @@ El anfitrión histórico y los slugs de los productos se mantienen para que los 
 V1.1 agrega `/r/{publicId}` y `/indice-perfiles.xml`. Los aliases `.html` se declaran en una fuente compartida y se redirigen al canónico con un código permanente cuando la petición llega al enrutador Astro. Wix también puede servir su propia política para estos aliases en el dominio publicado.
 
 V1.2 agrega `/p/[slug].vcf` (vCard en línea) y `/p/[slug].svg` (QR vectorial) para cada perfil publicado. `/p/[slug]` acepta variantes con mayúsculas o acentos y las redirige al slug canónico; los slugs existentes resuelven exactamente igual que antes.
+| Perfil de asesor Grupo Q (Ford y Mazda) | `/p/grupo-q/{agente}` (demo: `/p/grupo-q/gianluigi-hernandez`), tarjeta `/p/grupo-q/{agente}.vcf` |

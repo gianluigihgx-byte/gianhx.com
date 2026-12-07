@@ -1,0 +1,146 @@
+---
+// Grupo Q — a sales agent's digital profile (Ford & Mazda). Opens with the printed card under a
+// passing tyre (tread marks across it), the card flips to the agent's name, then the profile:
+// contact, the two brands' models with their technical manuals and a test-drive request, the
+// financing document checklist per segment, the sales floor and its reviews, and a rating for
+// the agent. Styles and script are static files (/grupoq/) so other pages stay untouched.
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { agents, brands, segments, wa } from '../../../profiles/grupoq';
+
+const agent = agents[Astro.params.agent ?? ''];
+if (!agent) return new Response('Perfil no disponible', { status: 404 });
+const url = `https://www.gianhx.com/p/grupo-q/${agent.slug}`;
+const vcf = `/p/grupo-q/${agent.slug}.vcf`;
+const call = `tel:+${agent.phone}`;
+const hello = wa(agent.phone, `Hola, ${agent.first}. Vi tu perfil de Grupo Q y quiero información.`);
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Grupo Q Ford Mazda El Salvador');
+const [first, ...rest] = agent.name.split(' ');
+---
+<SiteLayout profile indexable={false} title={`${agent.name} · ${agent.role} | Grupo Q`} description={`Contacto, manuales técnicos Ford y Mazda, requisitos de financiamiento y prueba de manejo con ${agent.name}.`} image={`https://www.gianhx.com${agent.photo}`}>
+  <Fragment slot="seo-tags">
+    <link rel="canonical" href={url} />
+    <link rel="stylesheet" href="/grupoq/gq.css?v=1" />
+    <script src="/grupoq/gq.js?v=1" defer></script>
+  </Fragment>
+
+  <div class="gq" data-gq data-phone={agent.phone} data-first={agent.first} data-name={agent.name}>
+    <!-- Opening: the card, a tyre rolls over it, it flips to the agent. Tap to skip. -->
+    <div class="gq-intro" aria-hidden="true" data-gq-intro>
+      <div class="gq-card-wrap"><div class="gq-card">
+        <div class="gq-face gq-front">
+          <span class="gq-lane"></span>
+          <b class="gq-mark">GRUPO <span>Q</span></b>
+          <small class="gq-tag">Ford · Mazda</small>
+          <span class="gq-badges"><img src="/grupoq/ford.webp" alt="" width="424" height="190" /><img src="/grupoq/mazda.webp" alt="" width="382" height="189" /></span>
+          <span class="gq-tread"></span>
+        </div>
+        <div class="gq-face gq-back">
+          <img class="gq-back-photo" src={agent.photo} alt="" width="480" height="600" />
+          <span class="gq-back-id"><b>{first}</b><b>{rest.join(' ')}</b><small>{agent.role}</small></span>
+          <span class="gq-tread"></span>
+        </div>
+      </div></div>
+      <span class="gq-tire"><i></i></span>
+      <span class="gq-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <header class="gq-top">
+      <b class="gq-top-mark">GRUPO <span>Q</span></b>
+      <span class="gq-top-brands"><img src="/grupoq/ford.webp" alt="Ford" width="424" height="190" /><img src="/grupoq/mazda.webp" alt="Mazda" width="382" height="189" /></span>
+    </header>
+
+    <main class="gq-main">
+      <section class="gq-hero" aria-labelledby="gq-name">
+        <figure class="gq-photo"><img src={agent.photo} alt={`Fotografía de ${agent.name}`} width="480" height="600" fetchpriority="high" /></figure>
+        <div class="gq-id">
+          {agent.demo && <p class="gq-demo">Tarjeta de demostración</p>}
+          <h1 id="gq-name" class="gq-name">{agent.name}</h1>
+          <p class="gq-role">{agent.role}</p>
+          <p class="gq-org">Grupo Q · Distribuidor de Ford y Mazda</p>
+        </div>
+        <nav class="gq-actions" aria-label="Contacto">
+          <a class="gq-act gq-primary" href={hello} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+          <a class="gq-act" href={call}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span>Llamar</span></a>
+          <a class="gq-act" href={vcf}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span>Guardar</span></a>
+          <button class="gq-act" type="button" data-gq-share data-url={url}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
+        </nav>
+      </section>
+
+      <!-- Models and manuals -->
+      <section class="gq-sec" aria-labelledby="gq-models-h" data-gq-reveal>
+        <h2 id="gq-models-h" class="gq-h2">Manuales técnicos</h2>
+        <p class="gq-p">Elige la marca y el modelo. Descarga su manual o pide una prueba de manejo.</p>
+        <div class="gq-tabs" role="tablist" aria-label="Marca">
+          {brands.map((b, i) => (
+            <button type="button" role="tab" id={`gq-tab-${b.key}`} aria-controls={`gq-pane-${b.key}`} aria-selected={i === 0 ? 'true' : 'false'} class:list={['gq-tab', b.key]} data-gq-tab={b.key}>
+              <img src={b.logo} alt="" width="200" height="90" /><span>{b.name}</span>
+            </button>
+          ))}
+        </div>
+        {brands.map((b, i) => (
+          <ul class:list={['gq-models', b.key]} role="tabpanel" id={`gq-pane-${b.key}`} aria-labelledby={`gq-tab-${b.key}`} hidden={i !== 0}>
+            {b.models.map((m, k) => (
+              <li class="gq-model" style={`--k:${k}`}>
+                <span class="gq-model-name">{m.name}</span>
+                <span class="gq-model-acts">
+                  {m.manual
+                    ? <a class="gq-chip" href={m.manual} target="_blank" rel="noopener noreferrer" download>Manual <span aria-hidden="true">↓</span></a>
+                    : <a class="gq-chip" href={wa(agent.phone, `Hola, ${agent.first}. ¿Me compartes el manual técnico del ${m.name}?`)} target="_blank" rel="noopener noreferrer">Pedir manual</a>}
+                  <a class="gq-chip ghost" href={wa(agent.phone, `Hola, ${agent.first}. Quiero agendar una prueba de manejo del ${m.name}.`)} target="_blank" rel="noopener noreferrer">Prueba de manejo</a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </section>
+
+      <!-- Financing documents, as a checklist -->
+      <section class="gq-sec" aria-labelledby="gq-docs-h" data-gq-reveal>
+        <h2 id="gq-docs-h" class="gq-h2">Requisitos para financiar</h2>
+        <p class="gq-p">Elige tu caso y marca lo que ya tienes. Te digo qué falta y me lo envías cuando quieras.</p>
+        <div class="gq-seg" role="tablist" aria-label="Tu caso">
+          {segments.map((s, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`gq-docs-${s.key}`} class="gq-seg-btn" data-gq-seg={s.key}>{s.name}</button>)}
+        </div>
+        {segments.map((s, i) => (
+          <div class="gq-docs" id={`gq-docs-${s.key}`} role="tabpanel" hidden={i !== 0} data-gq-docs={s.key} data-name={s.name}>
+            <p class="gq-count" aria-live="polite"><b data-gq-have>0</b> de {s.docs.length} listos<span class="gq-bar"><i data-gq-fill></i></span></p>
+            <ul class="gq-check">
+              {s.docs.map((d) => <li><label><input type="checkbox" value={d} /><span>{d}</span></label></li>)}
+            </ul>
+            <div class="gq-docs-acts">
+              <a class="gq-btn" href={wa(agent.phone, `Hola, ${agent.first}. Quiero financiar como ${s.name.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" data-gq-send>Enviar lo que me falta</a>
+              {s.download && <a class="gq-btn ghost" href={s.download} target="_blank" rel="noopener noreferrer" download>Descargar formularios</a>}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <!-- Sales floor -->
+      <section class="gq-sec gq-visit" aria-labelledby="gq-visit-h" data-gq-reveal>
+        <h2 id="gq-visit-h" class="gq-h2">Visita la sala de ventas</h2>
+        <p class="gq-p">Encuentra la agencia de Grupo Q más cercana y lee lo que opinan otros clientes.</p>
+        <div class="gq-visit-acts">
+          <a class="gq-btn" href={maps} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          <a class="gq-btn ghost" href={maps} target="_blank" rel="noopener noreferrer">Reseñas de la agencia</a>
+        </div>
+      </section>
+
+      <!-- Rate the agent -->
+      <section class="gq-sec" aria-labelledby="gq-rate-h" data-gq-reveal>
+        <h2 id="gq-rate-h" class="gq-h2">¿Cómo fue mi atención?</h2>
+        <p class="gq-p">Tu opinión me ayuda a atenderte mejor. Llega directo a mi WhatsApp.</p>
+        <div class="gq-stars" role="radiogroup" aria-label="Calificación" data-gq-stars>
+          {[1, 2, 3, 4, 5].map((n) => <button type="button" role="radio" aria-checked="false" aria-label={`${n} de 5`} data-n={n}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z"/></svg></button>)}
+        </div>
+        <label class="gq-note"><span>Comentario (opcional)</span><textarea rows="3" data-gq-comment></textarea></label>
+        <a class="gq-btn" href={hello} target="_blank" rel="noopener noreferrer" data-gq-rate aria-disabled="true">Enviar mi calificación</a>
+      </section>
+    </main>
+
+    <footer class="gq-foot">
+      <p>{agent.name} · Grupo Q</p>
+      <p class="small">Perfil digital por <a href="/">GIANHX</a></p>
+    </footer>
+    <div class="gq-toast" role="status" aria-live="polite" data-gq-toast></div>
+  </div>
+</SiteLayout>
