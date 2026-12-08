@@ -1,14 +1,18 @@
 ---
 import { brand } from '../portfolio/brand';
 import Portfolio from '../layouts/Portfolio.astro';
-import Services from '../components/portfolio/Services.astro';
 import { text } from '../products/policy';
 import { homeContent } from '../portfolio/content';
 import { collection } from '../portfolio/catalog';
 import Projects from '../components/portfolio/Projects.astro';
+import NfcTap from '../components/portfolio/NfcTap.astro';
+import { nfcPlans, vizKind } from '../portfolio/offer';
+import { whatsapp } from '../portfolio/contact';
 const [services, projects, home] = await Promise.all([collection('GHXServices'), collection('GHXProjects'), homeContent()]);
 ---
 <Portfolio>
+<link rel="stylesheet" href="/ghx/site/site.css?v=1" />
+<script src="/ghx/site/site.js?v=1" defer></script>
 <section class="hero" id="inicio">
   <div class="hero-grid"/>
   <div class="wrap hero-layout">
@@ -16,20 +20,20 @@ const [services, projects, home] = await Promise.all([collection('GHXServices'),
       <div class="eyebrow">{brand.name} / COMUNICACIÓN + DISEÑO + TECNOLOGÍA</div>
       <h1>{text(home?.title, 100) ?? "Ideas fuera de la caja."}<span class="text-gradient">{text(home?.highlight, 100) ?? "Soluciones dentro de la realidad."}</span>
       </h1>
-      <p class="lead">{text(home?.intro, 400) ?? <>Soy <strong style="color:white">Gianluigi Hernández</strong>. Conecto creatividad y tecnología para convertir ideas, problemas y oportunidades en herramientas y experiencias que realmente funcionan.</>}</p>
+      <p class="lead">{text(home?.intro, 400) ?? <>Soy <strong style="color:white">Gianluigi Hernández</strong>. Hago tarjetas NFC, sitios web y automatizaciones para que tu negocio se vea profesional y te ahorre trabajo.</>}</p>
       <div class="hero-actions">
-        <a class="button primary" href="/proyectos">Explorar proyectos <span aria-hidden="true">↗</span>
+        <a class="button primary" href="/servicios#nfc">Ver tarjetas NFC <span aria-hidden="true">↗</span>
         </a>
         <a class="button secondary" href="/contacto">Hablemos de tu idea <span aria-hidden="true">↗</span>
         </a>
       </div>
       <div class="hero-meta">
         <span>
-          <b>✳</b> Web y experiencias</span>
+          <b>✳</b> Tarjetas NFC</span>
         <span>
-          <b>⌁</b> NFC y automatización</span>
+          <b>⌁</b> Sitios web</span>
         <span>
-          <b>◉</b> Creatividad aplicada</span>
+          <b>◉</b> Automatizaciones</span>
       </div>
     </div>
     <div class="hero-stage" aria-label={`${brand.mascot}, el gato naranja de ${brand.name}`}>
@@ -61,84 +65,71 @@ const [services, projects, home] = await Promise.all([collection('GHXServices'),
     </div>
   </div>
 </section>
-<div class="ticker">
-  <div class="ticker-track">
-    <span>DISEÑO</span>
-    <span>TECNOLOGÍA</span>
-    <span>COMUNICACIÓN</span>
-    <span>SISTEMAS</span>
-    <span>NFC</span>
-    <span>EXPERIENCIAS</span>
-    <span>AUTOMATIZACIÓN</span>
-    <span>IDEAS CON PROPÓSITO</span>
-    <span>DISEÑO</span>
-    <span>TECNOLOGÍA</span>
-    <span>COMUNICACIÓN</span>
-    <span>SISTEMAS</span>
-    <span>NFC</span>
-    <span>EXPERIENCIAS</span>
-    <span>AUTOMATIZACIÓN</span>
-    <span>IDEAS CON PROPÓSITO</span>
-  </div>
-</div>
-<section class="section wrap" id="servicios">
-  <div class="section-head reveal">
-    <div>
-      <div class="eyebrow">01 / LO QUE HAGO</div>
-      <h2>Un problema, muchas formas de resolverlo.</h2>
-    </div>
-    <a class="text-link" href="/servicios">Todos los servicios ↗</a>
-  </div>
-  <Services data={services} />
-</section>
-<section class="scene" id="experiencia">
-  <div class="wrap scene-grid">
-    <div class="reveal">
-      <div class="eyebrow">02 / CÓMO PIENSO</div>
-      <h2 style="margin:18px 0 24px">Lo abstracto me interesa.<br/>
-        <span class="orange">Hacerlo funcionar, más.</span>
-      </h2>
-      <p>No todo necesita una app. A veces basta con una buena idea, una conexión NFC o un proceso mejor pensado. Otras veces, hay que crear algo desde cero.</p>
-      <p>Me gusta encontrar esa diferencia y construir alrededor de ella.</p>
-      <a class="button secondary" href="/sobre-mi">Conoce mi enfoque <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="terminal reveal">
-      <div class="terminal-head">
-        <span>{brand.name} / CREATIVE_PROCESS</span>
-        <span style="color:var(--lime)">● system online</span>
+<div class="sx" data-sx-page>
+  <!-- Tarjetas NFC: the flagship product, explained in one picture and three steps -->
+  <section class="sx-sec wrap" aria-labelledby="h-nfc">
+    <div class="sx-split">
+      <div data-sx><NfcTap /></div>
+      <div data-sx style="--d:.1s">
+        <p class="sx-kicker">Tarjetas NFC</p>
+        <h2 id="h-nfc" class="sx-h2">Tu contacto completo, <em>en un toque.</em></h2>
+        <p class="sx-lead">Acercas tu tarjeta a cualquier celular y se abre tu perfil: tus datos, tus redes y un botón para guardarte. Sin apps.</p>
+        <ol class="sx-steps">
+          <li><strong>Eliges tu plan</strong><span>Estándar o Plus, según lo que quieras mostrar.</span></li>
+          <li><strong>Diseñamos tu tarjeta y tu perfil</strong><span>Con tu foto, tus colores y tus datos.</span></li>
+          <li><strong>La acercas a un celular</strong><span>Tu perfil se abre al instante.</span></li>
+        </ol>
+        <p class="sx-fine">Desde <strong style="color:var(--fg)">${nfcPlans[0].price}</strong> · pago único</p>
+        <div class="sx-row">
+          <a class="button primary" href="/servicios#planes">Ver planes y precios <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="/perfiles">Ver ejemplos reales</a>
+        </div>
       </div>
-      <pre>
-        <span class="lime">&gt;</span> INPUT: una idea extraña
-<span class="lime">&gt;</span> ANALIZAR necesidades reales
-<span class="lime">&gt;</span> CONECTAR diseño + tecnología
-<span class="lime">&gt;</span> PROTOTIPAR con intención
-<span class="lime">&gt;</span> ITERAR sin drama
+    </div>
+  </section>
 
-<b>[OK]</b> La idea ya puede funcionar.</pre>
+  <!-- Services: one line each, open one to see what it is for -->
+  <section class="sx-sec wrap" aria-labelledby="h-serv">
+    <p class="sx-kicker" data-sx>Servicios</p>
+    <h2 id="h-serv" class="sx-h2" data-sx>Lo que puedo hacer por ti.</h2>
+    <div class="sx-acc" data-sx-acc data-sx>
+      {services.items.map((item, i) => (
+        <div class:list={['sx-acc-item', { open: i === 0 }]}>
+          <button class="sx-acc-btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${item.slug}`}>
+            <span class="sx-acc-dot" aria-hidden="true"></span>{item.title}<span class="sx-acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="sx-acc-panel" id={`acc-${item.slug}`}><div class="sx-acc-inner"><div class="sx-acc-body">
+            <div>
+              <p>{item.summary}</p>
+              <a class="sx-link" href={`/servicios#${item.slug}`}>Ver en el catálogo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class:list={['sx-viz', `viz-${vizKind[String(item.slug)] ?? 'nfc'}`]} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div></div></div>
+        </div>
+      ))}
     </div>
-  </div>
-</section>
-<section class="section wrap">
-  <div class="section-head reveal">
-    <div>
-      <div class="eyebrow">03 / TRABAJO SELECCIONADO</div>
-      <h2>Proyectos que cuentan algo.</h2>
+  </section>
+
+  <!-- Projects -->
+  <section class="sx-sec wrap" aria-labelledby="h-proj">
+    <div class="section-head" data-sx>
+      <div><p class="sx-kicker">Proyectos</p><h2 id="h-proj" class="sx-h2">Trabajo real, para clientes reales.</h2></div>
+      <a class="sx-link" href="/proyectos">Ver todos los proyectos <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="text-link" href="/proyectos">Todos los proyectos ↗</a>
-  </div>
-  <Projects mode="featured" data={projects} />
-</section>
-<section class="section wrap" style="padding-top:22px">
-  <div class="cta-band reveal">
-    <div>
-      <div class="eyebrow">04 / EL SIGUIENTE PROYECTO</div>
-      <h2>¿Y si construimos <span class="lime">algo juntos?</span>
-      </h2>
-      <p>Cuéntame una idea, un problema o un objetivo. Encontraremos por dónde empezar.</p>
+    <Projects mode="featured" data={projects} />
+  </section>
+
+  <section class="sx-sec wrap" aria-labelledby="h-cta">
+    <div class="sx-cta" data-sx>
+      <div><h2 id="h-cta" class="sx-h2">¿Hablamos?</h2></div>
+      <div>
+        <p class="sx-lead" style="margin:0 0 22px">Cuéntame tu idea o el problema que quieres resolver. Te digo por dónde empezar.</p>
+        <div class="sx-row" style="margin:0">
+          <a class="button primary" href="/contacto#solicitud">Cuéntame tu proyecto <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        </div>
+      </div>
     </div>
-    <a class="button primary" href="/contacto">Cuéntame tu proyecto <span aria-hidden="true">↗</span>
-    </a>
-  </div>
-</section>
+  </section>
+</div>
 </Portfolio>

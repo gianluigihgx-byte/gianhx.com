@@ -126,6 +126,9 @@ body:has(.ceo) { margin: 0; background: #000; overflow-x: hidden; }
 @keyframes ceo-lockin { from { color: #fff; text-shadow: 0 0 22px var(--lime); } }
 .ceo-ch:hover { color: var(--lime); }
 .ceo-role { font: 700 clamp(14px, 3.6vw, 18px)/1.2 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; animation: ceo-rise .6s var(--ease) calc(var(--enter) + 1s) both; }
+/* what I do, in one line, right under the role */
+.ceo-what { max-width: 34ch; font: 500 clamp(15px, 3.8vw, 18px)/1.45 'DM Sans', sans-serif; color: #c9d4cf; animation: ceo-rise .6s var(--ease) calc(var(--enter) + 1.05s) both; }
+.ceo-what a { color: var(--lime); font-weight: 700; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
 .ceo-phone, .ceo-site { display: inline-flex; align-items: center; gap: 12px; width: fit-content; animation: ceo-rise .6s var(--ease) calc(var(--enter) + 1.1s) both; }
 .ceo-phone { margin-top: 6px; font: 700 clamp(28px, 7vw, 40px)/1 var(--display); color: var(--lime); }
 .ceo-site { font: 600 18px/1 'DM Sans', sans-serif; animation-delay: calc(var(--enter) + 1.18s); }

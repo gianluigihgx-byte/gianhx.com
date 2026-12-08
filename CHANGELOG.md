@@ -93,3 +93,12 @@
 ## GIANHX — Production V1.17
 
 - Nuevo perfil de asesor de Grupo Q (Ford y Mazda) en `/p/grupo-q/{agente}`. La demo usa los datos de Gianluigi (`/p/grupo-q/gianluigi-hernandez`, noindex). Intro: una tarjeta propia de Grupo Q (asfalto, línea de carril, logos de Ford y Mazda) por la que pasan dos llantas que dejan su huella y levantan polvo; luego gira al nombre del asesor y abre el perfil. El perfil incluye WhatsApp, llamada, contacto (.vcf) y compartir; manuales técnicos por marca y modelo, con prueba de manejo; la lista de requisitos para financiar por segmento, marcable, que arma el mensaje de lo que falta; la sala de ventas y sus reseñas; y una calificación del asesor por WhatsApp. Datos en `src/profiles/grupoq.ts`. Los enlaces de manuales y formularios quedan vacíos hasta recibir sus URL; mientras tanto, cada botón ofrece pedirlos por WhatsApp.
+
+## GIANHX — Production V1.18
+
+- Reorganización del sitio para que se entienda rápido. El menú queda así: Inicio · Servicios · Proyectos · Perfiles · Sobre mí · Contacto. Laboratorio sale del menú y su dirección `/laboratorio` redirige a `/proyectos`; `/catalogo-nfc` redirige a `/perfiles`.
+- Inicio: mensaje directo (tarjetas NFC, sitios web, automatizaciones). Debajo, una explicación animada de la tarjeta NFC en tres pasos con el precio desde $45, los servicios en acordeón con una mini animación cada uno, los proyectos destacados y un cierre "¿Hablamos?". Se quitaron la cinta de palabras y el bloque de terminal.
+- Servicios es ahora el catálogo. Las Tarjetas NFC van primero: cómo funcionan, un espacio para un video futuro (`nfcVideo` en `src/portfolio/offer.ts`) y los planes Estándar $45 y Plus $65, de pago único, con las actualizaciones cotizadas aparte. Debajo, el resto de servicios del CMS (GHXServices) con lo que incluye cada uno; agregar o quitar servicios en el panel cambia el catálogo. Las anclas antiguas siguen funcionando.
+- Proyectos: portafolio con tarjetas grandes y filtros (Sitios web, NFC y perfiles, Menús). La demo antigua de perfil queda fuera de la lista.
+- Perfiles: vitrina con 6 ejemplos elegidos (`showcase` en `offer.ts`), que corren en vivo dentro de un teléfono. Los demás perfiles y las muestras siguen funcionando en su enlace, QR y NFC, pero no aparecen listados.
+- Perfil de Gianluigi: una línea con lo que hace (con enlaces) y un "Sobre mí" más corto que incluye el precio de las tarjetas. Los botones no cambian.

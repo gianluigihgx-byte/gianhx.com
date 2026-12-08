@@ -7,6 +7,7 @@ import { brand } from '../../portfolio/brand';
 import { email, whatsapp } from '../../portfolio/contact';
 import { collection } from '../../portfolio/catalog';
 import { qrModules } from '../../profiles/qr';
+import { nfcPlans } from '../../portfolio/offer';
 
 const title = `${brand.founder} | CEO y fundador de GIANHX`;
 const description = 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.';
@@ -37,7 +38,7 @@ let i = 0;
     <meta property="og:url" content={canonical} />
     <meta property="og:image:alt" content="Gianluigi Hernández, CEO y fundador de GIANHX" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/ghx/ceo.css?v=3" />
+    <link rel="stylesheet" href="/ghx/ceo.css?v=4" />
     <script src="/ghx/ceo.js?v=2" defer></script>
   </Fragment>
 
@@ -94,6 +95,7 @@ let i = 0;
             {lines.map((l) => <span class="ceo-line">{l.split('').map((ch) => <span class="ceo-ch" data-final={ch} style={`--i:${i++}`}>{ch}</span>)}</span>)}
           </h1>
           <p class="ceo-role">Creativo y relacionista público</p>
+          <p class="ceo-what">Hago <a href="/servicios#nfc">tarjetas NFC</a>, <a href="/servicios#web">sitios web</a> y <a href="/servicios#automatizaciones">automatizaciones</a>.</p>
           <a class="ceo-phone" href={`tel:${phone}`} aria-label={`Llamar a ${brand.founder}`}>
             <span class="ceo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg></span>
             <span data-decode>{phoneLabel}</span>
@@ -122,12 +124,12 @@ let i = 0;
         <div class="ceo-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>gianluigi@gianhx</span></div>
         <div class="ceo-term-body">
           <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> whoami</p>
-          <h2 id="ceo-about" class="ceo-about-h">Me gusta darles forma a las ideas difíciles de explicar.</h2>
-          <p class="ceo-about-p">Trabajo entre comunicación, creatividad y tecnología. Desde GIANHX diseño sitios web, perfiles digitales NFC y automatizaciones que resuelven problemas concretos. Puedo ayudarte a darle forma a una identidad o a conectar las herramientas que usas todos los días.</p>
+          <h2 id="ceo-about" class="ceo-about-h">Hago que tu negocio se vea profesional y te ahorre trabajo.</h2>
+          <p class="ceo-about-p">Soy comunicador y relacionista público. Desde GIANHX hago tarjetas NFC con perfil digital (desde ${nfcPlans[0].price}), sitios web y automatizaciones para negocios y profesionales.</p>
           {offer.length > 0 && (
             <>
               <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> ls ./soluciones</p>
-              <ul class="ceo-ls">{offer.map((o) => <li>{o}</li>)}</ul>
+              <ul class="ceo-ls">{offer.map((o) => <li><a href="/servicios#catalogo">{o}</a></li>)}</ul>
             </>
           )}
           <p class="ceo-cmd ceo-cursor" aria-hidden="true"><span>&gt;</span> </p>

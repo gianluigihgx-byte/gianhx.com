@@ -1,19 +1,5 @@
 ---
-import { intakePath } from '../nfc/intake';
-import { brand } from '../portfolio/brand';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { collection } from '../portfolio/catalog';
-const { items: profiles } = await collection('Profiles');
-const groups = [
-  ['General','general','Una presentación versátil para cualquier profesión.'],
-  ['Médico y salud','salud','Tres estilos para profesionales de salud.'],
-  ['Legal','legal','Presencia sobria para abogacía y notariado.'],
-  ['Gubernamental','gobierno','Identidad institucional clara y accesible.'],
-  ['Empresarial','empresa','Equipos, liderazgo y conexiones comerciales.'],
-  ['Creativo','creativo','Diseño expresivo para quienes crean.']
-];
+// The sector samples page now lives in the profile showcase (/perfiles). The samples
+// themselves keep their own addresses (/p/muestra-…).
+return Astro.redirect('/perfiles', 301);
 ---
-<SiteLayout title={`Perfiles digitales NFC | ${brand.name}`} description="Tarjetas NFC y perfiles digitales personalizados para profesionales y organizaciones.">
-<section class="hero"><div><div class="eyebrow">TARJETAS NFC · PERFILES DIGITALES</div><h1>Tu próxima conexión empieza <em>aquí.</em></h1><p>Una tarjeta. Un perfil que evoluciona contigo. Diseños creados para tu profesión y enlaces que puedes actualizar.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="cta" href={intakePath}>Solicita tu Identidad NFC</a><a class="cta" href="#sectores">Explorar perfiles</a></div></div><div class="hero-art" aria-hidden="true">{brand.name}</div></section>
-<section class="catalog" id="sectores"><div class="eyebrow">UNA IDENTIDAD PARA CADA SECTOR</div><h2>Elige cómo presentarte.</h2><p>Explora las muestras de diseño. Los datos, botones y ubicaciones se ajustan a cada persona.</p><div class="cards">{groups.map(([name,key,description],i) => { const demo=profiles.find(p=>p.sector===key); return <a class="card" href={demo ? `/p/${demo.slug}` : '#sectores'}><small>0{i+1} / {key.toUpperCase()}</small><div><strong>{name}</strong><br/><span>{description}</span></div><i>↗</i></a> })}</div></section>
-</SiteLayout>
