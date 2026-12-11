@@ -106,3 +106,7 @@
 ## GIANHX — Production V1.19
 
 - Perfil de Gianluigi: "Guardar contacto" usa ahora `/p/gianluigi-hernandez.vcf?v=3`. Se sirve como `text/vcard`, sin caché y con un nombre de archivo nuevo, para que el teléfono nunca abra una descarga vieja. Incluye nombre, GIANHX, CEO y fundador, +503 6221 7476, gianluigi.ghx@gmail.com, gianhx.com, el perfil digital y la foto. En Android, el botón abre el formulario de Contactos con los datos ya llenos y, si el teléfono no lo admite, descarga la tarjeta. El archivo antiguo `/portfolio/gianluigi-hernandez.vcf` se conserva actualizado para los enlaces viejos.
+
+## GIANHX — Production V1.20
+
+- Perfil de Gianluigi: se quitó el precio del "Sobre mí". El perfil no muestra precios de ningún servicio; los precios viven solo en `/servicios`.
