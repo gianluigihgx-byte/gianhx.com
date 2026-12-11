@@ -102,3 +102,7 @@
 - Proyectos: portafolio con tarjetas grandes y filtros (Sitios web, NFC y perfiles, Menús). La demo antigua de perfil queda fuera de la lista.
 - Perfiles: vitrina con 6 ejemplos elegidos (`showcase` en `offer.ts`), que corren en vivo dentro de un teléfono. Los demás perfiles y las muestras siguen funcionando en su enlace, QR y NFC, pero no aparecen listados.
 - Perfil de Gianluigi: una línea con lo que hace (con enlaces) y un "Sobre mí" más corto que incluye el precio de las tarjetas. Los botones no cambian.
+
+## GIANHX — Production V1.19
+
+- Perfil de Gianluigi: "Guardar contacto" usa ahora `/p/gianluigi-hernandez.vcf?v=3`. Se sirve como `text/vcard`, sin caché y con un nombre de archivo nuevo, para que el teléfono nunca abra una descarga vieja. Incluye nombre, GIANHX, CEO y fundador, +503 6221 7476, gianluigi.ghx@gmail.com, gianhx.com, el perfil digital y la foto. En Android, el botón abre el formulario de Contactos con los datos ya llenos y, si el teléfono no lo admite, descarga la tarjeta. El archivo antiguo `/portfolio/gianluigi-hernandez.vcf` se conserva actualizado para los enlaces viejos.

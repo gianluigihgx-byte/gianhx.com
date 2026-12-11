@@ -8,12 +8,14 @@ import { email, whatsapp } from '../../portfolio/contact';
 import { collection } from '../../portfolio/catalog';
 import { qrModules } from '../../profiles/qr';
 import { nfcPlans } from '../../portfolio/offer';
+import { founderAndroidIntent, founderVcf } from '../../profiles/founder';
 
 const title = `${brand.founder} | CEO y fundador de GIANHX`;
 const description = 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.';
 const canonical = 'https://www.gianhx.com/p/gianluigi-hernandez';
 const coverImage = 'https://www.gianhx.com/portfolio/gianluigi-og.jpg';
-const vcf = '/portfolio/gianluigi-hernandez.vcf';
+const vcf = founderVcf;
+const androidContact = founderAndroidIntent();
 const phone = '+50362217476';
 const phoneLabel = '+503 6221 7476';
 const lines = ['GIANLUIGI', 'HERNÁNDEZ'];
@@ -109,7 +111,7 @@ let i = 0;
 
       <nav class="ceo-actions" aria-label="Contacto directo">
         <a class="ceo-act ceo-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" style="--n:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Escríbeme por WhatsApp</span></a>
-        <a class="ceo-act ceo-save" href={vcf} data-ceo-save style="--n:1">
+        <a class="ceo-act ceo-save" href={vcf} data-android-contact={androidContact} data-ceo-save style="--n:1">
           <span class="ceo-save-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="a"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><svg viewBox="0 0 24 24" class="b"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></svg></span>
           <span>Guardar contacto</span>
         </a>
@@ -174,7 +176,7 @@ let i = 0;
         </div>
         <div class="ceo-card-actions">
           <button type="button" class="ceo-act ceo-dl" data-ceo-download="qr-gianluigi-hernandez-gianhx.svg">Descargar mi QR <span aria-hidden="true">↓</span></button>
-          <a class="ceo-act ceo-save-alt" href={vcf}>Guardar contacto</a>
+          <a class="ceo-act ceo-save-alt" href={vcf} data-android-contact={androidContact}>Guardar contacto</a>
         </div>
       </section>
     </main>
@@ -183,10 +185,11 @@ let i = 0;
       <button type="button" class="ceo-peek" data-ceo-peek aria-label="Gian, el gato naranja">
         <img src="/portfolio/gian-320.webp" alt="" width="320" height="254" loading="lazy" />
       </button>
-      <p class="ceo-bubble" data-ceo-bubble role="status">Me seguiste hasta aquí. <a href={vcf}>Guarda a Gianluigi</a></p>
+      <p class="ceo-bubble" data-ceo-bubble role="status">Me seguiste hasta aquí. <a href={vcf} data-android-contact={androidContact}>Guarda a Gianluigi</a></p>
       <p class="ceo-foot-line"><a href={`mailto:${email}`}>{email}</a><a href={`tel:${phone}`}>{phoneLabel}</a></p>
       <p class="ceo-foot-line small">Perfil digital de <a href="/">GIANHX</a> · Soluciones digitales creativas</p>
     </footer>
     <div class="ceo-toast" role="status" aria-live="polite" data-ceo-toast></div>
+    <script is:inline>if(/Android/i.test(navigator.userAgent))document.querySelectorAll('[data-android-contact]').forEach(function(a){a.href=a.dataset.androidContact});</script>
   </div>
 </SiteLayout>
