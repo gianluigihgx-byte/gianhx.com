@@ -30,14 +30,29 @@ const ES: Record<string, string> = {
   "Could not load the form.": "No se pudo cargar el formulario.",
   "This form is no longer accepting submissions.": "Este formulario ya no recibe solicitudes.",
 };
-const es = (msg?: string) => (msg ? ES[msg] ?? msg : "");
+// English pages show Wix's own (English) wording; Spanish pages get the translation above.
+let LANG: "es" | "en" = "es";
+const es = (msg?: string) => (msg ? (LANG === "en" ? msg : ES[msg] ?? msg) : "");
+// The owner's field labels are Spanish in the dashboard. On the English page a known field shows its
+// English label; any field added or renamed later falls back to the owner's own label.
+const LABEL_EN: Record<string, string> = {
+  nombre_ghx: "Your name", correo_ghx: "Email", telefono_ghx: "Your phone (optional)", empresa_ghx: "Company or project",
+  servicio_ghx: "What do you need?", mensaje_ghx: "Tell me your idea or problem",
+};
+const SUBMIT_EN: Record<string, string> = { "Enviar mi proyecto": "Send my project" };
+const UI = {
+  es: { thanks: (n: string) => (n ? `¡Gracias, ${n}!` : "¡Recibido!"), done: "Tu mensaje ya está conmigo. Lo leo con calma y te contacto por el medio que dejaste.", again: "Enviar otro mensaje", loadingAria: "Cargando formulario", of: "de", back: "Atrás", sending: "Enviando…", send: "Enviar", next: "Continuar", required: " (obligatorio)", choose: "Elige una opción", other: "Este dato se completa por otro medio. Escríbeme por WhatsApp si lo necesitas." },
+  en: { thanks: (n: string) => (n ? `Thank you, ${n}!` : "Received!"), done: "Your message is with me now. I'll read it carefully and get back to you through the channel you left.", again: "Send another message", loadingAria: "Loading form", of: "of", back: "Back", sending: "Sending…", send: "Send", next: "Continue", required: " (required)", choose: "Choose an option", other: "This detail is completed another way. Message me on WhatsApp if you need it." },
+};
 
 // Contact details (name, email, phone, company…) and short typed values sit two per row on wide
 // screens; open questions and long answers take the full row. Decided by the field's kind, never its name.
 const SHORT = new Set(["email", "phone", "url", "number", "date", "time"]);
 const isShort = (f: FormFieldDto) => SHORT.has(f.control) || (f.control === "text" && f.identifier.startsWith("CONTACTS_"));
 
-export default function ContactForm({ formId, initialForm }: { formId: string; initialForm?: FormDto }) {
+export default function ContactForm({ formId, initialForm, lang = "es" }: { formId: string; initialForm?: FormDto; lang?: "es" | "en" }) {
+  LANG = lang;
+  const u = UI[lang];
   const f = useWixForm(formId, { initialForm });
   const [sentName, setSentName] = useState("");
   useEffect(() => {
@@ -52,16 +67,16 @@ export default function ContactForm({ formId, initialForm }: { formId: string; i
     return (
       <div className="cf-done" role="status" aria-live="polite">
         <img className="cf-done-gian" src="/ghx/about/gian-hoodie-360.webp" alt="" width="360" height="408" />
-        <h3>{sentName ? `¡Gracias, ${sentName}!` : "¡Recibido!"}</h3>
-        {lines.length ? lines.map((l, i) => <p key={i}>{l}</p>) : <p>Tu mensaje ya está conmigo. Lo leo con calma y te contacto por el medio que dejaste.</p>}
-        <button type="button" className="cf-ghost" onClick={() => { setSentName(""); f.reset(); }}>Enviar otro mensaje</button>
+        <h3>{u.thanks(sentName)}</h3>
+        {lines.length ? lines.map((l, i) => <p key={i}>{l}</p>) : <p>{u.done}</p>}
+        <button type="button" className="cf-ghost" onClick={() => { setSentName(""); f.reset(); }}>{u.again}</button>
       </div>
     );
   }
   if (f.errors[FORM_ERROR] && !f.form) return <p className="cf-error-block" role="alert">{es(f.errors[FORM_ERROR])}</p>;
   if (!f.form) {
     return (
-      <div className="cf-skeleton" aria-busy="true" aria-label="Cargando formulario">
+      <div className="cf-skeleton" aria-busy="true" aria-label={u.loadingAria}>
         <span /><span /><span /><span className="tall" /><span className="btn" />
       </div>
     );
@@ -73,7 +88,7 @@ export default function ContactForm({ formId, initialForm }: { formId: string; i
   const last = f.step >= form.steps.length - 1;
   const fields = form.fields.filter((x) => !step || x.stepId === step.id);
   const mark = (req: boolean) =>
-    !req || form.requiredIndicator === "NONE" ? null : <span className="cf-req" aria-hidden="true">{form.requiredIndicator === "TEXT" ? " (obligatorio)" : " *"}</span>;
+    !req || form.requiredIndicator === "NONE" ? null : <span className="cf-req" aria-hidden="true">{form.requiredIndicator === "TEXT" ? u.required : " *"}</span>;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     // When the owner's form has a first-name field (a contact-mapped kind), greet them by it.
@@ -86,23 +101,23 @@ export default function ContactForm({ formId, initialForm }: { formId: string; i
   return (
     <form className="cf" noValidate onSubmit={onSubmit}>
       {form.steps.length > 1 && step && (
-        <p className="cf-step">{step.name} <span>{f.step + 1} de {form.steps.length}</span></p>
+        <p className="cf-step">{step.name} <span>{f.step + 1} {u.of} {form.steps.length}</span></p>
       )}
       <div className="cf-grid">
         {fields.map((field, i) => (
-          <Field key={field.target} field={field} f={f} mark={mark} style={{ ["--i" as string]: i }} />
+          <Field key={field.target} field={lang === "en" && LABEL_EN[field.target] ? { ...field, label: LABEL_EN[field.target] } : field} f={f} mark={mark} style={{ ["--i" as string]: i }} />
         ))}
       </div>
       {f.errors[FORM_ERROR] && <p className="cf-error-block" role="alert">{es(f.errors[FORM_ERROR])}</p>}
       <div className="cf-actions">
-        {f.step > 0 && <button type="button" className="cf-ghost" onClick={f.previous}>{form.previousText || "Atrás"}</button>}
+        {f.step > 0 && <button type="button" className="cf-ghost" onClick={f.previous}>{form.previousText || u.back}</button>}
         {last ? (
           <button type="submit" className="cf-submit" disabled={f.loading}>
-            <span className="cf-submit-label">{f.loading ? "Enviando…" : form.submitText || "Enviar"}</span>
+            <span className="cf-submit-label">{f.loading ? u.sending : (lang === "en" ? SUBMIT_EN[form.submitText] ?? form.submitText : form.submitText) || u.send}</span>
             <span className="cf-submit-arrow" aria-hidden="true">↗</span>
           </button>
         ) : (
-          <button type="button" className="cf-submit" onClick={() => f.next()}>{form.nextText || "Continuar"}</button>
+          <button type="button" className="cf-submit" onClick={() => f.next()}>{form.nextText || u.next}</button>
         )}
       </div>
     </form>
@@ -137,7 +152,7 @@ function Field({ field, f, mark, style }: { field: FormFieldDto; f: F; mark: (r:
     case "select":
       control = (
         <select className="cf-input" {...common} {...f.bind(field.target)}>
-          <option value="">Elige una opción</option>
+          <option value="">{UI[LANG].choose}</option>
           {field.choices.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select>
       );
@@ -206,7 +221,7 @@ function Field({ field, f, mark, style }: { field: FormFieldDto; f: F; mark: (r:
       );
     default:
       // Payment, appointment, file and other kinds need flows this page does not offer.
-      control = <p className="cf-help">Este dato se completa por otro medio. Escríbeme por WhatsApp si lo necesitas.</p>;
+      control = <p className="cf-help">{UI[LANG].other}</p>;
   }
   return (
     <div className={cls} style={style}>

@@ -4,6 +4,8 @@
   var root = document.querySelector('[data-ceo]');
   if (!root) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = document.documentElement.lang === 'en';
+  var at = function (es, en) { return EN ? en : es; };
   var fine = window.matchMedia('(pointer: fine)').matches;
   var GLYPHS = 'GIANHX01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789⌁◇';
   var pick = function () { return GLYPHS[(Math.random() * GLYPHS.length) | 0]; };
@@ -212,13 +214,13 @@
     a.addEventListener('click', function () {
       var s = root.querySelector('[data-ceo-save]');
       if (s) { s.classList.add('done'); setTimeout(function () { s.classList.remove('done'); }, 2600); }
-      toast('Abriendo tus contactos…');
+      toast(at('Abriendo tus contactos…', 'Opening your contacts…'));
     });
   });
   var share = root.querySelector('[data-ceo-share]');
   function copy(url) {
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Enlace copiado'); }, function () { window.prompt('Copia este enlace', url); });
-    else window.prompt('Copia este enlace', url);
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast(at('Enlace copiado', 'Link copied')); }, function () { window.prompt(at('Copia este enlace', 'Copy this link'), url); });
+    else window.prompt(at('Copia este enlace', 'Copy this link'), url);
   }
   if (share) share.addEventListener('click', function () {
     var url = share.getAttribute('data-url') || location.href, title = share.getAttribute('data-title') || document.title;
@@ -244,7 +246,7 @@
       a.href = URL.createObjectURL(blob); a.download = dl.getAttribute('data-ceo-download') || 'qr.svg';
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      toast('QR descargado');
+      toast(at('QR descargado', 'QR downloaded'));
     }
     if (!img) return save();
     fetch(img.getAttribute('href')).then(function (r) { return r.blob(); }).then(function (b) {

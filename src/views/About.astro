@@ -1,0 +1,129 @@
+---
+// Sobre mí / About — the page where Gianluigi tells his own story, one template for both
+// languages (src/i18n). The portrait melts into the page, the halves of "multidisciplina" fuse as
+// you scroll, Gian (in his hoodie) is the cat curiosity brought to life, and the four disciplines
+// come in connected. Styles and script are static files (/ghx/about/).
+import Portfolio from '../layouts/Portfolio.astro';
+import { to, type Lang } from '../i18n';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const mix = es ? [
+  { key: 'com', name: 'Comunicación', line: 'Entender personas y objetivos.' },
+  { key: 'dis', name: 'Diseño', line: 'Dar forma clara a las ideas.' },
+  { key: 'tec', name: 'Tecnología', line: 'Construir herramientas que funcionen.' },
+  { key: 'exp', name: 'Experimentación', line: 'Buscar caminos menos obvios.' },
+] : [
+  { key: 'com', name: 'Communication', line: 'Understanding people and goals.' },
+  { key: 'dis', name: 'Design', line: 'Giving ideas a clear shape.' },
+  { key: 'tec', name: 'Technology', line: 'Building tools that work.' },
+  { key: 'exp', name: 'Experimentation', line: 'Looking for less obvious paths.' },
+];
+const T = es ? {
+  title: undefined, description: undefined,
+  photoAlt: 'Gianluigi Hernández, con saco oscuro y sus lentes redondos colgados de la camiseta', kicker: 'Sobre mí', t1: 'La curiosidad', t2: '¡dio vida al gato!',
+  lead: 'Soy Gianluigi Hernández: comunicador, relacionista público y, sobre todo, nerd.',
+  sub: 'Tengo muchas ideas difíciles de clasificar y disfruto los problemas como si fueran rompecabezas. Casi siempre los resuelvo entrando por el lado que nadie estaba mirando.',
+  fuse: 'Multidisciplina', fuseB: 'disciplina',
+  p1: 'En un hipermundo donde todo está hiperconectado, adaptarse con más y mejores ideas es crucial. Hoy soy comunicador y relacionista público, pero empecé siendo solo una mente curiosa, emocionada por explorar todas las posibilidades que pudiera.',
+  p2: 'El arte, el diseño, mis primeras exploraciones digitales y mis inicios en la web me dejaron un interés que no cabe en un solo rubro. Con el tiempo sumé diseño, herramientas digitales y sistemas para que las ideas salieran del papel.',
+  p3: 'Un mismo día puedo estar conceptualizando una identidad, construyendo una web o conectando un formulario con una automatización. Lo que une todo eso es entender qué se necesita y encontrar una forma inteligente de hacerlo realidad.',
+  quote: 'Me gusta la libertad creativa, y también las cosas en orden. Un buen proyecto debe ser interesante, y sobre todo, debe servir para algo.',
+  greet: 'Saludar a Gian', gianAlt: 'Gian: gato naranja con lentes redondos y sudadera negra con detalles lima', gianH: 'Él es Gian.',
+  gianP: 'Mi alter ego digital. Curioso, naranjoso y probablemente pensando en tres cosas a la vez.', gianLink: 'Conoce su perfil',
+  meows: '¡Miau!|Sigue curioseando.|Pensando en tres cosas a la vez…', mixH: 'Lo que mezclo',
+  closeH: '¿Tienes una idea difícil de clasificar?', closeP: 'Cuéntamela. Esas son mis favoritas.', closeBtn: 'Cuéntame tu proyecto',
+} : {
+  title: 'About | Gianluigi Hernández — GIANHX', description: 'Gianluigi Hernández: communicator, public relations professional and, above all, a nerd. The story behind GIANHX.',
+  photoAlt: 'Gianluigi Hernández in a dark blazer, his round glasses hanging from his T-shirt', kicker: 'About me', t1: 'Curiosity', t2: 'brought the cat to life!',
+  lead: "I'm Gianluigi Hernández: a communicator, a public relations professional and, above all, a nerd.",
+  sub: 'I have lots of ideas that are hard to classify, and I enjoy problems as if they were puzzles. I usually solve them by coming in from the side nobody was looking at.',
+  fuse: 'Multidiscipline', fuseB: 'discipline',
+  p1: 'In a hyperworld where everything is hyperconnected, adapting with more and better ideas is crucial. Today I am a communicator and public relations professional, but I started out as just a curious mind, excited to explore every possibility I could.',
+  p2: 'Art, design, my first digital explorations and my early days on the web left me with an interest that does not fit in a single field. Over time I added design, digital tools and systems so ideas could leave the page.',
+  p3: 'On the same day I might be shaping an identity, building a website or connecting a form to an automation. What ties it all together is understanding what is needed and finding a smart way to make it real.',
+  quote: 'I like creative freedom, and I also like things in order. A good project should be interesting, and above all, it should be useful.',
+  greet: 'Say hi to Gian', gianAlt: 'Gian: an orange cat with round glasses and a black hoodie with lime details', gianH: 'This is Gian.',
+  gianP: 'My digital alter ego. Curious, very orange and probably thinking about three things at once.', gianLink: 'Meet his profile',
+  meows: 'Meow!|Keep exploring.|Thinking about three things at once…', mixH: 'What I mix',
+  closeH: 'Got an idea that is hard to classify?', closeP: 'Tell me about it. Those are my favorites.', closeBtn: 'Tell me about your project',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+<link rel="stylesheet" href="/ghx/about/about.css?v=1" />
+<script src="/ghx/about/about.js?v=2" defer></script>
+<div class="ab" data-ab>
+
+  <!-- Hero: the portrait melts into the page; the headline overlaps its faded edge -->
+  <section class="ab-hero" aria-labelledby="ab-title">
+    <figure class="ab-photo" data-ab-photo>
+      <img src="/ghx/about/gianluigi-v2-722.webp" srcset="/ghx/about/gianluigi-v2-500.webp 500w, /ghx/about/gianluigi-v2-722.webp 722w" sizes="(max-width: 860px) 100vw, 46vw" width="722" height="1319" fetchpriority="high" alt={T.photoAlt} />
+    </figure>
+    <div class="ab-hero-copy wrap">
+      <p class="ab-kicker" data-ab-rise>{T.kicker}</p>
+      <h1 id="ab-title" class="ab-title">
+        <span class="ab-t1" data-ab-words>{T.t1}<span class="ab-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
+        <span class="ab-t2" data-ab-words>{T.t2}</span>
+      </h1>
+      <p class="ab-lead" data-ab-rise>{T.lead}</p>
+      <p class="ab-sub" data-ab-rise>{T.sub}</p>
+      <span class="ab-scroll" aria-hidden="true"><i></i></span>
+    </div>
+  </section>
+
+  <!-- Multidisciplina: two halves, two treatments, fused by the scroll -->
+  <section class="ab-multi wrap" aria-labelledby="ab-multi-h" data-ab-fuse>
+    <h2 id="ab-multi-h" class="ab-fuse" aria-label={T.fuse}>
+      <span class="ab-half a" aria-hidden="true">Multi</span><span class="ab-half b" aria-hidden="true">{T.fuseB}</span>
+    </h2>
+    <div class="ab-multi-grid">
+      <div class="ab-story">
+        <p data-ab-rise>{T.p1}</p>
+        <p data-ab-rise>{T.p2}</p>
+        <p data-ab-rise>{T.p3}</p>
+        <p class="ab-quote" data-ab-rise>{T.quote}</p>
+      </div>
+
+      <figure class="ab-gian" data-ab-gian>
+        <button type="button" class="ab-sticker" data-ab-sticker aria-label={T.greet}>
+          <img src="/ghx/about/gian-hoodie-640.webp" srcset="/ghx/about/gian-hoodie-360.webp 360w, /ghx/about/gian-hoodie-640.webp 640w" sizes="(max-width: 860px) 70vw, 380px" width="640" height="725" loading="lazy" decoding="async" alt={T.gianAlt} />
+        </button>
+        <figcaption>
+          <strong data-ab-rise>{T.gianH}</strong>
+          <span data-ab-rise>{T.gianP}</span>
+          <a class="ab-link" href={to(lang, '/perfil-gian')} data-ab-rise>{T.gianLink} <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <p class="ab-meow" data-ab-meow data-lines={T.meows} role="status" aria-live="polite"></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- The four things that get mixed, joined by a line the scroll draws -->
+  <section class="ab-mix wrap" aria-labelledby="ab-mix-h" data-ab-mix>
+    <h2 id="ab-mix-h" class="ab-h2" data-ab-words>{T.mixH}</h2>
+    <div class="ab-mix-row">
+      <svg class="ab-wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 210 40, 333 20 S 540 0, 666 20 S 880 40, 1000 20" pathLength="1" data-ab-wire /></svg>
+      <ul class="ab-cards">
+        {mix.map((m, k) => (
+          <li class:list={['ab-card', m.key]} style={`--k:${k}`} data-ab-card tabindex="0">
+            <span class="ab-glyph" aria-hidden="true">
+              {m.key === 'com' && <svg viewBox="0 0 48 48"><path class="g1" pathLength="1" d="M8 10h20a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H16l-7 6v-6H8a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6Z" /><path class="g2" d="M39 15c2.5 3.5 2.5 10 0 14" /><path class="g3" d="M44 11c4 5.5 4 16.5 0 22" /></svg>}
+              {m.key === 'dis' && <svg viewBox="0 0 48 48"><path class="g1" pathLength="1" d="M6 38C14 8 34 40 42 10" /><circle class="g2" cx="6" cy="38" r="3" /><circle class="g2" cx="42" cy="10" r="3" /><path class="g3" d="M6 38 18 20M42 10 30 28" /></svg>}
+              {m.key === 'tec' && <svg viewBox="0 0 48 48"><path class="g1" pathLength="1" d="M16 12 4 24l12 12M32 12l12 12-12 12" /><path class="g2" d="M27 8 21 40" /></svg>}
+              {m.key === 'exp' && <svg viewBox="0 0 48 48"><path class="g1" pathLength="1" d="M19 6h10M21 6v13L9 39a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 39L27 19V6" /><circle class="g2" cx="20" cy="34" r="2.4" /><circle class="g3" cx="28" cy="30" r="1.8" /><circle class="g2 late" cx="25" cy="38" r="1.5" /></svg>}
+            </span>
+            <strong>{m.name}</strong>
+            <span class="ab-card-line">{m.line}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Close: the one next step -->
+  <section class="ab-close wrap" aria-labelledby="ab-close-h">
+    <h2 id="ab-close-h" class="ab-h2" data-ab-words>{T.closeH}</h2>
+    <p data-ab-rise>{T.closeP}</p>
+    <a class="button primary" href={to(lang, '/contacto#solicitud')} data-ab-rise>{T.closeBtn} <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+</Portfolio>

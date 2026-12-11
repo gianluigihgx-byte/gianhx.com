@@ -8,7 +8,7 @@
 
   // Gian answers a tap even when motion is reduced.
   var sticker = root.querySelector('[data-ab-sticker]'), meow = root.querySelector('[data-ab-meow]');
-  var lines = ['¡Miau!', 'Sigue curioseando.', 'Pensando en tres cosas a la vez…'], n = 0, mt = 0;
+  var lines = ((meow && meow.getAttribute('data-lines')) || '¡Miau!|Sigue curioseando.|Pensando en tres cosas a la vez…').split('|'), n = 0, mt = 0;
   if (sticker && meow) sticker.addEventListener('click', function () {
     if (!reduce) { sticker.classList.remove('wiggle'); void sticker.offsetWidth; sticker.classList.add('wiggle'); }
     meow.textContent = lines[n++ % lines.length];

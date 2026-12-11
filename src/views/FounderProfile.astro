@@ -1,0 +1,224 @@
+---
+// Gianluigi Hernández — CEO and founder of GIANHX. The business card come alive, with a Matrix
+// layer: a terminal wake-up, lime code rain built from GIANHX glyphs, the name decoding out of
+// the rain, and a choice of pills. One template for both languages (src/i18n). Address, contact card file and links stay the same.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { brand } from '../portfolio/brand';
+import { email, whatsapp } from '../portfolio/contact';
+import { collection } from '../portfolio/catalog';
+import { qrModules } from '../profiles/qr';
+import { founderAndroidIntent, founderVcf } from '../profiles/founder';
+import { to, type Lang } from '../i18n';
+import { localize } from '../i18n/content-en';
+
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const T = es ? {
+  title: `${brand.founder} | CEO y fundador de GIANHX`, description: 'Gianluigi Hernández, CEO y fundador de GIANHX. Creativo y relacionista público: diseño, comunicación y tecnología para proyectos digitales.',
+  ogAlt: 'Gianluigi Hernández, CEO y fundador de GIANHX', boot1: 'Despierta…', boot2: 'GIANHX te encontró.', boot3: 'Sigue al gato naranja.', ceo: 'CEO y fundador',
+  home: 'GIANHX, inicio', dir: 'Perfiles digitales', switchLabel: 'View in English', badge: 'Acceso: CEO', kicker: 'CEO y fundador de GIANHX', role: 'Creativo y relacionista público',
+  what: ['Hago ', 'tarjetas NFC', ', ', 'sitios web', ' y ', 'automatizaciones', '.'], call: `Llamar a ${brand.founder}`, actions: 'Contacto directo',
+  wa: 'Escríbeme por WhatsApp', save: 'Guardar contacto', callBtn: 'Llamar', mail: 'Correo', share: 'Compartir', myQr: 'Mi QR',
+  aboutH: 'Hago que tu negocio se vea profesional y te ahorre trabajo.', aboutP: 'Soy comunicador y relacionista público. Desde GIANHX hago tarjetas NFC con perfil digital, sitios web y automatizaciones para negocios y profesionales.',
+  ls: 'ls ./soluciones', pillsH: 'Elige tu pastilla', qrAria: 'Código QR de', dl: 'Descargar mi QR', peek: 'Gian, el gato naranja', bubble: 'Me seguiste hasta aquí. ', bubbleLink: 'Guarda a Gianluigi',
+  foot1: 'Perfil digital de ', foot2: ' · Soluciones digitales creativas',
+} : {
+  title: `${brand.founder} | CEO and founder of GIANHX`, description: 'Gianluigi Hernández, CEO and founder of GIANHX. Creative and public relations professional: design, communication and technology for digital projects.',
+  ogAlt: 'Gianluigi Hernández, CEO and founder of GIANHX', boot1: 'Wake up…', boot2: 'GIANHX found you.', boot3: 'Follow the orange cat.', ceo: 'CEO and founder',
+  home: 'GIANHX, home', dir: 'Digital profiles', switchLabel: 'Ver en español', badge: 'Access: CEO', kicker: 'CEO and founder of GIANHX', role: 'Creative and public relations professional',
+  what: ['I build ', 'NFC cards', ', ', 'websites', ' and ', 'automations', '.'], call: `Call ${brand.founder}`, actions: 'Direct contact',
+  wa: 'Message me on WhatsApp', save: 'Save contact', callBtn: 'Call', mail: 'Email', share: 'Share', myQr: 'My QR',
+  aboutH: 'I make your business look professional and save you work.', aboutP: 'I am a communicator and public relations professional. Through GIANHX I build NFC cards with digital profiles, websites and automations for businesses and professionals.',
+  ls: 'ls ./solutions', pillsH: 'Choose your pill', qrAria: 'QR code for', dl: 'Download my QR', peek: 'Gian, the orange cat', bubble: 'You followed me all the way here. ', bubbleLink: 'Save Gianluigi',
+  foot1: 'Digital profile by ', foot2: ' · Creative digital solutions',
+};
+const title = T.title;
+const description = T.description;
+const canonical = es ? 'https://www.gianhx.com/p/gianluigi-hernandez' : 'https://www.gianhx.com/en/p/gianluigi-hernandez';
+const other = es ? { href: '/en/p/gianluigi-hernandez', lang: 'en' } : { href: '/p/gianluigi-hernandez', lang: 'es' };
+const coverImage = 'https://www.gianhx.com/portfolio/gianluigi-og.jpg';
+const vcf = es ? founderVcf : founderVcf + '&lang=en';
+const androidContact = founderAndroidIntent(lang);
+const phone = '+50362217476';
+const phoneLabel = '+503 6221 7476';
+const lines = ['GIANLUIGI', 'HERNÁNDEZ'];
+const paths = es ? [
+  { href: '/servicios', pill: 'orange', title: 'Servicios', detail: 'Lo que puedo hacer por ti: web, diseño, NFC y automatizaciones.' },
+  { href: '/proyectos', pill: 'violet', title: 'Portafolio', detail: 'Lo que ya construí, con clientes y en el laboratorio.' },
+  { href: '/contacto#solicitud', pill: 'lime', title: 'Cuéntame tu proyecto', detail: 'Consultas y cotizaciones. Empezamos por tu idea.' },
+] : [
+  { href: '/en/services', pill: 'orange', title: 'Services', detail: 'What I can do for you: web, design, NFC and automations.' },
+  { href: '/en/projects', pill: 'violet', title: 'Portfolio', detail: 'What I have already built, with clients and in the lab.' },
+  { href: '/en/contact#solicitud', pill: 'lime', title: 'Tell me about your project', detail: "Questions and quotes. We start with your idea." },
+];
+const { items: services } = await collection('GHXServices');
+const offer = services.slice(0, 6).map((s) => String(localize(s, lang, 'service').title ?? '').trim()).filter(Boolean);
+// Traditional QR: square modules, black on white, full 4-module quiet zone (reads on every camera).
+const qr = qrModules(canonical);
+const qz = 4;
+const box = qr.n + qz * 2;
+let i = 0;
+---
+<SiteLayout profile lang={lang} title={title} description={description} image={coverImage}>
+  <Fragment slot="seo-tags">
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={brand.favicon} type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical} />
+    <link rel="alternate" hreflang="es" href="https://www.gianhx.com/p/gianluigi-hernandez" />
+    <link rel="alternate" hreflang="en" href="https://www.gianhx.com/en/p/gianluigi-hernandez" />
+    <meta property="og:image:alt" content={T.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/ghx/ceo.css?v=4" />
+    <script src="/ghx/ceo.js?v=3" defer></script>
+  </Fragment>
+
+  <div class="ceo" data-ceo>
+    <!-- Wake-up: a short terminal, then the rain takes over. Tap to skip. -->
+    <div class="ceo-boot" aria-hidden="true" data-boot>
+      <canvas class="ceo-boot-rain" data-rain="boot"></canvas>
+      <div class="ceo-boot-term">
+        <p data-type={T.boot1}></p>
+        <p data-type={T.boot2}></p>
+        <p data-type={T.boot3} class="hot"></p>
+      </div>
+    </div>
+    <!-- Then the printed card flips from its front (Gian + GIANHX) to its back (the name). -->
+    <div class="ceo-cardintro" aria-hidden="true" data-cardintro>
+      <div class="ceo-flip-wrap"><div class="ceo-flip">
+        <div class="ceo-face ceo-front">
+          <img src="/portfolio/gian-320.webp" alt="" width="320" height="254" class="ceo-front-gian" />
+          <div class="ceo-front-word"><b>GIAN<span>HX</span></b><small>Soluciones digitales creativas</small></div>
+          <i class="ceo-br tl"></i><i class="ceo-br br"></i>
+        </div>
+        <div class="ceo-face ceo-back">
+          <span class="ceo-dots lime"></span><span class="ceo-dots violet"></span>
+          <div class="ceo-back-id"><b><span>Gianluigi</span><span>Hernández</span></b><small>{T.ceo}</small></div>
+        </div>
+      </div></div>
+    </div>
+
+    <header class="ceo-top">
+      <a class="ceo-word" href={to(lang, '/')} aria-label={T.home}>GIAN<span>HX</span></a>
+      <span style="display:flex;gap:8px;align-items:center"><a class="ceo-dir" href={other.href} hreflang={other.lang} lang={other.lang} aria-label={T.switchLabel} title={T.switchLabel}>{other.lang.toUpperCase()}</a><a class="ceo-dir" href={to(lang, '/perfiles#sectores')}>{T.dir} <span aria-hidden="true">↗</span></a></span>
+    </header>
+
+    <main class="ceo-main">
+      <section class="ceo-hero" aria-labelledby="ceo-name">
+        <canvas class="ceo-rain" data-rain="hero" aria-hidden="true"></canvas>
+        <span class="ceo-dots lime" aria-hidden="true"></span>
+        <span class="ceo-dots violet" aria-hidden="true"></span>
+
+        <div class="ceo-frame" data-tilt>
+          <i class="ceo-br tl"></i><i class="ceo-br tr"></i><i class="ceo-br bl"></i><i class="ceo-br br"></i>
+          <div class="ceo-portrait">
+            <img class="ceo-photo" src="/portfolio/gianluigi-480.webp" srcset="/portfolio/gianluigi-480.webp 480w, /portfolio/gianluigi-800.webp 800w" sizes="(min-width: 900px) 24rem, 80vw" width="480" height="600" fetchpriority="high" alt={T.ogAlt} />
+            <img class="ceo-gian" src="/portfolio/gian-320.webp" alt="" width="320" height="254" />
+            <span class="ceo-scan" aria-hidden="true"></span>
+          </div>
+          <span class="ceo-badge" aria-hidden="true"><i></i>{T.badge}</span>
+        </div>
+
+        <div class="ceo-id">
+          <span class="ceo-rule" aria-hidden="true"></span>
+          <p class="ceo-kicker">{T.kicker}</p>
+          <h1 id="ceo-name" class="ceo-name" aria-label={brand.founder}>
+            {lines.map((l) => <span class="ceo-line">{l.split('').map((ch) => <span class="ceo-ch" data-final={ch} style={`--i:${i++}`}>{ch}</span>)}</span>)}
+          </h1>
+          <p class="ceo-role">{T.role}</p>
+          <p class="ceo-what">{T.what[0]}<a href={to(lang, '/servicios#nfc')}>{T.what[1]}</a>{T.what[2]}<a href={to(lang, '/servicios#web')}>{T.what[3]}</a>{T.what[4]}<a href={to(lang, '/servicios#automatizaciones')}>{T.what[5]}</a>{T.what[6]}</p>
+          <a class="ceo-phone" href={`tel:${phone}`} aria-label={T.call}>
+            <span class="ceo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg></span>
+            <span data-decode>{phoneLabel}</span>
+          </a>
+          <a class="ceo-site" href={to(lang, '/')}>
+            <span class="ceo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></span>
+            <span>gianhx.com</span>
+          </a>
+        </div>
+      </section>
+
+      <nav class="ceo-actions" aria-label={T.actions}>
+        <a class="ceo-act ceo-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" style="--n:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>{T.wa}</span></a>
+        <a class="ceo-act ceo-save" href={vcf} data-android-contact={androidContact} data-ceo-save style="--n:1">
+          <span class="ceo-save-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="a"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><svg viewBox="0 0 24 24" class="b"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></svg></span>
+          <span>{T.save}</span>
+        </a>
+        <a class="ceo-act ceo-call" href={`tel:${phone}`} style="--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span>{T.callBtn}</span></a>
+        <a class="ceo-act ceo-mail" href={`mailto:${email}`} style="--n:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3z"/><path class="flap" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 6 9 7 9-7"/></svg><span>{T.mail}</span></a>
+        <button type="button" class="ceo-act ceo-share" data-ceo-share data-url={canonical} data-title={brand.founder} style="--n:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>{T.share}</span></button>
+        <a class="ceo-act ceo-qr" href="#tarjeta" style="--n:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm-3 3h3v2h-3zm5-6h3v3h-3zm0 6h3v2h-3z"/></svg><span>{T.myQr}</span></a>
+      </nav>
+
+      <!-- About, as terminal output that types itself in -->
+      <section class="ceo-term" data-ceo-reveal aria-labelledby="ceo-about">
+        <div class="ceo-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>gianluigi@gianhx</span></div>
+        <div class="ceo-term-body">
+          <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> whoami</p>
+          <h2 id="ceo-about" class="ceo-about-h">{T.aboutH}</h2>
+          <p class="ceo-about-p">{T.aboutP}</p>
+          {offer.length > 0 && (
+            <>
+              <p class="ceo-cmd" aria-hidden="true"><span>&gt;</span> {T.ls}</p>
+              <ul class="ceo-ls">{offer.map((o) => <li><a href={to(lang, '/servicios#catalogo')}>{o}</a></li>)}</ul>
+            </>
+          )}
+          <p class="ceo-cmd ceo-cursor" aria-hidden="true"><span>&gt;</span> </p>
+        </div>
+      </section>
+
+      <!-- Choose your pill: the same three paths as before -->
+      <section class="ceo-pills" data-ceo-reveal aria-labelledby="ceo-pills-h">
+        <h2 id="ceo-pills-h" class="ceo-h">{T.pillsH}</h2>
+        <div class="ceo-pill-row">
+          {paths.map((p, k) => (
+            <a class:list={['ceo-pill', p.pill]} href={p.href} style={`--k:${k}`}>
+              <span class="ceo-capsule" aria-hidden="true"><i></i></span>
+              <span class="ceo-pill-t">{p.title}</span>
+              <span class="ceo-pill-d">{p.detail}</span>
+              <span class="ceo-pill-a" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- The back of the printed card, live -->
+      <section class="ceo-card" id="tarjeta" data-ceo-reveal aria-labelledby="ceo-card-name">
+        <canvas class="ceo-rain-card" data-rain="card" aria-hidden="true"></canvas>
+        <span class="ceo-dots lime" aria-hidden="true"></span>
+        <span class="ceo-dots violet" aria-hidden="true"></span>
+        <div class="ceo-qr-tile">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-qz} ${-qz} ${box} ${box}`} width="1024" height="1024" shape-rendering="crispEdges" role="img" aria-label={`${T.qrAria} ${canonical}`} data-ceo-qr>
+            <title>{`${brand.founder} · GIANHX`}</title>
+            <rect x={-qz} y={-qz} width={box} height={box} fill="#ffffff" />
+            <path d={qr.path} fill="#000000" />
+          </svg>
+        </div>
+        <div class="ceo-card-id">
+          <span class="ceo-rule" aria-hidden="true"></span>
+          <div>
+            <h2 id="ceo-card-name" class="ceo-card-name"><span>Gianluigi</span><span>Hernández</span></h2>
+            <p class="ceo-card-role">{T.ceo}</p>
+            <p class="ceo-card-line lime"><span aria-hidden="true">●</span>{phoneLabel}</p>
+            <p class="ceo-card-line"><span aria-hidden="true">●</span>gianhx.com</p>
+          </div>
+        </div>
+        <div class="ceo-card-actions">
+          <button type="button" class="ceo-act ceo-dl" data-ceo-download="qr-gianluigi-hernandez-gianhx.svg">{T.dl} <span aria-hidden="true">↓</span></button>
+          <a class="ceo-act ceo-save-alt" href={vcf} data-android-contact={androidContact}>{T.save}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ceo-foot">
+      <button type="button" class="ceo-peek" data-ceo-peek aria-label={T.peek}>
+        <img src="/portfolio/gian-320.webp" alt="" width="320" height="254" loading="lazy" />
+      </button>
+      <p class="ceo-bubble" data-ceo-bubble role="status">{T.bubble}<a href={vcf} data-android-contact={androidContact}>{T.bubbleLink}</a></p>
+      <p class="ceo-foot-line"><a href={`mailto:${email}`}>{email}</a><a href={`tel:${phone}`}>{phoneLabel}</a></p>
+      <p class="ceo-foot-line small">{T.foot1}<a href={to(lang, '/')}>GIANHX</a>{T.foot2}</p>
+    </footer>
+    <div class="ceo-toast" role="status" aria-live="polite" data-ceo-toast></div>
+    <script is:inline>if(/Android/i.test(navigator.userAgent))document.querySelectorAll('[data-android-contact]').forEach(function(a){a.href=a.dataset.androidContact});</script>
+  </div>
+</SiteLayout>

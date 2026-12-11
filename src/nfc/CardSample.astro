@@ -1,27 +1,34 @@
+---
+// The live preview of the NFC card on the request form (both languages).
+const { lang = 'es' } = Astro.props;
+const T = lang === 'en'
+  ? { front: 'Front', logo: 'Chosen logo', name: 'Your name', role: 'Your profession or brand', back: 'Back', connect: "Let's connect", c1: 'Your phone or social media', c2: 'Your email or website', href: '/en/profiles', qrAria: 'Open the sample QR destination', qrAlt: 'Sample QR leading to the profile examples', qr: 'Sample QR' }
+  : { front: 'Frente', logo: 'Logo elegido', name: 'Tu nombre', role: 'Tu profesión o marca', back: 'Reverso', connect: 'Conectemos', c1: 'Tu teléfono o red', c2: 'Tu correo o sitio web', href: '/perfiles', qrAria: 'Abrir el destino del QR de muestra', qrAlt: 'QR de muestra hacia el catálogo de perfiles', qr: 'QR de muestra' };
+---
 <div class="card-sample" data-card-sample data-finish="Negra">
   <figure>
-    <figcaption>Frente</figcaption>
+    <figcaption>{T.front}</figcaption>
     <div class="physical-card card-front">
       <span class="sample-logo" data-sample-logo-text>LOGO</span>
-      <img data-sample-logo alt="Logo elegido" hidden width="58" height="30" />
+      <img data-sample-logo alt={T.logo} hidden width="58" height="30" />
       <div class="card-name">
-        <strong data-sample-name>Tu nombre</strong>
-        <span data-sample-role>Tu profesión o marca</span>
+        <strong data-sample-name>{T.name}</strong>
+        <span data-sample-role>{T.role}</span>
       </div>
       <span class="card-nfc" aria-hidden="true">NFC</span>
     </div>
   </figure>
   <figure>
-    <figcaption>Reverso</figcaption>
+    <figcaption>{T.back}</figcaption>
     <div class="physical-card card-back">
       <div class="sample-data">
-        <strong>Conectemos</strong>
-        <span data-sample-contact>Tu teléfono o red</span>
-        <span data-sample-contact>Tu correo o sitio web</span>
+        <strong>{T.connect}</strong>
+        <span data-sample-contact>{T.c1}</span>
+        <span data-sample-contact>{T.c2}</span>
       </div>
-      <a href="/perfiles" class="sample-code" aria-label="Abrir el destino del QR de muestra" target="_blank" rel="noopener noreferrer">
-        <img src="/portfolio/nfc-qr-muestra.png" alt="QR de muestra hacia el catálogo de perfiles" width="198" height="198" />
-        <span>QR de muestra</span>
+      <a href={T.href} class="sample-code" aria-label={T.qrAria} target="_blank" rel="noopener noreferrer">
+        <img src="/portfolio/nfc-qr-muestra.png" alt={T.qrAlt} width="198" height="198" />
+        <span>{T.qr}</span>
       </a>
     </div>
   </figure>

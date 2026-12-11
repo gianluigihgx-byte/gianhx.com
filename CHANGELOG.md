@@ -110,3 +110,10 @@
 ## GIANHX — Production V1.20
 
 - Perfil de Gianluigi: se quitó el precio del "Sobre mí". El perfil no muestra precios de ningún servicio; los precios viven solo en `/servicios`.
+
+## GIANHX — Production V1.21
+
+- Sitio en inglés completo, equivalente al español. Inicio `/en`, Servicios `/en/services`, Proyectos `/en/projects`, Perfiles `/en/profiles`, Sobre mí `/en/about`, Contacto `/en/contact`, Pedir tarjeta `/en/request-profile`, Gian `/en/gian` y el perfil del fundador `/en/p/gianluigi-hernandez` (con tarjeta de contacto en inglés). Todas las direcciones en español siguen iguales; los perfiles de clientes no cambian.
+- Selector ES/EN en el menú, en el pie de página y en el perfil del fundador, más enlaces `hreflang` para Google. La guía de Gian responde en el idioma de la página.
+- Una sola plantilla por página para los dos idiomas (`src/views/`), para que cada cambio futuro quede sincronizado. Los servicios y proyectos del CMS se traducen en `src/i18n/content-en.ts`, sin tocar el CMS. Los formularios en inglés envían los mismos valores al mismo formulario de Wix.
+- Nueva regla en `AGENTS.md`: cada versión del sitio y del perfil se hace en español e inglés, y cada actualización se respalda en GitHub.

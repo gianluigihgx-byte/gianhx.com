@@ -1,17 +1,26 @@
-<aside class="chat-window" id="ghx-chat" role="dialog" aria-modal="false" aria-label="Gian, guía del portafolio" hidden>
-  <div class="chat-head"><strong><img src="/portfolio/gian-96.webp" width="30" height="30" alt=""/> Gian <span class="pill live" id="gian-mode">guía interactiva</span></strong><button type="button" id="chat-close" aria-label="Cerrar a Gian">×</button></div>
-  <div class="chat-body" id="chat-messages" role="log" aria-live="polite"><div class="bubble">¡Hey! Soy Gian. 🐈 ¿Qué quieres construir?</div></div>
-  <div class="chat-choices" aria-label="Opciones de la guía">
-    <button data-intent="web">Necesito una web</button><button data-intent="nfc">Perfiles y NFC</button>
-    <button data-intent="bot">Automatizaciones</button><button data-intent="work">Ver proyectos</button>
-    <button data-intent="brief">Cotizar</button><button data-intent="meeting">Pedir reunión</button>
+---
+// Gian, the portfolio guide (chat bubble). Copy in the page's language; the logic is in
+// scripts/portfolio.ts, which reads <html lang> for its own replies.
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const T = en
+  ? { dialog: 'Gian, portfolio guide', mode: 'interactive guide', close: 'Close Gian', hello: "Hey! I'm Gian. 🐈 What do you want to build?", options: 'Guide options', web: 'I need a website', nfc: 'Profiles and NFC', bot: 'Automations', work: 'See projects', brief: 'Get a quote', meeting: 'Book a meeting', idea: 'Your idea', go: 'Continue', back: 'Back to the guide', ai: 'Ask a question with AI', note: 'Guided tour with prepared answers. Pick a topic or prepare your request.', launch: 'Talk to Gian' }
+  : { dialog: 'Gian, guía del portafolio', mode: 'guía interactiva', close: 'Cerrar a Gian', hello: '¡Hey! Soy Gian. 🐈 ¿Qué quieres construir?', options: 'Opciones de la guía', web: 'Necesito una web', nfc: 'Perfiles y NFC', bot: 'Automatizaciones', work: 'Ver proyectos', brief: 'Cotizar', meeting: 'Pedir reunión', idea: 'Tu idea', go: 'Continuar', back: 'Volver a la guía', ai: 'Hacer una pregunta con IA', note: 'Recorrido guiado con respuestas preparadas. Elige un tema o prepara tu solicitud.', launch: 'Hablar con Gian' };
+---
+<aside class="chat-window" id="ghx-chat" role="dialog" aria-modal="false" aria-label={T.dialog} hidden>
+  <div class="chat-head"><strong><img src="/portfolio/gian-96.webp" width="30" height="30" alt=""/> Gian <span class="pill live" id="gian-mode">{T.mode}</span></strong><button type="button" id="chat-close" aria-label={T.close}>×</button></div>
+  <div class="chat-body" id="chat-messages" role="log" aria-live="polite"><div class="bubble">{T.hello}</div></div>
+  <div class="chat-choices" aria-label={T.options}>
+    <button data-intent="web">{T.web}</button><button data-intent="nfc">{T.nfc}</button>
+    <button data-intent="bot">{T.bot}</button><button data-intent="work">{T.work}</button>
+    <button data-intent="brief">{T.brief}</button><button data-intent="meeting">{T.meeting}</button>
   </div>
   <form class="gian-input" id="gian-input" hidden>
-    <label for="gian-text" id="gian-label">Tu idea</label>
-    <div><textarea id="gian-text" maxlength="700" rows="2" required></textarea><button class="mini-link" type="submit">Continuar</button></div>
-    <button id="gian-cancel" type="button">Volver a la guía</button>
+    <label for="gian-text" id="gian-label">{T.idea}</label>
+    <div><textarea id="gian-text" maxlength="700" rows="2" required></textarea><button class="mini-link" type="submit">{T.go}</button></div>
+    <button id="gian-cancel" type="button">{T.back}</button>
   </form>
-  <button id="gian-ai" type="button" class="mini-link" hidden>Hacer una pregunta con IA</button>
-  <p class="chat-note" id="gian-note">Recorrido guiado con respuestas preparadas. Elige un tema o prepara tu solicitud.</p>
+  <button id="gian-ai" type="button" class="mini-link" hidden>{T.ai}</button>
+  <p class="chat-note" id="gian-note">{T.note}</p>
 </aside>
-<button class="chat-launch" type="button" id="chat-launch" aria-controls="ghx-chat" aria-expanded="false" aria-label="Hablar con Gian"><img src="/portfolio/gian-96.webp" width="68" height="54" alt=""/><span class="online"></span></button>
+<button class="chat-launch" type="button" id="chat-launch" aria-controls="ghx-chat" aria-expanded="false" aria-label={T.launch}><img src="/portfolio/gian-96.webp" width="68" height="54" alt=""/><span class="online"></span></button>

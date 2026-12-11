@@ -1,0 +1,443 @@
+---
+// Solicitar perfil / Request a profile — the NFC intake, one template for both languages (src/i18n).
+import Portfolio from '../layouts/Portfolio.astro';
+import { plans, finishes, palettes, primarySocials, extraChannels, maintenanceOptions } from '../nfc/intake';
+import { whatsapp } from '../portfolio/contact';
+import CardSample from '../nfc/CardSample.astro';
+import { imageTypes, documentTypes } from '../nfc/attachment-rules';
+
+import type { Lang } from '../i18n';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const en = lang === 'en';
+const types = Object.entries(plans);
+// English labels for the options; the values sent to the Wix form stay as they are.
+const PLAN_EN: Record<string, { name: string; description: string }> = {
+  'Estándar': { name: 'Standard', description: 'Share who you are and how to reach you from a single profile.' },
+  Plus: { name: 'Plus', description: 'Highlight your services and one main action for your clients.' },
+  Personalizado: { name: 'Custom', description: 'Build a profile with the sections and materials your brand needs.' },
+};
+const CHANNEL_EN: Record<string, string> = { 'Teléfono': 'Phone', Correo: 'Email', 'Sitio web': 'Website', 'Catálogo': 'Catalog', Otro: 'Other' };
+const MAINT_EN: Record<string, string> = { 'Sí, me interesa': "Yes, I'm interested", 'Por ahora no': 'Not for now', 'Quiero más información': 'I want more information' };
+const FINISH_EN: Record<string, string> = { Negra: 'Black base', Blanca: 'White base' };
+const PALETTE_EN: Record<string, string> = { 'Negro Ónix': 'Onyx Black', 'Verde Esmeralda': 'Emerald Green', 'Azul Medianoche': 'Midnight Blue', 'Terracota Atelier': 'Atelier Terracotta', 'Champagne Dorado': 'Golden Champagne', 'Borgoña Reserva': 'Reserve Burgundy', 'Violeta Amatista': 'Amethyst Violet', 'Azul Pacífico': 'Pacific Blue', 'Salmón Coral': 'Coral Salmon', 'Oliva Botánico': 'Botanical Olive', 'Rosa Cuarzo': 'Rose Quartz', 'Menta Glaciar': 'Glacier Mint' };
+const T = en ? {
+  title: 'NFC Identity · Digital profile and card | GIANHX', description: 'Choose your profile type, share your details and set the style of your NFC card.',
+  eyebrow: 'DIGITAL PROFILES · NFC CARDS', h1a: 'Your ', h1b: 'NFC Identity.', lead: 'Share your details, social media and services with one tap. Design your NFC card and the digital profile that goes with it.',
+  type: 'Profile type', infoAria: 'Profile information', info: 'Your information', first: 'First name', last: 'Last name', occupation: 'What do you do?', bio: 'Tell us a little about yourself', bioPh: 'What you do and what you would like people to know about you.',
+  reply: 'Email to reply to you', replyNote: 'We use it to follow up on your request. If you want it published, add it under contact and social media.',
+  socials: 'Social media and contact', socialsHint: 'Standard includes up to 5 social links or contact details in total.', linkPh: 'Link or @username', addContact: 'Add another link or contact', kind: 'Type', value: 'Detail or link', removeAria: 'Remove this contact', remove: 'Remove',
+  highlight: 'What you want to highlight', services: 'Services or specialties', action: 'Main action', actionPh: 'E.g. Book a consultation',
+  custom: 'Your custom project', brief: 'What do you need to include?', briefPh: 'Tell us who the profile is for and which sections or features you need.', maint: 'Would you like us to keep your profile updated?', select: 'Select an option',
+  more: 'Need something else?', moreP: 'Tell me on WhatsApp what you would like to add to your profile.',
+  design: 'Design of your NFC Identity', designHint: 'Choose the physical color of your card and the palette of your digital profile.', card: 'NFC card', customCard: 'I want a custom card', palette: 'Digital profile palette',
+  files: 'Attach your files', filesHint: 'Optional. Up to 5 MB per file and 10 MB in total.', photo: 'Personal photo', logo: 'Your company logo', imgTypes: 'JPG, PNG or WebP',
+  materials: 'Catalog, CV and other materials', materialsL: 'Materials for your profile', docTypes: 'Up to 3 files. PDF, JPG, PNG or WebP.',
+  submit: 'Send request', privacy: 'We will use your details to review your request and contact you.', noscript: 'Turn on JavaScript to add social links and see the questions for each profile type.',
+} : {
+  title: 'Identidad NFC · Perfil digital y tarjeta | GIANHX', description: 'Elige tu tipo de perfil, comparte tus datos y define el estilo de tu tarjeta NFC.',
+  eyebrow: 'PERFILES DIGITALES · TARJETAS NFC', h1a: 'Tu ', h1b: 'Identidad NFC.', lead: 'Comparte tus datos, redes y servicios con un toque. Diseña tu tarjeta NFC y el perfil digital que la acompaña.',
+  type: 'Tipo de perfil', infoAria: 'Información del perfil', info: 'Tu información', first: 'Nombre', last: 'Apellido', occupation: '¿A qué te dedicas?', bio: 'Cuéntanos un poco de ti', bioPh: 'Qué haces y qué te gustaría que las personas sepan de ti.',
+  reply: 'Correo para responderte', replyNote: 'Lo usamos para dar seguimiento a tu solicitud. Si quieres publicarlo, añádelo en contacto y redes.',
+  socials: 'Redes sociales y contacto', socialsHint: 'Estándar incluye hasta 5 redes o datos de contacto en total.', linkPh: 'Enlace o @usuario', addContact: 'Añadir otro enlace o contacto', kind: 'Tipo', value: 'Dato o enlace', removeAria: 'Quitar este contacto', remove: 'Quitar',
+  highlight: 'Qué quieres destacar', services: 'Servicios o especialidades', action: 'Acción principal', actionPh: 'Ej. Reservar una consulta',
+  custom: 'Tu proyecto personalizado', brief: '¿Qué necesitas incluir?', briefPh: 'Cuéntanos para quién es el perfil y qué secciones o funciones necesitas.', maint: '¿Te interesa que mantengamos tu perfil actualizado?', select: 'Selecciona una opción',
+  more: '¿Necesitas algo más?', moreP: 'Cuéntame por WhatsApp qué te gustaría agregar a tu perfil.',
+  design: 'Diseño de tu Identidad NFC', designHint: 'Elige el color físico de tu tarjeta y la paleta de tu perfil digital.', card: 'Tarjeta NFC', customCard: 'Quiero una tarjeta personalizada', palette: 'Paleta del perfil digital',
+  files: 'Adjunta tus archivos', filesHint: 'Opcionales. Hasta 5 MB por archivo y 10 MB en total.', photo: 'Fotografía personal', logo: 'Logo de tu empresa', imgTypes: 'JPG, PNG o WebP',
+  materials: 'Catálogo, CV y otros materiales', materialsL: 'Materiales para tu perfil', docTypes: 'Hasta 3 archivos. PDF, JPG, PNG o WebP.',
+  submit: 'Enviar solicitud', privacy: 'Usaremos tus datos para revisar la solicitud y contactarte.', noscript: 'Activa JavaScript para añadir redes y ver las preguntas de cada tipo de perfil.',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+  <section class="intake wrap">
+    <header class="intake-heading">
+      <p class="eyebrow">{T.eyebrow}</p>
+      <h1>{T.h1a}<span class="lime">{T.h1b}</span></h1>
+      <p>{T.lead}</p>
+    </header>
+
+    <form class="intake-form" data-lang={lang} action="/api/solicitud-nfc" method="post" enctype="multipart/form-data" id="nfc-intake">
+      <fieldset class="intake-section">
+        <legend>{T.type}</legend>
+        <div class="type-grid">
+          {types.map(([name, plan], index) => (
+            <label class="choice type-choice">
+              <input type="radio" name="plan" value={name} checked={index === 0} required />
+              <span><strong>{en ? PLAN_EN[name]?.name ?? name : name}</strong><small>{en ? PLAN_EN[name]?.description ?? plan.description : plan.description}</small></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <section class="form-stage" aria-label={T.infoAria}>
+          <fieldset class="intake-section">
+            <legend>{T.info}</legend>
+            <div class="field-grid">
+              <label>{T.first} <input name="firstName" autocomplete="given-name" required maxlength="60" /></label>
+              <label>{T.last} <input name="lastName" autocomplete="family-name" required maxlength="60" /></label>
+              <label>{T.occupation} <input name="occupation" autocomplete="organization-title" required maxlength="120" /></label>
+              <label class="full">{T.bio} <textarea name="bio" rows="3" required maxlength="600" placeholder={T.bioPh}></textarea></label>
+              <label class="full">{T.reply} <input name="replyEmail" type="email" autocomplete="email" required maxlength="254" />
+                <small>{T.replyNote}</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="intake-section" id="nfc-contacts">
+            <legend>{T.socials}</legend>
+            <p class="hint" id="nfc-contact-hint">{T.socialsHint}</p>
+            <div class="field-grid primary-socials">
+              {primarySocials.map(({ key, name }) => (
+                <label>{name}
+                  <input name={key} data-social maxlength="250" placeholder={T.linkPh} autocomplete="off" />
+                </label>
+              ))}
+            </div>
+            <div data-contact-rows></div>
+            <button class="text-link" type="button" data-add-contact>{T.addContact}</button>
+            <template data-contact-template>
+              <div class="contact-row">
+                <label><span>{T.kind}</span>
+                  <select name="channel" required>
+                    {extraChannels.map(channel => <option value={channel}>{en ? CHANNEL_EN[channel] ?? channel : channel}</option>)}
+                  </select>
+                </label>
+                <label><span>{T.value}</span><input name="contactValue" maxlength="250" /></label>
+                <button type="button" class="remove-contact" aria-label={T.removeAria}>{T.remove}</button>
+              </div>
+            </template>
+          </fieldset>
+
+          <fieldset class="intake-section" data-plan-details="Plus" hidden disabled>
+            <legend>{T.highlight}</legend>
+            <div class="field-grid">
+              <label>{T.services} <textarea name="services" rows="3" maxlength="400"></textarea></label>
+              <label>{T.action} <input name="primaryAction" maxlength="120" placeholder={T.actionPh} /></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="intake-section" data-plan-details="Personalizado" hidden disabled>
+            <legend>{T.custom}</legend>
+            <div class="field-grid">
+              <label class="full">{T.brief} <textarea name="brief" rows="4" maxlength="1000" placeholder={T.briefPh}></textarea></label>
+              <label class="full">{T.maint}
+                <select name="maintenance">
+                  <option value="">{T.select}</option>
+                  {maintenanceOptions.map(option => <option value={option}>{en ? MAINT_EN[option] ?? option : option}</option>)}
+                </select>
+              </label>
+            </div>
+            <aside class="direct-contact">
+              <div><strong>{T.more}</strong><p>{T.moreP}</p></div>
+              <a class="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp · +503 6221 7476</a>
+            </aside>
+          </fieldset>
+      </section>
+
+      <section class="form-stage design-stage" aria-labelledby="design-heading">
+        <header class="design-heading">
+          <h2 id="design-heading">{T.design}</h2>
+          <p class="hint">{T.designHint}</p>
+        </header>
+
+        <fieldset class="intake-section design-card">
+          <legend>{T.card}</legend>
+          <div class="finish-grid">
+            {finishes.map((finish, index) => (
+              <label class="choice finish-choice">
+                <input type="radio" name="finish" value={finish} checked={index === 0} required />
+                <span class:list={['finish-chip', { white: finish === 'Blanca' }]} aria-hidden="true"></span>
+                {en ? FINISH_EN[finish] ?? finish : `Base ${finish.toLowerCase()}`}
+              </label>
+            ))}
+          </div>
+          <CardSample lang={lang}/>
+          <label class="choice custom-choice">
+            <input name="customCard" type="checkbox" value="yes" />
+            {T.customCard}
+          </label>
+        </fieldset>
+
+        <fieldset class="intake-section">
+          <legend>{T.palette}</legend>
+          <div class="palette-grid">
+            {palettes.map(({ name, colors }, index) => (
+              <label class="choice palette-choice">
+                <span class="swatches" aria-hidden="true">
+                  {colors.map(color => <span style={{ backgroundColor: color }}></span>)}
+                </span>
+                <span class="finish-label"><input type="radio" name="palette" value={name} checked={index === 0} required />{en ? PALETTE_EN[name] ?? name : name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </section>
+
+      <fieldset class="intake-section intake-attachments">
+        <legend>{T.files}</legend>
+        <p class="hint">{T.filesHint}</p>
+        <div class="field-grid">
+          <label>{T.photo}
+            <input name="photoFile" type="file" accept={imageTypes.join(',')} />
+            <small>{T.imgTypes}</small>
+          </label>
+          <label>{T.logo}
+            <input name="logoFile" type="file" accept={imageTypes.join(',')} />
+            <small>{T.imgTypes}</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="intake-section intake-materials" data-plan-details="Personalizado" hidden disabled>
+        <legend>{T.materials}</legend>
+        <div class="field-grid">
+          <label class="full">{T.materialsL}
+            <input name="documents" type="file" accept={documentTypes.join(',')} multiple />
+            <small>{T.docTypes}</small>
+          </label>
+        </div>
+      </fieldset>
+
+      <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="intake-submit">
+        <button type="submit" class="button primary">{T.submit}</button>
+        <p class="hint">{T.privacy}</p>
+      </div>
+      <p class="submit-status" role="status" tabindex="-1" hidden></p>
+      <noscript><p>{T.noscript}</p></noscript>
+    </form>
+  </section>
+</Portfolio>
+
+<script>
+  import { plans, urlChannels } from '../nfc/intake';
+  import { maxAttachmentBytes, maxCombinedBytes, maxDocuments } from '../nfc/attachment-rules';
+  // Messages follow the page's language (the form carries data-lang); submitted values never change.
+  const EN = document.querySelector<HTMLElement>('#nfc-intake')?.dataset.lang === 'en';
+  const at = (es: string, en: string) => (EN ? en : es);
+
+  const form = document.querySelector<HTMLFormElement>('#nfc-intake')!;
+  const rows = form.querySelector<HTMLElement>('[data-contact-rows]')!;
+  const template = form.querySelector<HTMLTemplateElement>('[data-contact-template]')!;
+  const add = form.querySelector<HTMLButtonElement>('[data-add-contact]')!;
+  const hint = form.querySelector<HTMLElement>('#nfc-contact-hint')!;
+  const status = form.querySelector<HTMLElement>('.submit-status')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const sections = form.querySelectorAll<HTMLFieldSetElement>('[data-plan-details]');
+
+  const sample = form.querySelector<HTMLElement>('[data-card-sample]')!;
+  const sampleLogo = sample.querySelector<HTMLImageElement>('[data-sample-logo]')!;
+  const sampleLogoText = sample.querySelector<HTMLElement>('[data-sample-logo-text]')!;
+  const logoInput = form.querySelector<HTMLInputElement>('input[name="logoFile"]')!;
+  let logoPreviewUrl: string | undefined;
+
+  function selectedPlan() {
+    return form.querySelector<HTMLInputElement>('input[name="plan"]:checked')!.value as keyof typeof plans;
+  }
+
+  function publicContacts() {
+    const contacts = form.querySelectorAll<HTMLInputElement>('[data-social], input[name="contactValue"]');
+    return [...contacts].filter(input => !input.disabled).map(input => input.value.trim()).filter(Boolean);
+  }
+
+  function syncPreview() {
+    const read = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!.value.trim();
+    const firstName = read('firstName');
+    const lastName = read('lastName');
+    sample.dataset.finish = form.querySelector<HTMLInputElement>('input[name="finish"]:checked')!.value;
+    sample.querySelector('[data-sample-name]')!.textContent = [firstName, lastName].filter(Boolean).join(' ') || at('Tu nombre', 'Your name');
+    sample.querySelector('[data-sample-role]')!.textContent = read('occupation') || at('Tu profesión o marca', 'Your profession or brand');
+    sampleLogoText.textContent = [firstName, lastName].map(word => Array.from(word)[0] ?? '').join('').toLocaleUpperCase('es') || 'LOGO';
+    const contacts = publicContacts();
+    sample.querySelectorAll('[data-sample-contact]').forEach((line, i) => {
+      line.textContent = contacts[i] || (i === 0 ? at('Tu teléfono o red', 'Your phone or social media') : at('Tu correo o sitio web', 'Your email or website'));
+    });
+  }
+
+  function syncLogo() {
+    if (logoPreviewUrl) URL.revokeObjectURL(logoPreviewUrl);
+    logoPreviewUrl = undefined;
+    const logo = logoInput.files?.[0];
+    if (logo && logo.size <= maxAttachmentBytes && ['image/jpeg', 'image/png', 'image/webp'].includes(logo.type)) {
+      logoPreviewUrl = URL.createObjectURL(logo);
+      sampleLogo.src = logoPreviewUrl;
+    } else {
+      sampleLogo.removeAttribute('src');
+    }
+    sampleLogo.hidden = !logoPreviewUrl;
+    sampleLogoText.hidden = Boolean(logoPreviewUrl);
+  }
+
+  function syncPlan() {
+    const plan = selectedPlan();
+    const { limit } = plans[plan];
+    for (const section of sections) {
+      section.hidden = section.dataset.planDetails !== plan;
+      section.disabled = section.hidden;
+    }
+    [...rows.children].forEach((row, index) => {
+      const contactRow = row as HTMLElement;
+      contactRow.hidden = index >= limit;
+      for (const control of contactRow.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input, select, button')) {
+        control.disabled = contactRow.hidden;
+      }
+    });
+    const count = publicContacts().length;
+    add.disabled = rows.children.length >= limit || count >= limit;
+    hint.textContent = plan === 'Estándar' || count >= limit
+      ? (EN ? `${count} of ${limit} social links or contact details.${count > limit ? ' Remove the ones over the limit.' : ''}` : `${count} de ${limit} redes o datos de contacto.${count > limit ? ' Quita los que exceden el límite.' : ''}`)
+      : at('Agrega las redes y los datos de contacto que deseas publicar.', 'Add the social links and contact details you want to publish.');
+    syncPreview();
+  }
+
+  add.addEventListener('click', () => {
+    const row = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const select = row.querySelector<HTMLSelectElement>('select')!;
+    const input = row.querySelector<HTMLInputElement>('input')!;
+    const remove = row.querySelector<HTMLButtonElement>('button')!;
+    const updateInput = () => {
+      const phone = select.value === 'WhatsApp' || select.value === 'Teléfono';
+      input.type = phone ? 'tel' : select.value === 'Correo' ? 'email' : urlChannels.some(channel => channel === select.value) ? 'url' : 'text';
+      input.placeholder = phone ? '+503 7000 0000' : select.value === 'Correo' ? at('hola@ejemplo.com', 'hello@example.com') : at('https:// o @usuario', 'https:// or @username');
+    };
+    select.addEventListener('change', updateInput);
+    remove.addEventListener('click', () => {
+      row.remove();
+      syncPlan();
+      add.focus();
+    });
+    rows.append(row);
+    updateInput();
+    syncPlan();
+    select.focus();
+  });
+
+  form.addEventListener('input', syncPlan);
+  form.addEventListener('change', syncPlan);
+  logoInput.addEventListener('change', syncLogo);
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    submit.textContent = at('Enviando…', 'Sending…');
+    status.hidden = true;
+
+    try {
+      const { limit } = plans[selectedPlan()];
+      if (publicContacts().length > limit) throw new Error(EN ? `You can include up to ${limit} social links or contact details.` : `Puedes incluir hasta ${limit} redes o datos de contacto.`);
+      const payload = new FormData(form);
+      const documents = payload.getAll('documents').filter(value => value instanceof File && value.size);
+      const files = [...payload.values()].filter(value => value instanceof File && value.size);
+      if (documents.length > maxDocuments) throw new Error(at('Puedes adjuntar hasta tres materiales.', 'You can attach up to three materials.'));
+      if (files.some(file => file.size > maxAttachmentBytes)) throw new Error(at('Cada archivo puede pesar hasta 5 MB.', 'Each file can be up to 5 MB.'));
+      if (files.reduce((total, file) => total + file.size, 0) > maxCombinedBytes) {
+        throw new Error(at('Los archivos pueden sumar hasta 10 MB.', 'Files can add up to 10 MB in total.'));
+      }
+      if (files.length) submit.textContent = at('Subiendo archivos…', 'Uploading files…');
+      // A named form input can shadow the form.action property.
+      const endpoint = form.getAttribute('action');
+      if (!endpoint) throw new Error(at('El formulario no tiene una dirección de envío.', 'The form has no address to send to.'));
+      const response = await fetch(endpoint, { method: 'POST', body: payload });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        throw new Error(result?.message || (response.status === 413
+          ? at('Los archivos superan el tamaño permitido.', 'The files are over the allowed size.')
+          : at('No pudimos confirmar el envío. Tus datos siguen en el formulario. Inténtalo de nuevo.', 'We could not confirm it was sent. Your details are still in the form. Please try again.')));
+      }
+      form.reset();
+      rows.replaceChildren();
+      syncLogo();
+      syncPlan();
+      status.textContent = at('Recibimos tu solicitud. Te contactaremos al correo que compartiste.', 'We received your request. We will contact you at the email you shared.');
+      status.dataset.state = 'success';
+    } catch (error) {
+      status.textContent = error instanceof Error && error.name === 'Error'
+        ? error.message
+        : at('No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.', 'We could not send your request. Check your connection and try again.');
+      status.dataset.state = 'error';
+    } finally {
+      status.hidden = false;
+      status.focus();
+      submit.disabled = false;
+      submit.textContent = at('Enviar solicitud', 'Send request');
+    }
+  });
+  syncPlan();
+</script>
+
+<style>
+  .intake { padding-block: clamp(56px, 9vw, 116px); }
+  .intake-heading { margin-bottom: 38px; max-width: 740px; }
+  .intake-heading h1 { font-size: clamp(38px, 7vw, 78px); line-height: 1.04; margin: 13px 0 16px; }
+  .intake-heading > p:last-child { max-width: 560px; color: #aab9b0; line-height: 1.65; }
+  .intake-form { background: #0b100d; border: 1px solid #29362c; border-radius: 22px; padding: clamp(17px, 4vw, 44px); }
+  .intake-section { border: 0; min-inline-size: 0; margin: 0; padding: 0; }
+  .intake-section + .intake-section { margin-top: 30px; }
+  .intake-section legend { color: #e7eee9; font-size: 1.23rem; font-weight: 650; padding: 0; margin-bottom: 13px; }
+  .type-grid, .field-grid, .finish-grid, .palette-grid, .contact-row { display: grid; gap: 12px; }
+  .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-stage { margin-top: 32px; padding-top: 30px; border-top: 1px solid #29362c; }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-grid.primary-socials { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
+  .direct-contact {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px;
+    margin-top: 17px; padding: 15px; border: 1px solid #3c5a43; border-radius: 10px; background: #122017;
+  }
+  .direct-contact p { margin: 4px 0 0; color: #aab9b0; font-size: .87rem; }
+  .direct-contact .button { white-space: normal; }
+  .design-stage { border: 1px solid #34473a; border-radius: 16px; background: #101913; padding: clamp(14px, 3.5vw, 30px); }
+  .design-heading h2 { margin: 0 0 7px; font-size: clamp(1.55rem, 4vw, 2rem); line-height: 1.14; }
+  .design-heading { margin-bottom: 20px; }
+  .finish-grid { grid-template-columns: repeat(2, minmax(0, 180px)); }
+  .palette-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); }
+  .field-grid .full { grid-column: 1 / -1; }
+  .field-grid label, .contact-row label { display: grid; align-content: start; gap: 7px; color: #dbe6de; font-size: .9rem; }
+  .field-grid input, .field-grid select, .field-grid textarea, .contact-row input, .contact-row select {
+    width: 100%; min-width: 0; border: 1px solid #3b4a40; border-radius: 9px; background: #101914;
+    color: #f0f6f2; padding: 10px 12px; font: inherit; font-size: 1rem; color-scheme: dark;
+  }
+  .intake-attachments { margin-top: 30px; padding-top: 20px; border-top: 1px solid #29362c; }
+  .intake-attachments legend { float: left; width: 100%; }
+  .intake-attachments .hint { clear: both; }
+  .field-grid input[type="file"] { padding: 7px; color: #e7eee9; font-size: .9rem; }
+  .field-grid input[type="file"]::file-selector-button {
+    border: 1px solid #567052; border-radius: 6px; padding: 8px 10px;
+    margin-right: 8px; background: #1c3020; color: #c7f897; font: inherit; cursor: pointer;
+  }
+  .field-grid textarea { resize: vertical; }
+  .field-grid input::placeholder, .field-grid textarea::placeholder, .contact-row input::placeholder { color: #9aa99f; }
+  .intake-form :is(input, select, textarea, button):focus-visible { outline: 2px solid #b6f765; outline-offset: 3px; }
+  .choice { display: flex; border: 1px solid #35433a; border-radius: 12px; padding: 12px; cursor: pointer; background: #121c15; color: #edf5ee; }
+  .choice:has(input:checked) { border-color: #b6f765; background: #172619; }
+  .choice input { accent-color: #b6f765; margin: 0; flex: none; }
+  .type-choice { align-items: flex-start; gap: 9px; }
+  .type-choice input { margin-top: 4px; }
+  .type-choice strong { display: block; margin-bottom: 4px; }
+  .type-choice small, .hint, .field-grid small { display: block; color: #aab9b0; font-size: .85rem; line-height: 1.45; }
+  .hint { margin: 0 0 12px; }
+  .contact-row { grid-template-columns: minmax(102px, .75fr) minmax(0, 1.45fr) auto; align-items: end; margin-bottom: 12px; }
+  .contact-row[hidden] { display: none; }
+  [data-add-contact], .remove-contact { color: #b6f765; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; padding: 8px 0; }
+  [data-add-contact]:disabled { opacity: .5; cursor: default; }
+  .remove-contact { color: #dbe6de; padding: 10px 0; font-size: .83rem; }
+  .finish-choice, .custom-choice { align-items: center; gap: 8px; }
+  .finish-choice { font-size: .9rem; }
+  .finish-chip { width: 20px; height: 14px; flex: none; border: 1px solid #707b74; border-radius: 4px; background: #111; }
+  .finish-chip.white { background: #f3f4ee; }
+  .custom-choice { width: fit-content; margin: 20px auto 0; }
+  .palette-choice { flex-direction: column; gap: 9px; min-width: 0; padding: 9px; }
+  .finish-label { display: flex; align-items: center; gap: 6px; font-size: .82rem; overflow-wrap: anywhere; }
+  .swatches { display: flex; height: 22px; border-radius: 5px; overflow: hidden; }
+  .swatches span { flex: 1; }
+  .intake-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 19px; margin-top: 30px; padding-top: 22px; border-top: 1px solid #29362c; }
+  .intake-submit .hint { margin: 0; }
+  .submit-status { color: #e9f1eb; margin: 15px 0 0; padding: 13px 15px; border: 1px solid #5b7f54; border-radius: 10px; }
+  .submit-status[data-state="error"] { border-color: #b86c59; }
+  @media (max-width: 530px) {
+    .type-grid, .field-grid, .field-grid.primary-socials { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { padding: 9px; }
+    .contact-row { grid-template-columns: minmax(90px, 1fr) minmax(0, 1.45fr); gap: 5px 9px; }
+    .remove-contact { grid-column: 2; justify-self: end; padding: 3px 0 8px; }
+  }
+</style>

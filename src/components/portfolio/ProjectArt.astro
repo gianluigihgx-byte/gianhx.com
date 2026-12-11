@@ -1,8 +1,9 @@
 ---
 import { brand } from '../../portfolio/brand';
-const { slug } = Astro.props;
+const { slug, lang = 'es' } = Astro.props;
+const en = lang === 'en';
 ---
-{slug === 'guinea-ortopeda' ? <div class="project-art med"><img class="card-evidence" src="/portfolio/tarjeta-frente.webp" alt="Frente de la tarjeta NFC de Guinea Ortopeda" width="968" height="589" loading="lazy"/></div>
+{slug === 'guinea-ortopeda' ? <div class="project-art med"><img class="card-evidence" src="/portfolio/tarjeta-frente.webp" alt={en ? "Front of the Guinea Ortopeda NFC card" : "Frente de la tarjeta NFC de Guinea Ortopeda"} width="968" height="589" loading="lazy"/></div>
 : slug === 'ghx-perfil-demo' ? <div class="project-art lab"><img class="demo-gian" src="/portfolio/gian-320.webp" alt="Gian" width="320" height="254" loading="lazy"/></div>
 : slug === 'marvin-rivas' ? <div class="project-art web">
   <div class="mock-browser">
@@ -24,7 +25,7 @@ const { slug } = Astro.props;
     src="/portfolio/armonico-stand-card-960.webp"
     srcset="/portfolio/armonico-stand-card-480.webp 480w, /portfolio/armonico-stand-card-960.webp 960w"
     sizes="(max-width: 720px) 100vw, 40vw"
-    alt="Stand NFC de Armónico Restobar sobre una mesa"
+    alt={en ? "Armónico Restobar NFC stand on a table" : "Stand NFC de Armónico Restobar sobre una mesa"}
     width="960"
     height="640"
     loading="lazy"

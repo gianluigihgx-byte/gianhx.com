@@ -1,0 +1,80 @@
+---
+// Gian's demo profile page (both languages, src/i18n).
+import { brand } from '../portfolio/brand';
+import Portfolio from '../layouts/Portfolio.astro';
+import { to, type Lang } from '../i18n';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const T = lang === 'es' ? { eyebrow: "DEMO / PERFIL DIGITAL", h1a: "Una presentación personal", h1b: "que evoluciona contigo.", lead: "Este perfil demuestra cómo un enlace, una tarjeta NFC o un código QR pueden convertirse en una experiencia digital útil.", p: "Una tarjeta física puede abrir un perfil actualizado con tus servicios, datos, portafolio y contacto. El contenido cambia; la tarjeta sigue siendo la misma.", f1: "Una sola URL", f1d: "Tu información en un lugar.", f2: "Contenido flexible", f2d: "Actualiza sin reimprimir.", f3: "Contacto directo", f3d: "Menos pasos para conectar.", f4d: "Dos formas de acceder.", want: "Quiero un perfil como este", sub: "Comunicación · Diseño · Tecnología", title: undefined, description: undefined, h2a: "No es una tarjeta.", h2b: "Es el principio de una conexión.", note: `Perfil de demostración de ${brand.name} con mis datos profesionales de contacto.`, pill: "Perfil digital", talk: "Hablemos de tu idea", myProjects: "Ver mis proyectos", save: "Guardar contacto", copy: "Copiar enlace", services: "Servicios", projects: "Proyectos", mail: "Correo", footA: "DISEÑADO POR", footB: "DEMOSTRACIÓN INTERACTIVA" } : { eyebrow: "DEMO / DIGITAL PROFILE", h1a: "A personal introduction", h1b: "that grows with you.", lead: "This profile shows how a link, an NFC card or a QR code can become a useful digital experience.", p: "A physical card can open an up-to-date profile with your services, details, portfolio and contact information. The content changes; the card stays the same.", f1: "A single URL", f1d: "Your information in one place.", f2: "Flexible content", f2d: "Update without reprinting.", f3: "Direct contact", f3d: "Fewer steps to connect.", f4d: "Two ways in.", want: "I want a profile like this", sub: "Communication · Design · Technology", title: "Gian · Digital profile demo | GIANHX", description: "A demo of a GIANHX digital profile: one link, an NFC card or a QR code that opens a useful digital experience.", h2a: "It's not a card.", h2b: "It's the start of a connection.", note: `A ${brand.name} demo profile with my professional contact details.`, pill: "Digital profile", talk: "Let's talk about your idea", myProjects: "See my projects", save: "Save contact", copy: "Copy link", services: "Services", projects: "Projects", mail: "Email", footA: "DESIGNED BY", footB: "INTERACTIVE DEMO" };
+---
+<Portfolio title={T.title} description={T.description}>
+<div class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">{T.eyebrow}</div>
+    <h1>{T.h1a}<br/>
+      <span class="lime">{T.h1b}</span>
+    </h1>
+    <p>{T.lead}</p>
+  </div>
+</div>
+<section class="profile-wrap wrap">
+  <div class="profile-layout">
+    <div class="reveal">
+      <div class="eyebrow">GIANLUIGI HERNÁNDEZ / {brand.name}</div>
+      <h2 style="margin:20px 0">{T.h2a}<br/>{T.h2b}</h2>
+      <p class="muted">{T.p}</p>
+      <div class="feature-bits" style="grid-template-columns:repeat(2,1fr);margin:30px 0">
+        <div class="feature-bit">
+          <span class="num">01</span>
+          <strong>{T.f1}</strong>
+          <small>{T.f1d}</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">02</span>
+          <strong>{T.f2}</strong>
+          <small>{T.f2d}</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">03</span>
+          <strong>{T.f3}</strong>
+          <small>{T.f3d}</small>
+        </div>
+        <div class="feature-bit">
+          <span class="num">04</span>
+          <strong>NFC + QR</strong>
+          <small>{T.f4d}</small>
+        </div>
+      </div>
+      <p class="note">{T.note}</p>
+      <div style="margin-top:24px">
+        <a class="button primary" href={to(lang, '/contacto')}>{T.want} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="profile-display reveal">
+      <div class="profile-device">
+        <div class="profile-cover">
+          <img src="/portfolio/gian-640.webp" alt="Gian" srcset="/portfolio/gian-96.webp 96w, /portfolio/gian-320.webp 320w, /portfolio/gian-640.webp 640w, /portfolio/gian-789.webp 789w" sizes="(max-width: 650px) 65vw, 380px" width="789" height="626" decoding="async" loading="lazy"/>
+        </div>
+        <h2>Gianluigi Hernández</h2>
+        <p class="subtitle">{T.sub}</p>
+        <div style="display:flex;justify-content:center;margin-top:12px">
+          <span class="pill live">{brand.name} / {T.pill}</span>
+        </div>
+        <div class="profile-actions">
+          <a class="button primary" href={to(lang, '/contacto')}>✳ &#160; {T.talk} ↗</a>
+          <a class="button secondary" href={to(lang, '/proyectos')}>◈ &#160; {T.myProjects} ↗</a>
+        </div>
+        <div class="profile-contact">
+          <a id="download-vcard" href="/p/gianluigi-hernandez.vcf?v=3">{T.save}</a>
+          <a id="copy-link" href="#">{T.copy}</a>
+          <a href={to(lang, '/servicios')}>{T.services}</a>
+          <a href={to(lang, '/proyectos')}>{T.projects}</a>
+          <a href="https://wa.me/50362217476">WhatsApp ↗</a>
+          <a href="mailto:gianluigi.ghx@gmail.com">{T.mail} ↗</a>
+        </div>
+        <p style="font-size:10px;color:#8ea19a;text-align:center;margin-top:20px">{T.footA} {brand.name} · {T.footB}</p>
+      </div>
+    </div>
+  </div>
+</section>
+</Portfolio>

@@ -1,0 +1,74 @@
+---
+// Proyectos / Projects — the portfolio, one template for both languages (src/i18n). Published work from the GHXProjects CMS collection as large,
+// clickable cards with a filter by kind; demos that are not in use stay out (they keep their
+// own links). The live profiles have their own showcase at /perfiles.
+import Portfolio from '../layouts/Portfolio.astro';
+import ProjectArt from '../components/portfolio/ProjectArt.astro';
+import { collection, isDemo, publicLink } from '../portfolio/catalog';
+import { imgAttrs } from '../wix/media';
+import { to, type Lang } from '../i18n';
+import { localize } from '../i18n/content-en';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const HIDDEN = ['ghx-perfil-demo'];
+const { items } = await collection('GHXProjects');
+const works = items.map((i) => localize(i, lang, 'project')).filter((i) => !HIDDEN.includes(String(i.slug)) && !isDemo(i) && !/^(borrador|draft|oculto|archivado)$/i.test(String(i.status || '')));
+const kinds = (i: (typeof works)[number]) => {
+  const c = String(i.category || '').toLowerCase(), slug = String(i.slug);
+  return [c.includes('web') && 'web', c.includes('nfc') && 'nfc', /menu|menú/.test(slug + c + String(i.title).toLowerCase()) && 'menu'].filter(Boolean).join(' ');
+};
+const size = (k: number) => (k === 0 ? 'big' : k === 1 ? '' : 'mid');
+const T = es ? {
+  title: undefined, description: undefined, kicker: 'Proyectos', h1: 'Trabajo real, ', h1em: 'en vivo.', lead: 'Sitios, perfiles y menús que hoy usan mis clientes. Toca uno para verlo funcionando.',
+  filter: 'Filtrar proyectos', all: 'Todos', web: 'Sitios web', nfc: 'NFC y perfiles', menu: 'Menús digitales', see: 'Ver proyecto', empty: 'La galería no cargó en este momento.', talk: 'Hablemos',
+  profK: 'Perfiles digitales', profH: 'Pruébalos tú mismo.', profP: 'Abre los perfiles de ejemplo dentro de un teléfono y explóralos como lo haría tu cliente.', profBtn: 'Ver ejemplos de perfiles',
+} : {
+  title: 'Projects | GIANHX', description: 'Websites, NFC profiles and digital menus that my clients use today.', kicker: 'Projects', h1: 'Real work, ', h1em: 'live.', lead: 'Websites, profiles and menus my clients use today. Tap one to see it working.',
+  filter: 'Filter projects', all: 'All', web: 'Websites', nfc: 'NFC and profiles', menu: 'Digital menus', see: 'See project', empty: 'The gallery did not load right now.', talk: "Let's talk",
+  profK: 'Digital profiles', profH: 'Try them yourself.', profP: 'Open the example profiles inside a phone and explore them the way your client would.', profBtn: 'See profile examples',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+<link rel="stylesheet" href="/ghx/site/site.css?v=1" />
+<script src="/ghx/site/site.js?v=2" defer></script>
+<div class="sx" data-sx-page>
+  <section class="sx-sec wrap" aria-labelledby="h-top">
+    <p class="sx-kicker" data-sx>{T.kicker}</p>
+    <h1 id="h-top" class="sx-h1" data-sx>{T.h1}<em>{T.h1em}</em></h1>
+    <p class="sx-lead" data-sx>{T.lead}</p>
+    <div class="sx-chips" role="group" aria-label={T.filter} data-sx-filters="works" data-sx>
+      <button class="sx-chip" type="button" data-sx-filter="todos" aria-pressed="true">{T.all}</button>
+      <button class="sx-chip" type="button" data-sx-filter="web" aria-pressed="false">{T.web}</button>
+      <button class="sx-chip" type="button" data-sx-filter="nfc" aria-pressed="false">{T.nfc}</button>
+      <button class="sx-chip" type="button" data-sx-filter="menu" aria-pressed="false">{T.menu}</button>
+    </div>
+    <div class="sx-works" id="works">
+      {works.map((w, k) => {
+        const url = publicLink(w.projectUrl);
+        return (
+          <a class:list={['sx-work', size(k)]} href={url || to(lang, '/contacto')} data-kinds={kinds(w)} data-sx style={`--d:${(k % 3) * .08}s`} {...(url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <span class="sx-work-art" aria-hidden="true">{w.image ? <img {...imgAttrs(w.image as string, '(max-width: 900px) 100vw, 66vw', .9)} alt="" /> : <ProjectArt slug={String(w.slug)} lang={lang} />}</span>
+            <span class="sx-work-info">
+              <span class="sx-work-tags">{String(w.category || '').split('·').filter(Boolean).map((c) => <span>{c.trim()}</span>)}</span>
+              <h3>{w.title}</h3>
+              <p>{w.summary}</p>
+              <span class="sx-work-go">{T.see} <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+    {!works.length && <p class="note">{T.empty} <a class="text-link" href={to(lang, '/contacto')}>{T.talk} ↗</a></p>}
+  </section>
+
+  <section class="sx-sec wrap" aria-labelledby="h-prof">
+    <div class="sx-cta" data-sx>
+      <div><p class="sx-kicker">{T.profK}</p><h2 id="h-prof" class="sx-h2">{T.profH}</h2></div>
+      <div>
+        <p class="sx-lead" style="margin:0 0 22px">{T.profP}</p>
+        <a class="button primary" href={to(lang, '/perfiles')}>{T.profBtn} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</Portfolio>

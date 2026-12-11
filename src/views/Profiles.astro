@@ -1,0 +1,65 @@
+---
+// Perfiles / Profiles (both languages, src/i18n) — the public examples of the digital profiles, chosen in src/portfolio/offer.ts
+// (showcase). Pick one and it runs live inside a phone. Every other profile (client profiles not
+// chosen as examples, the sector samples) keeps its address, QR and NFC link; it is just not
+// listed here, so each client decides when to share theirs.
+import { intakePath } from '../nfc/intake';
+import Portfolio from '../layouts/Portfolio.astro';
+import { nfcPlans, showcase } from '../portfolio/offer';
+import { to, type Lang } from '../i18n';
+import { offerEn } from '../i18n/content-en';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const items = es ? showcase : showcase.map((p, i) => ({ ...p, ...offerEn.showcase[i], }));
+const T = es ? {
+  title: undefined, description: undefined, kicker: 'Perfiles digitales', h1: 'Pruébalos ', h1em: 'en vivo.', lead: 'Así se ve lo que abre una tarjeta GIANHX. Elige un ejemplo y explóralo dentro del teléfono, como lo haría tu cliente.',
+  list: 'Ejemplos de perfiles', see: 'Ver', frame: 'Vista previa en vivo del perfil seleccionado', pick: 'Elige un ejemplo', hint: 'toca dentro del teléfono para explorarlo', full: 'Abrir en pantalla completa',
+  ctaH: '¿Cómo se vería el tuyo?', ctaP1: 'Tu tarjeta NFC con tu perfil, desde ', ctaP2: '. Pago único.', order: 'Pedir mi tarjeta', plans: 'Ver planes',
+} : {
+  title: 'Digital profile examples | GIANHX', description: 'Try real GIANHX digital profiles live inside a phone: personal brand, sales team, photographer, doctor, restaurant and car dealership.', kicker: 'Digital profiles', h1: 'Try them ', h1em: 'live.', lead: 'This is what a GIANHX card opens. Pick an example and explore it inside the phone, the way your client would.',
+  list: 'Profile examples', see: 'See', frame: 'Live preview of the selected profile', pick: 'Pick an example', hint: 'tap inside the phone to explore it', full: 'Open full screen',
+  ctaH: 'What would yours look like?', ctaP1: 'Your NFC card with your profile, from ', ctaP2: '. One-time payment.', order: 'Order my card', plans: 'See plans',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+<link rel="stylesheet" href="/ghx/site/site.css?v=1" />
+<script src="/ghx/site/site.js?v=2" defer></script>
+<div class="sx" data-sx-page>
+  <section class="sx-sec wrap" id="sectores" aria-labelledby="h-top">
+    <p class="sx-kicker" data-sx>{T.kicker}</p>
+    <h1 id="h-top" class="sx-h1" data-sx>{T.h1}<em>{T.h1em}</em></h1>
+    <p class="sx-lead" data-sx>{T.lead}</p>
+    <div class="sx-show">
+      <ul class="sx-show-list" role="tablist" aria-label={T.list}>
+        {items.map((p, i) => (
+          <li data-sx style={`--d:${i * .06}s`}>
+            <button class="sx-pick" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-sx-pick={p.href} data-name={p.name} style={`--c:${p.c}`}>
+              <span class="sx-pick-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span><strong>{p.name}</strong><small>{p.tag} · {p.what}</small></span>
+              <span class="sx-pick-open" aria-hidden="true">{T.see} →</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div data-sx>
+        <div class="sx-device"><iframe title={T.frame} data-sx-frame loading="lazy"></iframe></div>
+        <p class="sx-device-cap" data-sx-cap aria-live="polite" data-hint={T.hint}>{T.pick}</p>
+        <p class="sx-device-cap"><a class="sx-link" href={showcase[0].href} target="_blank" rel="noopener noreferrer" data-sx-open>{T.full} <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-sec wrap" aria-labelledby="h-cta">
+    <div class="sx-cta" data-sx>
+      <div><h2 id="h-cta" class="sx-h2">{T.ctaH}</h2></div>
+      <div>
+        <p class="sx-lead" style="margin:0 0 22px">{T.ctaP1}${nfcPlans[0].price}{T.ctaP2}</p>
+        <div class="sx-row" style="margin:0">
+          <a class="button primary" href={to(lang, intakePath)}>{T.order} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href={to(lang, '/servicios#planes')}>{T.plans}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</Portfolio>

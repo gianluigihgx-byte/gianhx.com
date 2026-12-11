@@ -1,0 +1,166 @@
+---
+// Inicio / Home, one template for both languages. Spanish at /, English at /en (src/i18n).
+import { brand } from '../portfolio/brand';
+import Portfolio from '../layouts/Portfolio.astro';
+import { text } from '../products/policy';
+import { homeContent } from '../portfolio/content';
+import { collection } from '../portfolio/catalog';
+import Projects from '../components/portfolio/Projects.astro';
+import NfcTap from '../components/portfolio/NfcTap.astro';
+import { nfcPlans, vizKind } from '../portfolio/offer';
+import { whatsapp } from '../portfolio/contact';
+import { to, type Lang } from '../i18n';
+import { localize } from '../i18n/content-en';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const [services, projects, home] = await Promise.all([collection('GHXServices'), collection('GHXProjects'), homeContent()]);
+const serviceItems = services.items.map((s) => localize(s, lang, 'service'));
+const T = es ? {
+  title: undefined, description: undefined,
+  eyebrow: 'COMUNICACIÓN + DISEÑO + TECNOLOGÍA', h1a: 'Ideas fuera de la caja.', h1b: 'Soluciones dentro de la realidad.',
+  lead1: 'Soy ', lead2: '. Hago tarjetas NFC, sitios web y automatizaciones para que tu negocio se vea profesional y te ahorre trabajo.',
+  ctaNfc: 'Ver tarjetas NFC', ctaTalk: 'Hablemos de tu idea', m1: 'Tarjetas NFC', m2: 'Sitios web', m3: 'Automatizaciones',
+  stage: `${brand.mascot}, el gato naranja de ${brand.name}`, curiosity: 'curiosidad', gianAlt: 'Gian: gato naranja con ojos verde lima, lentes negros y hocico crema', guide: 'GIAN / GUÍA DEL PORTAFOLIO', chip: 'Ideas con salida.',
+  nfcH: 'Tu contacto completo, ', nfcHem: 'en un toque.', nfcLead: 'Acercas tu tarjeta a cualquier celular y se abre tu perfil: tus datos, tus redes y un botón para guardarte. Sin apps.',
+  s1: 'Eliges tu plan', s1d: 'Estándar o Plus, según lo que quieras mostrar.', s2: 'Diseñamos tu tarjeta y tu perfil', s2d: 'Con tu foto, tus colores y tus datos.', s3: 'La acercas a un celular', s3d: 'Tu perfil se abre al instante.',
+  from: 'Desde', once: 'pago único', plans: 'Ver planes y precios', examples: 'Ver ejemplos reales',
+  serv: 'Servicios', servH: 'Lo que puedo hacer por ti.', inCatalog: 'Ver en el catálogo',
+  proj: 'Proyectos', projH: 'Trabajo real, para clientes reales.', allProj: 'Ver todos los proyectos',
+  ctaH: '¿Hablamos?', ctaP: 'Cuéntame tu idea o el problema que quieres resolver. Te digo por dónde empezar.', ctaBtn: 'Cuéntame tu proyecto', wa: 'Escríbeme por WhatsApp',
+} : {
+  title: `${brand.name} | Gianluigi Hernández — NFC cards, websites and automations`, description: 'Gianluigi Hernández builds NFC cards with digital profiles, websites and automations so your business looks professional and saves you work.',
+  eyebrow: 'COMMUNICATION + DESIGN + TECHNOLOGY', h1a: 'Ideas outside the box.', h1b: 'Solutions inside reality.',
+  lead1: "I'm ", lead2: '. I build NFC cards, websites and automations so your business looks professional and saves you work.',
+  ctaNfc: 'See NFC cards', ctaTalk: "Let's talk about your idea", m1: 'NFC cards', m2: 'Websites', m3: 'Automations',
+  stage: `${brand.mascot}, the orange cat of ${brand.name}`, curiosity: 'curiosity', gianAlt: 'Gian: an orange cat with lime-green eyes, black glasses and a cream muzzle', guide: 'GIAN / PORTFOLIO GUIDE', chip: 'Ideas that go somewhere.',
+  nfcH: 'Your full contact, ', nfcHem: 'in one tap.', nfcLead: 'Hold your card to any phone and your profile opens: your details, your social media and a button to save you. No apps.',
+  s1: 'You choose your plan', s1d: 'Standard or Plus, depending on what you want to show.', s2: 'We design your card and your profile', s2d: 'With your photo, your colors and your details.', s3: 'You hold it to a phone', s3d: 'Your profile opens instantly.',
+  from: 'From', once: 'one-time payment', plans: 'See plans and prices', examples: 'See real examples',
+  serv: 'Services', servH: 'What I can do for you.', inCatalog: 'See it in the catalog',
+  proj: 'Projects', projH: 'Real work, for real clients.', allProj: 'See all projects',
+  ctaH: 'Shall we talk?', ctaP: "Tell me your idea or the problem you want to solve. I'll tell you where to start.", ctaBtn: 'Tell me about your project', wa: 'Message me on WhatsApp',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+<link rel="stylesheet" href="/ghx/site/site.css?v=1" />
+<script src="/ghx/site/site.js?v=2" defer></script>
+<section class="hero" id="inicio">
+  <div class="hero-grid"/>
+  <div class="wrap hero-layout">
+    <div class="reveal visible">
+      <div class="eyebrow">{brand.name} / {T.eyebrow}</div>
+      <h1>{(es && text(home?.title, 100)) || T.h1a}<span class="text-gradient">{(es && text(home?.highlight, 100)) || T.h1b}</span>
+      </h1>
+      <p class="lead">{(es && text(home?.intro, 400)) || <>{T.lead1}<strong style="color:white">Gianluigi Hernández</strong>{T.lead2}</>}</p>
+      <div class="hero-actions">
+        <a class="button primary" href={to(lang, '/servicios#nfc')}>{T.ctaNfc} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button secondary" href={to(lang, '/contacto')}>{T.ctaTalk} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <b>✳</b> {T.m1}</span>
+        <span>
+          <b>⌁</b> {T.m2}</span>
+        <span>
+          <b>◉</b> {T.m3}</span>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label={T.stage}>
+      <div class="signal-rings" aria-hidden="true"><i/><i/><i/></div>
+      <div class="orb"/>
+      <div class="float-chip a">
+        <span>GIAN_CORE</span> / ONLINE<br/>{T.curiosity}: 100%</div>
+      <div class="gian-window">
+        <div class="gian-window-header">
+          <span class="window-dots">
+            <i/>
+            <i/>
+            <i/>
+          </span>
+          <span>ALTER EGO / GIAN_01</span>
+        </div>
+        <picture>
+          <source type="image/avif" srcset="/portfolio/gian-320.avif 320w, /portfolio/gian-640.avif 640w, /portfolio/gian-789.avif 789w" sizes="(max-width: 650px) 65vw, 380px"/>
+          <img src="/portfolio/gian-640.webp" alt={T.gianAlt} srcset="/portfolio/gian-96.webp 96w, /portfolio/gian-320.webp 320w, /portfolio/gian-640.webp 640w, /portfolio/gian-789.webp 789w" sizes="(max-width: 650px) 65vw, 380px" width="789" height="626" decoding="async" loading="eager" fetchpriority="high"/>
+        </picture>
+        <div class="gian-window-footer">
+          <span>{T.guide}</span>
+          <span style="color:var(--lime)">● HELLO!</span>
+        </div>
+      </div>
+      <div class="float-chip b">
+        <span>// THINK → TINKER</span>
+        <br/>{T.chip}</div>
+    </div>
+  </div>
+</section>
+<div class="sx" data-sx-page>
+  <!-- Tarjetas NFC: the flagship product, explained in one picture and three steps -->
+  <section class="sx-sec wrap" aria-labelledby="h-nfc">
+    <div class="sx-split">
+      <div data-sx><NfcTap lang={lang} /></div>
+      <div data-sx style="--d:.1s">
+        <p class="sx-kicker">{T.m1}</p>
+        <h2 id="h-nfc" class="sx-h2">{T.nfcH}<em>{T.nfcHem}</em></h2>
+        <p class="sx-lead">{T.nfcLead}</p>
+        <ol class="sx-steps">
+          <li><strong>{T.s1}</strong><span>{T.s1d}</span></li>
+          <li><strong>{T.s2}</strong><span>{T.s2d}</span></li>
+          <li><strong>{T.s3}</strong><span>{T.s3d}</span></li>
+        </ol>
+        <p class="sx-fine">{T.from} <strong style="color:var(--fg)">${nfcPlans[0].price}</strong> · {T.once}</p>
+        <div class="sx-row">
+          <a class="button primary" href={to(lang, '/servicios#planes')}>{T.plans} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href={to(lang, '/perfiles')}>{T.examples}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: one line each, open one to see what it is for -->
+  <section class="sx-sec wrap" aria-labelledby="h-serv">
+    <p class="sx-kicker" data-sx>{T.serv}</p>
+    <h2 id="h-serv" class="sx-h2" data-sx>{T.servH}</h2>
+    <div class="sx-acc" data-sx-acc data-sx>
+      {serviceItems.map((item, i) => (
+        <div class:list={['sx-acc-item', { open: i === 0 }]}>
+          <button class="sx-acc-btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${item.slug}`}>
+            <span class="sx-acc-dot" aria-hidden="true"></span>{item.title}<span class="sx-acc-plus" aria-hidden="true"></span>
+          </button>
+          <div class="sx-acc-panel" id={`acc-${item.slug}`}><div class="sx-acc-inner"><div class="sx-acc-body">
+            <div>
+              <p>{item.summary}</p>
+              <a class="sx-link" href={to(lang, `/servicios#${item.slug}`)}>{T.inCatalog} <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class:list={['sx-viz', `viz-${vizKind[String(item.slug)] ?? 'nfc'}`]} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div></div></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="sx-sec wrap" aria-labelledby="h-proj">
+    <div class="section-head" data-sx>
+      <div><p class="sx-kicker">{T.proj}</p><h2 id="h-proj" class="sx-h2">{T.projH}</h2></div>
+      <a class="sx-link" href={to(lang, '/proyectos')}>{T.allProj} <span aria-hidden="true">↗</span></a>
+    </div>
+    <Projects mode="featured" data={projects} lang={lang} />
+  </section>
+
+  <section class="sx-sec wrap" aria-labelledby="h-cta">
+    <div class="sx-cta" data-sx>
+      <div><h2 id="h-cta" class="sx-h2">{T.ctaH}</h2></div>
+      <div>
+        <p class="sx-lead" style="margin:0 0 22px">{T.ctaP}</p>
+        <div class="sx-row" style="margin:0">
+          <a class="button primary" href={to(lang, '/contacto#solicitud')}>{T.ctaBtn} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">{T.wa}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</Portfolio>

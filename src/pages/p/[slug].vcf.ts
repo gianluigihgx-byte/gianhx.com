@@ -7,13 +7,14 @@ import { findProfile, profilePath, profileSlug, PUBLIC_ORIGIN } from '../../prof
 import { buildVCard } from '../../profiles/vcard';
 import { photoOf } from '../../profiles/photo';
 import { DOCTOR_SLUG, doctorCardResponse, doctorVCard } from '../../profiles/doctor-card';
-import { FOUNDER_SLUG, founderCard } from '../../profiles/founder';
+import { FOUNDER_SLUG, founderCard, founderCardEn } from '../../profiles/founder';
 
 export const GET: APIRoute = async ({ params, request }) => {
   if (params.slug === FOUNDER_SLUG) {
     // The founder's card (not a CMS profile): inline on Apple ("New contact"), a file elsewhere.
     const apple = /iPhone|iPad|iPod|Macintosh/i.test(request.headers.get('User-Agent') || '');
-    return new Response(founderCard, { headers: { 'Content-Type': 'text/vcard; charset=utf-8', 'Content-Disposition': `${apple ? 'inline' : 'attachment'}; filename="gianluigi-hernandez-gianhx.vcf"`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', Vary: 'User-Agent' } });
+    const en = new URL(request.url).searchParams.get('lang') === 'en';
+    return new Response(en ? founderCardEn : founderCard, { headers: { 'Content-Type': 'text/vcard; charset=utf-8', 'Content-Disposition': `${apple ? 'inline' : 'attachment'}; filename="gianluigi-hernandez-gianhx.vcf"`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', Vary: 'User-Agent' } });
   }
   let p = null;
   try {

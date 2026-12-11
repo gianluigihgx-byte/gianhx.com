@@ -1,0 +1,128 @@
+---
+// Servicios / Services — the catalog, one template for both languages (src/i18n). The NFC card
+// leads: how it works, an optional "how it's used" video, the two plans with prices. Then every
+// other service from the GHXServices CMS collection with what it includes. Old anchors
+// (#nfc, #web, #automatizacion…) keep working in both languages.
+import { intakePath } from '../nfc/intake';
+import Portfolio from '../layouts/Portfolio.astro';
+import NfcTap from '../components/portfolio/NfcTap.astro';
+import { collection } from '../portfolio/catalog';
+import { anchorAlias, includes, nfcPlans, nfcVideo, planNote } from '../portfolio/offer';
+import { whatsapp } from '../portfolio/contact';
+import { to, type Lang } from '../i18n';
+import { localize, offerEn } from '../i18n/content-en';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const es = lang === 'es';
+const { items } = await collection('GHXServices');
+const rest = items.filter((s) => s.slug !== 'nfc').map((s) => localize(s, lang, 'service'));
+const plans = es ? nfcPlans : nfcPlans.map((p, i) => ({ ...p, ...offerEn.plans[i] }));
+const note = es ? planNote : offerEn.planNote;
+const inc = es ? includes : offerEn.includes;
+const T = es ? {
+  title: undefined, description: undefined,
+  kicker: 'Servicios', h1: 'Elige lo que ', h1em: 'necesitas.', lead: 'Cada servicio dice qué incluye. Si no ves lo que buscas, lo armamos a la medida.', goTo: 'Ir a un servicio', nfcChip: 'Tarjetas NFC',
+  nfcKicker: 'Tarjetas NFC y perfiles digitales', nfcH: 'Una tarjeta. ', nfcHem: 'Todo tu contacto.',
+  nfcLead: 'Tu tarjeta tiene un chip NFC. Al acercarla a un celular, se abre tu perfil digital con tus datos, tus redes y un botón para guardarte. Tu perfil también tiene un código QR para compartirlo con quien no tenga NFC.',
+  s1: 'Llenas el formulario', s1d: 'Eliges tu plan, tus colores y nos compartes tus datos.', s2: 'Diseñamos tu tarjeta y tu perfil', s2d: 'Con tu foto, tus colores y tus datos.', s3: 'Recibes tu tarjeta lista', s3d: 'La acercas a un celular y tu perfil se abre al instante.',
+  videoLabel: 'Video: cómo se usa una tarjeta NFC de GIANHX', videoNote: 'Así se usa', hot: 'Más completo', once: 'pago único', order: 'Pedir mi tarjeta', orderEnd: '',
+  custom: '¿Necesitas varias tarjetas o algo totalmente a la medida?', quoteIt: 'Cotízalo', examples: 'Ver ejemplos reales de perfiles',
+  more: 'Más servicios', moreH: 'Para tu web, tus procesos y tu marca.', price: 'Precio', priceBy: 'según tu proyecto', quote: 'Cotizar',
+  ctaH: '¿No ves lo que buscas?', ctaP: 'Cuéntame qué quieres resolver y lo armamos a la medida.', ctaBtn: 'Explícame tu idea',
+} : {
+  title: 'Services and prices | GIANHX', description: `NFC cards with a digital profile from $${nfcPlans[0].price} (one-time payment), websites, automations, branding and digital strategy.`,
+  kicker: 'Services', h1: 'Choose what you ', h1em: 'need.', lead: "Each service says what it includes. If you don't see what you're looking for, we'll build it to measure.", goTo: 'Go to a service', nfcChip: 'NFC cards',
+  nfcKicker: 'NFC cards and digital profiles', nfcH: 'One card. ', nfcHem: 'Your whole contact.',
+  nfcLead: 'Your card has an NFC chip. When you hold it to a phone, your digital profile opens with your details, your social media and a button to save you. Your profile also has a QR code to share it with anyone without NFC.',
+  s1: 'You fill out the form', s1d: 'You choose your plan and colors and share your details with us.', s2: 'We design your card and your profile', s2d: 'With your photo, your colors and your details.', s3: 'You get your card ready to use', s3d: 'Hold it to a phone and your profile opens instantly.',
+  videoLabel: 'Video: how to use a GIANHX NFC card', videoNote: 'How it works', hot: 'Most complete', once: 'one-time payment', order: 'Order the', orderEnd: ' card',
+  custom: 'Need several cards or something fully custom?', quoteIt: 'Get a quote', examples: 'See real profile examples',
+  more: 'More services', moreH: 'For your website, your processes and your brand.', price: 'Price', priceBy: 'based on your project', quote: 'Get a quote',
+  ctaH: "Don't see what you're looking for?", ctaP: "Tell me what you want to solve and we'll build it to measure.", ctaBtn: 'Explain your idea',
+};
+---
+<Portfolio title={T.title} description={T.description}>
+<link rel="stylesheet" href="/ghx/site/site.css?v=1" />
+<script src="/ghx/site/site.js?v=2" defer></script>
+<div class="sx" data-sx-page>
+  <section class="sx-sec wrap" aria-labelledby="h-top" style="padding-bottom:40px">
+    <p class="sx-kicker" data-sx>{T.kicker}</p>
+    <h1 id="h-top" class="sx-h1" data-sx>{T.h1}<em>{T.h1em}</em></h1>
+    <p class="sx-lead" data-sx>{T.lead}</p>
+    <nav class="sx-chips" aria-label={T.goTo} data-sx>
+      <a class="sx-chip" href="#nfc">{T.nfcChip}</a>
+      {rest.map((s) => <a class="sx-chip" href={`#${s.slug}`}>{s.title}</a>)}
+    </nav>
+  </section>
+
+  <section class="sx-sec wrap" id="nfc" aria-labelledby="h-nfc" style="scroll-margin-top:90px">
+    <div class="sx-split">
+      <div data-sx>
+        <p class="sx-kicker">{T.nfcKicker}</p>
+        <h2 id="h-nfc" class="sx-h2">{T.nfcH}<em>{T.nfcHem}</em></h2>
+        <p class="sx-lead">{T.nfcLead}</p>
+        <ol class="sx-steps">
+          <li><strong>{T.s1}</strong><span>{T.s1d}</span></li>
+          <li><strong>{T.s2}</strong><span>{T.s2d}</span></li>
+          <li><strong>{T.s3}</strong><span>{T.s3d}</span></li>
+        </ol>
+      </div>
+      <div data-sx style="--d:.1s"><NfcTap lang={lang} /></div>
+    </div>
+    {nfcVideo && (
+      <div class="sx-video" data-sx style="margin-top:40px">
+        <video data-src={nfcVideo} controls playsinline preload="none" aria-label={T.videoLabel}></video>
+        <span class="sx-video-note">{T.videoNote}</span>
+      </div>
+    )}
+
+    <div id="planes" style="scroll-margin-top:90px">
+      <div class="sx-plans">
+        {plans.map((p, i) => (
+          <article class:list={['sx-plan', { hot: p.hot }]} data-sx style={`--d:${i * .12}s`}>
+            {p.hot && <span class="sx-plan-tag">{T.hot}</span>}
+            <h3>{p.name}</h3>
+            <p class="sx-plan-desc">{p.desc}</p>
+            <p class="sx-price">${p.price}<small>{T.once}</small></p>
+            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+            <a class:list={['button', p.hot ? 'primary' : 'secondary']} href={to(lang, intakePath)}>{T.order} {p.name}{T.orderEnd}</a>
+          </article>
+        ))}
+      </div>
+      <p class="sx-fine" data-sx>{note} {T.custom} <a class="sx-link" href={to(lang, '/contacto#solicitud')}>{T.quoteIt}</a></p>
+      <div class="sx-row" data-sx><a class="button secondary" href={to(lang, '/perfiles')}>{T.examples} <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="sx-sec wrap" id="catalogo" aria-labelledby="h-cat">
+    <p class="sx-kicker" data-sx>{T.more}</p>
+    <h2 id="h-cat" class="sx-h2" data-sx>{T.moreH}</h2>
+    <div class="sx-cat">
+      {rest.map((s, i) => (
+        <article class="sx-item" id={String(s.slug)} data-sx style={`--d:${(i % 2) * .1}s`}>
+          {anchorAlias[String(s.slug)] && <span id={anchorAlias[String(s.slug)]} style="position:relative;top:-100px" aria-hidden="true"></span>}
+          <h3>{s.title}</h3>
+          <p>{s.summary}</p>
+          {inc[String(s.slug)] && <ul>{inc[String(s.slug)].map((x) => <li>{x}</li>)}</ul>}
+          <div class="sx-item-foot">
+            <span class="sx-item-price">{T.price} <span>{T.priceBy}</span></span>
+            <a class="sx-link" href={to(lang, '/contacto#solicitud')}>{T.quote} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sx-sec wrap" aria-labelledby="h-cta">
+    <div class="sx-cta" data-sx>
+      <div><h2 id="h-cta" class="sx-h2">{T.ctaH}</h2></div>
+      <div>
+        <p class="sx-lead" style="margin:0 0 22px">{T.ctaP}</p>
+        <div class="sx-row" style="margin:0">
+          <a class="button primary" href={to(lang, '/contacto#solicitud')}>{T.ctaBtn} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</Portfolio>

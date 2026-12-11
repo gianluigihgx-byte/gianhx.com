@@ -3,6 +3,7 @@ import { brand } from '../portfolio/brand';
 import Gian from '../components/portfolio/Gian.astro';
 import '../styles/portfolio.css';
 import '../styles/motion.css';
+import { langOf, pairs, to, twin, ORIGIN } from '../i18n';
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const organizationId = brand.origin + '/#organization';
@@ -14,37 +15,46 @@ const entities = path === '/' ? {
     { '@type': 'Person', '@id': founderId, name: brand.founder, url: brand.origin + '/sobre-mi', image: brand.origin + '/portfolio/gianluigi-800.webp' },
   ],
 } : null;
-const nav = [['/', 'Inicio'], ['/servicios','Servicios'], ['/proyectos','Proyectos'], ['/perfiles','Perfiles'], ['/sobre-mi','Sobre mí'], ['/contacto','Contacto']];
+const lang = langOf(path);
+const en = lang === 'en';
+const other = twin(path);
+const pair = pairs.find(([es, enP]) => es === path || enP === path);
+const L = en
+  ? { home: 'Home', services: 'Services', projects: 'Projects', profiles: 'Profiles', about: 'About', contact: 'Contact', skip: 'Skip to content', homeOf: `${brand.name} home`, mainNav: 'Main navigation', status: 'Available for projects', talk: "Let's talk", menu: 'Open menu', nfc: 'NFC cards', profilesFoot: 'Digital profiles', tagline: 'Something unusual. Something useful. Something well made.', switchTo: 'Ver en español' }
+  : { home: 'Inicio', services: 'Servicios', projects: 'Proyectos', profiles: 'Perfiles', about: 'Sobre mí', contact: 'Contacto', skip: 'Saltar al contenido', homeOf: `Inicio de ${brand.name}`, mainNav: 'Navegación principal', status: 'Disponible para proyectos', talk: 'Hablemos', menu: 'Abrir menú', nfc: 'Tarjetas NFC', profilesFoot: 'Perfiles digitales', tagline: 'Algo extraño. Algo útil. Algo bien hecho.', switchTo: 'View in English' };
+const nav = [[to(lang, '/'), L.home], [to(lang, '/servicios'), L.services], [to(lang, '/proyectos'), L.projects], [to(lang, '/perfiles'), L.profiles], [to(lang, '/sobre-mi'), L.about], [to(lang, '/contacto'), L.contact]];
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang}>
 <head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#050806"/>
   {title && <title>{title}</title>}
   {description && <meta name="description" content={description}/>}
   <!-- Wix renders the remaining pages’ published title, social tags and canonical URL. -->
-  {path === '/' && <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>}
+  {(path === '/' || path === '/en') && <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>}
   <link rel="icon" href={brand.favicon} type="image/svg+xml"/>
+  {pair && <link rel="alternate" hreflang="es" href={ORIGIN + pair[0]} />}{pair && <link rel="alternate" hreflang="en" href={ORIGIN + pair[1]} />}
   {entities && <script type="application/ld+json" set:html={JSON.stringify(entities)} />}
   <script>import '../scripts/portfolio';</script>
 </head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<body><a class="skip" href="#contenido">{L.skip}</a>
 <header class="site-header">
   <div class="nav wrap">
-    <a class="brand" href="/" aria-label={`Inicio de ${brand.name}`}>
+    <a class="brand" href={to(lang, '/')} aria-label={L.homeOf}>
       <span class="brand-mark">{brand.name}</span>
       <span class="brand-text">GIANLUIGI<br/>HERNÁNDEZ<small>CREATIVE × DIGITAL</small>
       </span>
     </a>
-    <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+    <nav class="nav-links" id="nav-links" aria-label={L.mainNav}>
       {nav.map(([href, label]) => <a href={href} class:list={[{ active: path === href }]} aria-current={path === href ? "page" : undefined}>{label}</a>)}
     </nav>
     <div class="nav-actions">
-      <span class="status">Disponible para proyectos</span>
-      <a class="button secondary" href="/contacto">Hablemos <span aria-hidden="true">↗</span>
+      <span class="status">{L.status}</span>
+      <a href={other.href} hreflang={other.lang} lang={other.lang} aria-label={L.switchTo} title={L.switchTo} style="display:inline-grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border:1px solid #344342;border-radius:10px;font:700 12px/1 var(--display);letter-spacing:.06em;color:#d7e2dd">{other.lang.toUpperCase()}</a>
+      <a class="button secondary" href={to(lang, '/contacto')}>{L.talk} <span aria-hidden="true">↗</span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label={L.menu} aria-expanded="false" aria-controls="nav-links">☰</button>
     </div>
   </div>
 </header>
@@ -52,25 +62,26 @@ const nav = [['/', 'Inicio'], ['/servicios','Servicios'], ['/proyectos','Proyect
 <footer class="foot">
   <div class="wrap foot-inner">
     <div>
-      <a class="brand" href="/">
+      <a class="brand" href={to(lang, '/')}>
         <span class="brand-mark">{brand.name}</span>
-        <span class="brand-text">GIANLUIGI<br/>HERNÁNDEZ<small>IDEAS, DISEÑO &amp; SISTEMAS</small>
+        <span class="brand-text">GIANLUIGI<br/>HERNÁNDEZ<small>{en ? 'IDEAS, DESIGN & SYSTEMS' : 'IDEAS, DISEÑO & SISTEMAS'}</small>
         </span>
       </a>
-      <p class="muted" style="margin:20px 0 0">Algo extraño. Algo útil. Algo bien hecho.</p>
+      <p class="muted" style="margin:20px 0 0">{L.tagline}</p>
     </div>
     <div>
       <div class="foot-links">
-        <a href="/servicios">Servicios</a>
-        <a href="/servicios#planes">Tarjetas NFC</a>
-        <a href="/proyectos">Proyectos</a>
-        <a href="/perfiles">Perfiles digitales</a>
-        <a href="/sobre-mi">Sobre mí</a>
-        <a href="/contacto">Contacto</a>
+        <a href={to(lang, '/servicios')}>{L.services}</a>
+        <a href={to(lang, '/servicios#planes')}>{L.nfc}</a>
+        <a href={to(lang, '/proyectos')}>{L.projects}</a>
+        <a href={to(lang, '/perfiles')}>{L.profilesFoot}</a>
+        <a href={to(lang, '/sobre-mi')}>{L.about}</a>
+        <a href={to(lang, '/contacto')}>{L.contact}</a>
+        <a href={other.href} hreflang={other.lang} lang={other.lang}>{L.switchTo}</a>
       </div>
       <p class="muted" style="margin-top:24px">© {brand.name} · {brand.founder}</p>
     </div>
   </div>
 </footer>
-<Gian/>
+<Gian lang={lang} />
 </body></html>

@@ -39,7 +39,7 @@
     picks.forEach(function (x) { x.setAttribute('aria-selected', x === p ? 'true' : 'false'); });
     if (frame) frame.src = p.getAttribute('data-sx-pick');
     var open = root.querySelector('[data-sx-open]'); if (open) open.href = p.getAttribute('data-sx-pick');
-    if (cap) cap.textContent = p.getAttribute('data-name') + ' · toca dentro del teléfono para explorarlo';
+    if (cap) cap.textContent = p.getAttribute('data-name') + ' · ' + (cap.getAttribute('data-hint') || 'toca dentro del teléfono para explorarlo');
   }
   picks.forEach(function (p) { p.addEventListener('click', function () { show(p); if (window.innerWidth < 900 && frame) frame.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }); });
   if (frame && picks[0] && 'IntersectionObserver' in window) {

@@ -3,8 +3,11 @@ import ContentMedia from '../cms/ContentMedia.astro';
 import { collection, isDemo, projectGroups, publicLink } from '../../portfolio/catalog';
 import { imgAttrs } from '../../wix/media';
 import ProjectArt from './ProjectArt.astro';
-const { mode = 'all', data, excludeSlugs = [] } = Astro.props;
-const { items, error } = data ?? await collection('GHXProjects');
+import { localize } from '../../i18n/content-en';
+const { mode = 'all', data, excludeSlugs = [], lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const { items: raw, error } = data ?? await collection('GHXProjects');
+const items = raw.map((i) => localize(i, lang, 'project'));
 const visible = items.filter(item => !excludeSlugs.includes(String(item.slug)) &&
   !/^(borrador|draft|oculto|archivado)$/i.test(String(item.status || '')));
 const listing = mode === 'featured' ? visible.filter(i => i.featured).slice(0, 3)
@@ -15,15 +18,15 @@ const listing = mode === 'featured' ? visible.filter(i => i.featured).slice(0, 3
     const demo = isDemo(item);
     const url = publicLink(item.projectUrl);
     return <article class="project-card filterable reveal" data-category={projectGroups(item)} id={String(item.slug || item._id)} data-project={item.slug}>
-      {item.image ? <div class="project-art"><img class="project-photo" {...imgAttrs(item.image as string, '(max-width: 720px) 100vw, 33vw', .6)} alt={String(item.title)}/></div> : <ProjectArt slug={String(item.slug)}/>}
+      {item.image ? <div class="project-art"><img class="project-photo" {...imgAttrs(item.image as string, '(max-width: 720px) 100vw, 33vw', .6)} alt={String(item.title)}/></div> : <ProjectArt slug={String(item.slug)} lang={lang}/>}
       <div class="project-info"><div class="tags">
         {item.status && <span class:list={['tag', {highlight: demo}]}>{item.status}</span>}
         {String(item.category || '').split('·').filter(Boolean).map(c => <span class="tag">{c.trim()}</span>)}
-      </div><div class="micro project-kind">{demo ? 'DEMOSTRACIÓN' : 'PROYECTO'}</div>
+      </div><div class="micro project-kind">{en ? (demo ? 'DEMO' : 'PROJECT') : (demo ? 'DEMOSTRACIÓN' : 'PROYECTO')}</div>
       <h3>{item.title}</h3><p>{item.summary}</p>
       {mode === 'all' && <ContentMedia item={item} />}
-      {url && <a class="text-link" href={url}>{demo ? 'Explorar demo' : 'Ver proyecto'} ↗</a>}
+      {url && <a class="text-link" href={url}>{en ? (demo ? 'Explore demo' : 'See project') : (demo ? 'Explorar demo' : 'Ver proyecto')} ↗</a>}
       </div></article>
   })}
 </div>
-{!listing.length && <p class="note">{error ? 'La galería no cargó en este momento.' : 'Aún no hay proyectos en esta selección.'} <a class="text-link" href="/contacto">Hablemos ↗</a></p>}
+{!listing.length && <p class="note">{en ? (error ? 'The gallery did not load right now.' : 'There are no projects in this selection yet.') : (error ? 'La galería no cargó en este momento.' : 'Aún no hay proyectos en esta selección.')} <a class="text-link" href={en ? '/en/contact' : '/contacto'}>{en ? "Let's talk" : 'Hablemos'} ↗</a></p>}
